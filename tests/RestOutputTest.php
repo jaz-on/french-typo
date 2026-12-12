@@ -14,10 +14,12 @@
 class RestOutputTest extends FrenchTypoTestCase {
 
 	public function test_no_rest_prepare_hooks_are_registered(): void {
+		$GLOBALS['french_typo_test_hooks'] = array();
 		french_typo_hooks();
-		$this->assertArrayHasKey( 'the_title', $GLOBALS['french_typo_test_hooks'], 'hooks are registered' );
+		$hooks = array_column( $GLOBALS['french_typo_test_hooks'], 'hook' );
+		$this->assertContains( 'the_title', $hooks, 'hooks are registered' );
 		foreach ( array( 'rest_prepare_post', 'rest_prepare_page', 'rest_prepare_attachment' ) as $hook ) {
-			$this->assertArrayNotHasKey( $hook, $GLOBALS['french_typo_test_hooks'], $hook );
+			$this->assertNotContains( $hook, $hooks, $hook );
 		}
 	}
 
