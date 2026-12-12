@@ -57,7 +57,7 @@ When there is no HTML/shortcode signal, processing uses a simpler path with the 
 
 **RSS:** `the_title_rss`, `the_content_feed`, `the_excerpt_rss`, `comment_text_rss` (each checks `apply_to_rss` plus the relevant content flag)
 
-**REST API:** `rest_prepare_post`, `rest_prepare_page`, `rest_prepare_attachment`
+**REST API:** no dedicated hook since 1.3.0; `title.rendered`, `content.rendered` and `excerpt.rendered` come from `the_title`, `the_content` and `the_excerpt`, which stay silent during REST requests when the setting is off (`french_typo_rest_output_is_off()`)
 
 **User profiles:** `get_user_metadata` (description only, never in the admin; see `french_typo_user_meta()`)
 

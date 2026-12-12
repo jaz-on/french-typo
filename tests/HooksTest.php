@@ -68,9 +68,6 @@ class HooksTest extends FrenchTypoTestCase {
 			'the_content_feed'         => array( 'the_content_feed', 'french_typo_replace_rss_content' ),
 			'the_excerpt_rss'          => array( 'the_excerpt_rss', 'french_typo_replace_rss_excerpt' ),
 			'comment_text_rss'         => array( 'comment_text_rss', 'french_typo_replace_rss_comment' ),
-			'rest_prepare_post'        => array( 'rest_prepare_post', 'french_typo_rest_api_post' ),
-			'rest_prepare_page'        => array( 'rest_prepare_page', 'french_typo_rest_api_post' ),
-			'rest_prepare_attachment'  => array( 'rest_prepare_attachment', 'french_typo_rest_api_post' ),
 			'french_typo_process_text' => array( 'french_typo_process_text', 'french_typo_replace' ),
 		);
 	}

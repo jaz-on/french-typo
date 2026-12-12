@@ -167,11 +167,7 @@ All of the above widget hooks share the same `apply_to_widgets` flag in `french_
 
 ### REST API
 
-- `rest_prepare_post` — REST API response for posts (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-- `rest_prepare_page` — REST API response for pages (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-- `rest_prepare_attachment` — REST API response for attachments (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-
-**Note**: The REST API function checks both `apply_to_rest_api` and the specific content type options (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
+`title.rendered`, `content.rendered` and `excerpt.rendered` are built by WordPress with `the_title`, `the_content` and `the_excerpt`, so the filters above already process them. Since 1.3.0 there is no second pass on `rest_prepare_*`, and the **REST API responses** setting switches those three filters off for REST requests (`REST_REQUEST`). The fields follow the usual content switches (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
 
 ### User Profiles
 

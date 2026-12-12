@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 abstract class FrenchTypoTestCase extends TestCase {
 
-	protected const NBSP = '&#160;';
+	protected const NBSP = "\u{00A0}";
 
 	protected function setUp(): void {
 		parent::setUp();
