@@ -43,6 +43,21 @@ Oui. Dans **Réglages > French Typo > Restriction par langue**, choisissez **Aut
 
 Non. La typo n'est pas appliquée à l'intérieur de `<script>`, `<style>`, `<pre>`, `<code>` (imbriqués), `<textarea>`, ni au CSS embarqué (par exemple SVG inline). Le bloc Vers de Gutenberg reste traité sauf s'il est aussi bloc Code.
 
+**Puis-je exclure certaines balises de la typographie, par exemple les titres ?**
+
+Oui, avec le filtre `french_typo_skip_tags` (même principe que `no_texturize_tags` dans WordPress). Rien n’est exclu par défaut. C’est utile quand un bloc compare le texte brut d’un titre à son rendu, comme le bloc Sommaire de Kadence Blocks : les insécables empêchent la correspondance, le titre ne reçoit pas d’ancre et le lien du sommaire ne mène nulle part. Pour ne l’appliquer qu’aux contenus qui portent ce bloc, à placer dans le thème enfant ou dans un plugin d’extraits de code :
+
+```php
+add_filter( 'french_typo_skip_tags', function ( $tags ) {
+	if ( has_block( 'kadence/tableofcontents' ) ) {
+		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+	}
+	return $tags;
+} );
+```
+
+Le vrai correctif appartient à Kadence, qui devrait ignorer les insécables dans cette comparaison ; ce filtre est un contournement en attendant.
+
 **Mon thème ou éditeur insère déjà des insécables. L'extension va-t-elle les doubler ?**
 
 Non depuis la 1.2.2. Toutes les variantes (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;`, U+00A0 / U+202F littéraux) sont détectées et fusionnées en une seule.
@@ -108,6 +123,21 @@ Yes. In **Settings > French Typo > Language restriction**, choose **Auto** to ap
 **Will it run inside code blocks, scripts, or `<textarea>`?**
 
 No. Typography is skipped inside `<script>`, `<style>`, `<pre>`, `<code>` (nested), `<textarea>`, and embedded CSS (e.g. inline SVG). Gutenberg's Verse block stays typographic unless it is also a Code block.
+
+**Can I exclude some tags from typography, for example headings?**
+
+Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
+
+```php
+add_filter( 'french_typo_skip_tags', function ( $tags ) {
+	if ( has_block( 'kadence/tableofcontents' ) ) {
+		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+	}
+	return $tags;
+} );
+```
+
+The real fix belongs to Kadence, which should ignore non-breaking spaces in that comparison; this filter is a workaround until then.
 
 **My theme or editor already inserts non-breaking spaces. Will French Typo duplicate them?**
 

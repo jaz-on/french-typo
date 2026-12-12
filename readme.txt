@@ -2,7 +2,7 @@
 Contributors: jaz_on, audrasjb, juliobox, beryldlg
 Tags: typography, french, typographie, francais, text-formatting
 Requires at least: 6.0
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.5
 License: GPLv2 or later
@@ -57,6 +57,19 @@ Yes. In **Settings > French Typo > Language restriction**, choose **Auto** to ap
 = Will it run inside code blocks, scripts, or `<textarea>`? =
 
 No. Typography is skipped inside `<script>`, `<style>`, `<pre>`, `<code>` (nested), `<textarea>`, and embedded CSS (e.g. inline SVG). Gutenberg's Verse block stays typographic unless it is also a Code block.
+
+= Can I exclude some tags from typography, for example headings? =
+
+Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
+
+    add_filter( 'french_typo_skip_tags', function ( $tags ) {
+        if ( has_block( 'kadence/tableofcontents' ) ) {
+            $tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+        }
+        return $tags;
+    } );
+
+The real fix belongs to Kadence, which should ignore non-breaking spaces in that comparison; this filter is a workaround until then.
 
 = Does it change English ordinals (`1st`, `2nd`) or non-standard forms like `1ème`? =
 

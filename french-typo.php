@@ -6,7 +6,7 @@
  * Version: 1.2.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Tested up to: 7.1.4
+ * Tested up to: 7.2
  * Author: Jason Rouet
  * Author URI: https://profiles.wordpress.org/jaz_on/
  * Contributors: jaz_on, audrasjb, juliobox, beryldlg
@@ -274,7 +274,7 @@ function french_typo_markup_pre_is_verse_not_code( $attr_region ) {
  * @param int        $segment_idx Index of the segment in the wp_html_split() result.
  * @param array|null $stack_idx   Optional parallel stack of segment indexes (modified by reference).
  */
-function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx = 0, &$stack_idx = null ) {
+function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx = 0, &$stack_idx = null, array $extra_tags = array() ) {
 	static $raw_flip  = null;
 	static $void_flip = null;
 
@@ -300,9 +300,17 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 		);
 	}
 
-	// Fast reject: a segment that never mentions one of the five raw-text names (in any case, with
+	// Extra skipped tags (`french_typo_skip_tags` filter) behave like raw-text tags.
+	$extra_flip = array();
+	$fast_regex = '/script|style|pre|code|textarea/i';
+	if ( ! empty( $extra_tags ) ) {
+		$extra_flip = array_flip( $extra_tags );
+		$fast_regex = '/script|style|pre|code|textarea|' . implode( '|', array_map( 'preg_quote', $extra_tags ) ) . '/i';
+	}
+
+	// Fast reject: a segment that never mentions one of the raw-text names (in any case, with
 	// or without a namespace prefix) cannot open or close one, so skip the regexes below.
-	if ( ! preg_match( '/script|style|pre|code|textarea/i', $segment ) ) {
+	if ( ! preg_match( $fast_regex, $segment ) ) {
 		return;
 	}
 
@@ -316,7 +324,7 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 	if ( preg_match_all( '#</\s*([A-Za-z0-9:]+)\s*>#u', $segment, $m, PREG_OFFSET_CAPTURE ) ) {
 		foreach ( $m[0] as $i => $hit ) {
 			$nm = french_typo_markup_tag_local_name( $m[1][ $i ][0] );
-			if ( isset( $raw_flip[ $nm ] ) ) {
+			if ( isset( $raw_flip[ $nm ] ) || isset( $extra_flip[ $nm ] ) ) {
 				$events[ $hit[1] ] = array( 'close', $nm );
 			}
 		}
@@ -326,7 +334,7 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 		foreach ( $m[0] as $i => $hit ) {
 			$nm   = french_typo_markup_tag_local_name( $m[1][ $i ][0] );
 			$rest = $m[2][ $i ][0];
-			if ( ! isset( $raw_flip[ $nm ] ) ) {
+			if ( ! isset( $raw_flip[ $nm ] ) && ! isset( $extra_flip[ $nm ] ) ) {
 				continue;
 			}
 			if ( isset( $void_flip[ $nm ] ) ) {
@@ -361,6 +369,40 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 			}
 		}
 	}
+}
+
+/**
+ * Tags whose content is left untouched in addition to the raw-text ones (script, style, pre, code, textarea).
+ *
+ * Same idea as core's `no_texturize_tags` filter. Some blocks (the table of contents of Kadence Blocks)
+ * compare the raw heading text with the rendered one to anchor headings, and non-breaking spaces break
+ * that comparison: the `french_typo_skip_tags` filter lets a site leave such tags (e.g. h1 to h6) alone.
+ * Nothing is skipped by default.
+ *
+ * @since 1.3.0
+ *
+ * @return string[] Lowercase tag names.
+ */
+function french_typo_get_skip_tags() {
+	$tags = array();
+	if ( function_exists( 'apply_filters' ) ) {
+		/**
+		 * Filters the tags whose content French Typo leaves untouched.
+		 *
+		 * @since 1.3.0
+		 *
+		 * @param string[] $tags Lowercase tag names, e.g. array( 'h2', 'figcaption' ). Empty by default.
+		 */
+		$tags = apply_filters( 'french_typo_skip_tags', $tags );
+	}
+	$clean = array();
+	foreach ( $tags as $tag ) {
+		$tag = strtolower( trim( $tag ) );
+		if ( preg_match( '/^[a-z][a-z0-9]*$/', $tag ) ) {
+			$clean[] = $tag;
+		}
+	}
+	return array_values( array_unique( $clean ) );
 }
 
 /**
@@ -1012,10 +1054,12 @@ function french_typo_replace( $text, $post_id = null ) {
 	$special_key = $options['special_characters'] ? '1' : '0';
 	$ordinal_key = ! empty( $options['ordinal_abbreviations'] ) ? '1' : '0';
 	$lang_key    = 'off' === $lang_mode ? 'a' : 'b';
+	$skip_tags   = french_typo_get_skip_tags();
+	$skip_key    = empty( $skip_tags ) ? '0' : (string) crc32( implode( ',', $skip_tags ) );
 
 	if ( $use_cache ) {
 		// 128-bit xxHash when available (PHP 8.1+), MD5 otherwise: far fewer collisions than crc32.
-		$cache_key = ( $hash_algo ? hash( $hash_algo, $text ) : md5( $text ) ) . '_' . $text_length . '_' . $narrow_key . '_' . $special_key . '_' . $ordinal_key . '_' . $lang_key;
+		$cache_key = ( $hash_algo ? hash( $hash_algo, $text ) : md5( $text ) ) . '_' . $text_length . '_' . $narrow_key . '_' . $special_key . '_' . $ordinal_key . '_' . $lang_key . '_' . $skip_key;
 
 		if ( isset( $cache[ $cache_key ] ) ) {
 			return $cache[ $cache_key ];
@@ -1093,7 +1137,7 @@ function french_typo_replace( $text, $post_id = null ) {
 
 			foreach ( $segments as $seg_idx => $segment ) {
 				if ( ! empty( $segment ) && '<' === $segment[0] && ! isset( $ignored[ $seg_idx ] ) ) {
-					french_typo_markup_stack_update( $stack, $segment, $seg_idx, $stack_idx );
+					french_typo_markup_stack_update( $stack, $segment, $seg_idx, $stack_idx, $skip_tags );
 				}
 				if ( ! empty( $segment ) && '<' !== $segment[0] ) {
 					if ( empty( $stack ) ) {
