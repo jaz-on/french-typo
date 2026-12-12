@@ -10,7 +10,6 @@ The French Typo plugin follows a **monolithic** architecture: almost all runtime
 
 - **`french-typo.php`**
   - Plugin header and constants
-  - `french_typo_load_textdomain()` — text domain on `init` (priority 0)
   - `french_typo_hooks()` — registers WordPress filters and (in admin) menu, settings, assets, action links
   - Options: `french_typo_get_options()`, `french_typo_options_validate()`
   - Processing: `french_typo_replace()`, `french_typo_replace_wrapper()`, RSS/REST/breadcrumb/user-meta helpers
@@ -19,7 +18,7 @@ The French Typo plugin follows a **monolithic** architecture: almost all runtime
 
 ### Code organization (by function)
 
-1. **Bootstrap** — `french_typo_load_textdomain`, `french_typo_hooks` (attached to `init`).
+1. **Bootstrap** — `french_typo_hooks` (attached to `init`). No `load_plugin_textdomain()`: WordPress.org loads translations since WP 4.6.
 2. **Options** — `french_typo_get_options()` merges saved values with defaults via `wp_parse_args()` and normalizes the non-breaking space setting to an HTML entity or `false`. Boolean options include special characters, optional ordinal abbreviations (`ordinal_abbreviations`), and the various `apply_to_*` gates. A static variable avoids recomputing that merge on every call in the same request.
 3. **Filtering** — `french_typo_replace_wrapper()` maps `current_filter()` to an `apply_to_*` option and calls `french_typo_replace()` only when enabled. RSS, REST, breadcrumbs, user meta, and custom fields use small dedicated functions with explicit checks.
 4. **Core typography** — `french_typo_replace()` applies special-character replacements, optional French ordinal abbreviations (`french_typo_apply_ordinal_abbreviations()` in prose segments only), and/or narrow-space rules (these three steps are shared by the HTML and plain-text branches through `french_typo_apply_rules()`), with optional in-memory caching for longer strings; cache keys include the active narrow-space mode, special-character toggle, and ordinal setting so output cannot go stale after a settings change.

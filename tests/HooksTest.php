@@ -40,7 +40,6 @@ class HooksTest extends FrenchTypoTestCase {
 		foreach ( $GLOBALS['french_typo_test_load_hooks'] as $entry ) {
 			$by_hook[ $entry['hook'] ][] = $entry;
 		}
-		$this->assertHook( $by_hook, 'init', 'french_typo_load_textdomain', 0 );
 		$this->assertHook( $by_hook, 'init', 'french_typo_hooks' );
 	}
 

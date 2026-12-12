@@ -26,20 +26,6 @@ defined( 'ABSPATH' ) || die( 'Silence is golden.' );
 define( 'FRENCH_TYPO_VERSION', '1.2.5' );
 
 /**
- * Load plugin text domain for translations.
- *
- * @since 1.2.0
- */
-function french_typo_load_textdomain() {
-	load_plugin_textdomain(
-		'french-typo',
-		false,
-		dirname( plugin_basename( __FILE__ ) ) . '/languages'
-	);
-}
-add_action( 'init', 'french_typo_load_textdomain', 0 );
-
-/**
  * Initialize plugin hooks.
  *
  * Sets up filters for content processing and admin menu if in admin area.
@@ -1385,7 +1371,7 @@ function french_typo_plugin_row_meta( $plugin_meta, $plugin_file ) {
 		return $plugin_meta;
 	}
 
-	$review_url = 'https://wordpress.org/support/plugin/french-typo/reviews/?filter=5';
+	$review_url = 'https://wordpress.org/support/plugin/french-typo/reviews/';
 	$star_span  = '<span class="dashicons dashicons-star-filled" style="font-size:16px;width:16px;height:16px" aria-hidden="true"></span>';
 	$stars_html = wp_kses(
 		str_repeat( $star_span, 5 ),
@@ -1422,7 +1408,7 @@ function french_typo_plugin_row_meta( $plugin_meta, $plugin_file ) {
 		sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer" style="color:#ffb900" aria-label="%2$s">%3$s</a>',
 			esc_url( $review_url ),
-			esc_attr__( 'Rate French Typo 5 stars on WordPress.org', 'french-typo' ),
+			esc_attr__( 'Review French Typo on WordPress.org', 'french-typo' ),
 			$stars_html
 		),
 	);
