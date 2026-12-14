@@ -87,12 +87,34 @@
 	margin-top: 4px !important;
 }
 
-.french-typo-card-links .button {
+/* Buy Me a Coffee colours (yellow, black text and outline), drawn in CSS: no logo, script or font
+   is loaded from their servers. */
+.french-typo-card-links .french-typo-coffee {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	gap: 6px;
 	width: 100%;
 	min-height: 44px;
+	box-sizing: border-box;
+	background: #ffdd00;
+	border: 1px solid #000;
+	border-radius: 6px;
+	color: #000;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.french-typo-card-links .french-typo-coffee:hover {
+	background: #ffe74d;
+	color: #000;
+}
+
+.french-typo-card-links .french-typo-coffee:focus {
+	outline: 2px solid var(--french-typo-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+	color: #000;
 }
 
 .french-typo-lead {

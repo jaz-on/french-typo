@@ -125,7 +125,7 @@ msgstr "Version %1$s, par %2$s"
 
 #: includes/admin.php:196
 msgid "Buy me a coffee"
-msgstr "Offrez-moi un café"
+msgstr "M’offrir un café"
 
 #: includes/admin.php:198
 msgid "The official guide to the French typography rules used to translate WordPress: a reference to check your own texts."
