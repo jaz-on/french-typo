@@ -60,9 +60,9 @@ No. Typography is skipped inside `<script>`, `<style>`, `<pre>`, `<code>` (neste
 
 = Can I exclude some tags from typography, for example headings? =
 
-Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
+Yes, with the `french_typo_excluded_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
 
-    add_filter( 'french_typo_skip_tags', function ( $tags ) {
+    add_filter( 'french_typo_excluded_tags', function ( $tags ) {
         if ( has_block( 'kadence/tableofcontents' ) ) {
             $tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
         }

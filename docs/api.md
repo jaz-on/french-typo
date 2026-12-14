@@ -89,12 +89,12 @@ add_filter( 'my_plugin_content', function( $content ) {
 }, 10, 1 );
 ```
 
-## Filter: `french_typo_skip_tags`
+## Filter: `french_typo_excluded_tags`
 
 Tags whose content French Typo leaves untouched, in addition to the raw-text ones (`script`, `style`, `pre`, `code`, `textarea`). Same idea as WordPress's [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/). Nothing is excluded by default.
 
 ```php
-$tags = apply_filters( 'french_typo_skip_tags', array() );
+$tags = apply_filters( 'french_typo_excluded_tags', array() );
 ```
 
 - **`$tags`** (string[]) — lowercase tag names, e.g. `array( 'h2', 'figcaption' )`. Names are lowercased and anything that is not a plain tag name is dropped.
@@ -106,7 +106,7 @@ The filter runs while the content is processed (`the_content`, widgets, etc.), s
 Some blocks anchor a heading by comparing its raw text, read from the stored content, with the text of the rendered `<h2>`. Non-breaking spaces make the two differ, so the heading gets no `id` and the table of contents link leads nowhere. The Kadence Blocks table of contents does this (its front-end script compares `encodeURIComponent()` of both texts, and already normalises curly quotes and dashes, but not non-breaking spaces). Leave headings alone on the contents that use that block:
 
 ```php
-add_filter( 'french_typo_skip_tags', function ( $tags ) {
+add_filter( 'french_typo_excluded_tags', function ( $tags ) {
 	if ( has_block( 'kadence/tableofcontents' ) ) {
 		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
 	}

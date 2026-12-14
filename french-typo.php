@@ -282,7 +282,7 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 		);
 	}
 
-	// Extra skipped tags (`french_typo_skip_tags` filter) behave like raw-text tags.
+	// Extra skipped tags (`french_typo_excluded_tags` filter) behave like raw-text tags.
 	$extra_flip = array();
 	$fast_regex = '/script|style|pre|code|textarea/i';
 	if ( ! empty( $extra_tags ) ) {
@@ -358,14 +358,14 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
  *
  * Same idea as core's `no_texturize_tags` filter. Some blocks (the table of contents of Kadence Blocks)
  * compare the raw heading text with the rendered one to anchor headings, and non-breaking spaces break
- * that comparison: the `french_typo_skip_tags` filter lets a site leave such tags (e.g. h1 to h6) alone.
+ * that comparison: the `french_typo_excluded_tags` filter lets a site leave such tags (e.g. h1 to h6) alone.
  * Nothing is skipped by default.
  *
  * @since 1.3.0
  *
  * @return string[] Lowercase tag names.
  */
-function french_typo_get_skip_tags() {
+function french_typo_get_excluded_tags() {
 	$tags = array();
 	if ( function_exists( 'apply_filters' ) ) {
 		/**
@@ -375,7 +375,7 @@ function french_typo_get_skip_tags() {
 		 *
 		 * @param string[] $tags Lowercase tag names, e.g. array( 'h2', 'figcaption' ). Empty by default.
 		 */
-		$tags = apply_filters( 'french_typo_skip_tags', $tags );
+		$tags = apply_filters( 'french_typo_excluded_tags', $tags );
 	}
 	$clean = array();
 	foreach ( $tags as $tag ) {
@@ -1015,16 +1015,16 @@ function french_typo_replace( $text, $post_id = null ) {
 		return $text;
 	}
 
-	$narrow_key  = $options['narrow_space'] ? (string) crc32( (string) $options['narrow_space'] ) : '0';
-	$special_key = $options['special_characters'] ? '1' : '0';
-	$ordinal_key = ! empty( $options['ordinal_abbreviations'] ) ? '1' : '0';
-	$lang_key    = 'off' === $lang_mode ? 'a' : 'b';
-	$skip_tags   = french_typo_get_skip_tags();
-	$skip_key    = empty( $skip_tags ) ? '0' : (string) crc32( implode( ',', $skip_tags ) );
+	$narrow_key    = $options['narrow_space'] ? (string) crc32( (string) $options['narrow_space'] ) : '0';
+	$special_key   = $options['special_characters'] ? '1' : '0';
+	$ordinal_key   = ! empty( $options['ordinal_abbreviations'] ) ? '1' : '0';
+	$lang_key      = 'off' === $lang_mode ? 'a' : 'b';
+	$excluded_tags = french_typo_get_excluded_tags();
+	$excluded_key  = empty( $excluded_tags ) ? '0' : (string) crc32( implode( ',', $excluded_tags ) );
 
 	if ( $use_cache ) {
 		// 128-bit xxHash when available (PHP 8.1+), MD5 otherwise: far fewer collisions than crc32.
-		$cache_key = ( $hash_algo ? hash( $hash_algo, $text ) : md5( $text ) ) . '_' . $text_length . '_' . $narrow_key . '_' . $special_key . '_' . $ordinal_key . '_' . $lang_key . '_' . $skip_key;
+		$cache_key = ( $hash_algo ? hash( $hash_algo, $text ) : md5( $text ) ) . '_' . $text_length . '_' . $narrow_key . '_' . $special_key . '_' . $ordinal_key . '_' . $lang_key . '_' . $excluded_key;
 
 		if ( isset( $cache[ $cache_key ] ) ) {
 			return $cache[ $cache_key ];
@@ -1095,7 +1095,7 @@ function french_typo_replace( $text, $post_id = null ) {
 
 			foreach ( $segments as $seg_idx => $segment ) {
 				if ( ! empty( $segment ) && '<' === $segment[0] && ! isset( $ignored[ $seg_idx ] ) ) {
-					french_typo_markup_stack_update( $stack, $segment, $seg_idx, $stack_idx, $skip_tags );
+					french_typo_markup_stack_update( $stack, $segment, $seg_idx, $stack_idx, $excluded_tags );
 				}
 				if ( ! empty( $segment ) && '<' !== $segment[0] ) {
 					if ( empty( $stack ) ) {
