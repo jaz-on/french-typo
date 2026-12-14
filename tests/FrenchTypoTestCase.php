@@ -22,6 +22,10 @@ abstract class FrenchTypoTestCase extends TestCase {
 	}
 
 	private function reset_globals(): void {
+		// Per-request memory of the plugin (options, results): every test starts from nothing.
+		if ( function_exists( 'french_typo_cache_store' ) ) {
+			french_typo_cache_store( true );
+		}
 		foreach ( array(
 			'french_typo_test_options_override',
 			'french_typo_test_site_locale',

@@ -11,10 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require __DIR__ . '/wp-html-split-wpstub.php';
 
-// Cache-free runs: every test sees its own options/locale overrides.
-define( 'FRENCH_TYPO_TEST_NO_OPTIONS_CACHE', true );
-define( 'FRENCH_TYPO_TEST_NO_LOCALE_CACHE', true );
-
 require_once __DIR__ . '/FrenchTypoTestCase.php';
 
 if ( ! function_exists( 'add_filter' ) ) {

@@ -147,64 +147,91 @@ function french_typo_hooks() {
 add_action( 'init', 'french_typo_hooks' );
 
 /**
+ * Per-request memory of the plugin: one place for everything that is computed once and reused.
+ *
+ * Keys in use: `options` and `options_raw` (the processed settings and the stored value they come
+ * from), `blocks` (excluded blocks), `replace` (results of french_typo_replace()) and `hash_algo`.
+ * Nothing here needs a manual invalidation: the settings entries are rebuilt as soon as the stored
+ * option differs from the one they were built from (see french_typo_get_options()).
+ *
+ * @since 1.3.0
+ *
+ * @param bool $flush Pass true to empty the store (tests, or code that must force a fresh read).
+ * @return array Reference to the store.
+ */
+function &french_typo_cache_store( $flush = false ) {
+	static $store = array();
+
+	if ( $flush ) {
+		$store = array();
+	}
+	return $store;
+}
+
+/**
  * Get plugin options with static cache and processed values.
  *
  * Retrieves plugin options from database, processes them, and caches them in memory
- * to avoid repeated processing. WordPress already caches options via get_option().
+ * to avoid repeated processing. WordPress already caches options via get_option(), so reading the
+ * stored value on every call is cheap, and it is what keeps the cache correct: the processed copy
+ * is reused only while the stored option is identical to the one it was built from. Saving the
+ * settings, switching site on a multisite or any other change therefore takes effect immediately,
+ * with no hook and no flag to maintain.
  *
  * @since 1.0.0
  *
  * @return array Processed plugin options array with ready-to-use values.
  */
 function french_typo_get_options() {
-	static $cached_processed_options = null;
+	$raw_options = get_option( 'french_typo_options', array() );
+	$store       = &french_typo_cache_store();
 
-	// Test seam: force a fresh read when the test suite needs to mutate options between assertions.
-	if ( defined( 'FRENCH_TYPO_TEST_NO_OPTIONS_CACHE' ) && FRENCH_TYPO_TEST_NO_OPTIONS_CACHE ) {
-		$cached_processed_options = null;
+	if ( isset( $store['options'] ) && $store['options_raw'] === $raw_options ) {
+		return $store['options'];
 	}
 
-	// If cache is empty, load and process options.
-	if ( null === $cached_processed_options ) {
-		$raw_options = get_option( 'french_typo_options', array() );
+	// The stored option changed: everything derived from it is rebuilt.
+	unset( $store['options'], $store['options_raw'], $store['blocks'] );
 
-		// Default values for all options.
-		$defaults = array(
-			'narrow_space'                 => false,
-			'special_characters'           => true,
-			'apply_to_titles'              => true,
-			'apply_to_content'             => true,
-			'apply_to_excerpts'            => true,
-			'apply_to_widgets'             => true,
-			'apply_to_menus'               => true,
-			'apply_to_custom_fields'       => true,
-			'apply_to_taxonomies'          => true,
-			'apply_to_archives'            => true,
-			'apply_to_comments'            => true,
-			'apply_to_rss'                 => true,
-			'apply_to_rest_api'            => true,
-			'apply_to_user_profiles'       => true,
-			'apply_to_breadcrumbs'         => true,
-			'ordinal_abbreviations'        => true,
-			// Language restriction (1.2.2).
-			'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
-			'language_restriction_locales' => array(),
-			// Exclusions (1.3.0): comma-separated tag names and block names left untouched.
-			'excluded_tags'                => '',
-			'excluded_blocks'              => '',
-			'mlp_notice_dismissed'         => false,
-		);
+	// Default values for all options.
+	$defaults = array(
+		'narrow_space'                 => false,
+		'special_characters'           => true,
+		'apply_to_titles'              => true,
+		'apply_to_content'             => true,
+		'apply_to_excerpts'            => true,
+		'apply_to_widgets'             => true,
+		'apply_to_menus'               => true,
+		'apply_to_custom_fields'       => true,
+		'apply_to_taxonomies'          => true,
+		'apply_to_archives'            => true,
+		'apply_to_comments'            => true,
+		'apply_to_rss'                 => true,
+		'apply_to_rest_api'            => true,
+		'apply_to_user_profiles'       => true,
+		'apply_to_breadcrumbs'         => true,
+		'ordinal_abbreviations'        => true,
+		// Language restriction (1.2.2).
+		'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
+		'language_restriction_locales' => array(),
+		// Exclusions (1.3.0): comma-separated tag names and block names left untouched.
+		'excluded_tags'                => '',
+		'excluded_blocks'              => '',
+		'mlp_notice_dismissed'         => false,
+	);
 
-		// Merge raw options with defaults using wp_parse_args().
-		$cached_processed_options = wp_parse_args( $raw_options, $defaults );
-		if ( $cached_processed_options['narrow_space'] ) {
-			// Literal characters, not entities: they survive rawurlencode(), json_encode() and plain-text consumers.
-			$cached_processed_options['narrow_space'] = 1 === $cached_processed_options['narrow_space'] ? "\u{00A0}" : "\u{202F}";
-		} else {
-			$cached_processed_options['narrow_space'] = false;
-		}
+	// Merge raw options with defaults using wp_parse_args().
+	$options = wp_parse_args( $raw_options, $defaults );
+	if ( $options['narrow_space'] ) {
+		// Literal characters, not entities: they survive rawurlencode(), json_encode() and plain-text consumers.
+		$options['narrow_space'] = 1 === $options['narrow_space'] ? "\u{00A0}" : "\u{202F}";
+	} else {
+		$options['narrow_space'] = false;
 	}
-	return $cached_processed_options;
+
+	$store['options']     = $options;
+	$store['options_raw'] = $raw_options;
+	return $options;
 }
 
 /**
@@ -448,17 +475,14 @@ function french_typo_get_excluded_tags() {
  * @return string[] Block names such as `kadence/tableofcontents`.
  */
 function french_typo_get_excluded_blocks() {
-	static $cached = null;
-
-	if ( defined( 'FRENCH_TYPO_TEST_NO_OPTIONS_CACHE' ) && FRENCH_TYPO_TEST_NO_OPTIONS_CACHE ) {
-		$cached = null;
-	}
-	if ( null !== $cached ) {
-		return $cached;
+	// Read the options first: when the stored option changed, this also drops the cached list below.
+	$options = french_typo_get_options();
+	$store   = &french_typo_cache_store();
+	if ( isset( $store['blocks'] ) ) {
+		return $store['blocks'];
 	}
 
 	$pattern = '#^[a-z0-9-]+/[a-z0-9-]+$#';
-	$options = french_typo_get_options();
 	$blocks  = french_typo_parse_name_list( isset( $options['excluded_blocks'] ) ? $options['excluded_blocks'] : '', $pattern );
 	if ( function_exists( 'apply_filters' ) ) {
 		/**
@@ -478,8 +502,8 @@ function french_typo_get_excluded_blocks() {
 			$clean[] = $block;
 		}
 	}
-	$cached = array_values( array_unique( $clean ) );
-	return $cached;
+	$store['blocks'] = array_values( array_unique( $clean ) );
+	return $store['blocks'];
 }
 
 /**
@@ -957,9 +981,8 @@ function french_typo_get_known_locales() {
  *   4. WPML current language (via ICL_LANGUAGE_CODE + wpml_active_languages mapping)
  *   5. Site locale (get_locale())
  *
- * The fallback site-locale result is memoized statically per-request; per-post
- * results are not memoized because different posts in the same request can have
- * different locales (REST list endpoints, RSS feeds, etc.).
+ * Nothing is memoized here: different posts in the same request can have different
+ * locales (REST list endpoints, RSS feeds, etc.), and get_locale() is already cheap.
  *
  * @since 1.2.2
  *
@@ -967,13 +990,6 @@ function french_typo_get_known_locales() {
  * @return string Locale string (e.g. 'fr_FR'). Falls back to get_locale().
  */
 function french_typo_get_current_locale( $post_id = null ) {
-	static $site_locale_cache = null;
-
-	// Test seam: force fresh site-locale read between assertions.
-	if ( defined( 'FRENCH_TYPO_TEST_NO_LOCALE_CACHE' ) && FRENCH_TYPO_TEST_NO_LOCALE_CACHE ) {
-		$site_locale_cache = null;
-	}
-
 	if ( null === $post_id && function_exists( 'get_the_ID' ) ) {
 		$resolved = get_the_ID();
 		if ( is_int( $resolved ) && $resolved > 0 ) {
@@ -1010,10 +1026,8 @@ function french_typo_get_current_locale( $post_id = null ) {
 		}
 	}
 
-	if ( null === $site_locale_cache ) {
-		$site_locale_cache = function_exists( 'get_locale' ) ? (string) get_locale() : '';
-	}
-	return $site_locale_cache;
+	// get_locale() is already memoized by WordPress and follows switch_to_locale().
+	return function_exists( 'get_locale' ) ? (string) get_locale() : '';
 }
 
 /**
@@ -1108,12 +1122,11 @@ function french_typo_apply_rules( $text, $options, $symbol_map, $nbs_marker, $nb
  * @return string The processed text with French typography rules applied.
  */
 function french_typo_replace( $text, $post_id = null ) {
-	static $cache     = array();
-	static $hash_algo = null;
-
-	if ( null === $hash_algo ) {
-		$hash_algo = in_array( 'xxh128', hash_algos(), true ) ? 'xxh128' : '';
+	$store = &french_typo_cache_store();
+	if ( ! isset( $store['hash_algo'] ) ) {
+		$store['hash_algo'] = in_array( 'xxh128', hash_algos(), true ) ? 'xxh128' : '';
 	}
+	$hash_algo = $store['hash_algo'];
 
 	// Early return for empty or very short text to avoid unnecessary processing.
 	// Fewer than 3 characters: characters are at most 6 bytes in UTF-8 (even malformed), so from
@@ -1163,23 +1176,21 @@ function french_typo_replace( $text, $post_id = null ) {
 		// 128-bit xxHash when available (PHP 8.1+), MD5 otherwise: far fewer collisions than crc32.
 		$cache_key = ( $hash_algo ? hash( $hash_algo, $text ) : md5( $text ) ) . '_' . $text_length . '_' . $narrow_key . '_' . $special_key . '_' . $ordinal_key . '_' . $lang_key . '_' . $excluded_key;
 
-		if ( isset( $cache[ $cache_key ] ) ) {
-			return $cache[ $cache_key ];
+		if ( isset( $store['replace'][ $cache_key ] ) ) {
+			return $store['replace'][ $cache_key ];
 		}
 	}
 
+	// Règles issues du guide du traducteur WP FR (source de référence commune avec SPTE,
+	// l'extension de vérif typo pour translate.wordpress.org) :
+	// https://fr.wordpress.org/team/handbook/guide-du-traducteur/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/
 	// Literal characters, not entities: titles feed plain-text consumers (JSON-LD, rawurlencode(), mailto:).
-	static $static_replacements = array(
+	$symbol_map = array(
 		'(TM)' => "\u{2122}",
 		'(c)'  => "\u{00A9}",
 		'(r)'  => "\u{00AE}",
 		'(tm)' => "\u{2122}",
 	);
-
-	// Règles issues du guide du traducteur WP FR (source de référence commune avec SPTE,
-	// l'extension de vérif typo pour translate.wordpress.org) :
-	// https://fr.wordpress.org/team/handbook/guide-du-traducteur/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/
-	$symbol_map = $static_replacements;
 	$nbs        = $options['narrow_space'] ? $options['narrow_space'] : '';
 	// Private-use delimiters: the marker must not start with a word character, or `?`/`!`/`%` glued to
 	// an already-present NBSP would fail the `(?!\w)` guard below.
@@ -1308,11 +1319,14 @@ function french_typo_replace( $text, $post_id = null ) {
 	$text = french_typo_strip_skip_markers( $text );
 
 	if ( $use_cache ) {
-		if ( count( $cache ) >= $cache_max_size ) {
-			$cache = array_slice( $cache, 10, null, true );
+		if ( ! isset( $store['replace'] ) ) {
+			$store['replace'] = array();
+		}
+		if ( count( $store['replace'] ) >= $cache_max_size ) {
+			$store['replace'] = array_slice( $store['replace'], 10, null, true );
 		}
 
-		$cache[ $cache_key ] = $text;
+		$store['replace'][ $cache_key ] = $text;
 	}
 
 	return $text;
