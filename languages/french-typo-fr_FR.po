@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T13:42:41+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:46:48+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -128,16 +128,16 @@ msgid "Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste 
 msgstr "Merci à Gilles Marchand, qui a créé French Typo, et à Jean-Baptiste Audras, qui a aidé à la reconstruire."
 
 #: includes/admin.php:198
-msgid "The typography rules of the French-speaking WordPress translators: a handy reference to check your texts."
-msgstr "Les règles typographiques des traducteurs et traductrices francophones de WordPress : une référence pour vérifier vos textes."
+msgid "The official guide to the French typography rules used to translate WordPress: a reference to check your own texts."
+msgstr "Le guide officiel des règles typographiques françaises, appliquées à la traduction de WordPress : une référence pour vérifier vos propres textes."
 
 #: includes/admin.php:199
 msgid "Read the typography rules"
 msgstr "Lire les règles typographiques"
 
 #: includes/admin.php:201
-msgid "SPTE checks these rules for you. Translating WordPress, a plugin or a theme on translate.wordpress.org? This browser extension of the French-speaking WordPress association flags typography errors as you translate."
-msgstr "SPTE vérifie ces règles pour vous. Vous traduisez WordPress, une extension ou un thème sur translate.wordpress.org ? Cette extension de navigateur de l’association WordPress Francophone signale les erreurs typographiques pendant la traduction."
+msgid "Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org."
+msgstr "Vous traduisez WordPress, une extension ou un thème ? SPTE vérifie ces règles pendant la traduction sur translate.wordpress.org."
 
 #: includes/admin.php:202
 msgid "SPTE on GitHub"

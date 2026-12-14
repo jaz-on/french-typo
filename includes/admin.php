@@ -178,15 +178,15 @@ function french_typo_help_tabs() {
  * @return array<string, array{0: string, 1: string}> Card id => array( title, HTML body to pass through wp_kses_post() ).
  */
 function french_typo_sidebar_cards() {
-	$link = static function ( $url, $label ) {
-		return '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+	$link = static function ( $url, $label, $css_class = '' ) {
+		return '<a href="' . esc_url( $url ) . '"' . ( $css_class ? ' class="' . esc_attr( $css_class ) . '"' : '' ) . '>' . esc_html( $label ) . '</a>';
 	};
 
 	$links = array(
-		$link( 'https://wordpress.org/plugins/french-typo/', __( 'WordPress.org', 'french-typo' ) ),
-		$link( 'https://github.com/jaz-on/french-typo', __( 'GitHub', 'french-typo' ) ),
-		$link( 'https://github.com/jaz-on/french-typo/tree/main/docs', __( 'Documentation', 'french-typo' ) ),
-		$link( 'https://wordpress.org/support/plugin/french-typo/', __( 'Support forum', 'french-typo' ) ),
+		$link( 'https://wordpress.org/plugins/french-typo/', __( 'WordPress.org', 'french-typo' ), 'button' ),
+		$link( 'https://github.com/jaz-on/french-typo', __( 'GitHub', 'french-typo' ), 'button' ),
+		$link( 'https://github.com/jaz-on/french-typo/tree/main/docs', __( 'Documentation', 'french-typo' ), 'button' ),
+		$link( 'https://wordpress.org/support/plugin/french-typo/', __( 'Support forum', 'french-typo' ), 'button' ),
 	);
 
 	$about = '<p>'
@@ -195,10 +195,10 @@ function french_typo_sidebar_cards() {
 		. '</p><ul class="french-typo-card-links"><li>' . implode( '</li><li>', $links ) . '</li></ul>'
 		. '<p class="description">' . esc_html__( 'Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste Audras, who helped rebuild it.', 'french-typo' ) . '</p>';
 
-	$guide = '<p>' . esc_html__( 'The typography rules of the French-speaking WordPress translators: a handy reference to check your texts.', 'french-typo' ) . '</p>'
+	$guide = '<p>' . esc_html__( 'The official guide to the French typography rules used to translate WordPress: a reference to check your own texts.', 'french-typo' ) . '</p>'
 		. '<p>' . $link( 'https://fr.wordpress.org/team/handbook/guide-du-traducteur/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/', __( 'Read the typography rules', 'french-typo' ) ) . '</p>';
 
-	$spte = '<p>' . esc_html__( 'SPTE checks these rules for you. Translating WordPress, a plugin or a theme on translate.wordpress.org? This browser extension of the French-speaking WordPress association flags typography errors as you translate.', 'french-typo' ) . '</p>'
+	$spte = '<p>' . esc_html__( 'Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org.', 'french-typo' ) . '</p>'
 		. '<p>' . $link( 'https://github.com/Association-WPFR/SPTE', __( 'SPTE on GitHub', 'french-typo' ) ) . '</p>';
 
 	$editor = '<p>' . esc_html__( 'Consistency, by Loïc Antignac, fixes the typography as you type in the block editor. French Typo works at display time and keeps the spaces it inserts.', 'french-typo' ) . '</p>';
