@@ -70,8 +70,9 @@
 
 /* Inline links in a flowing line: compact, and exempt from the target size rule like links in a sentence. */
 .french-typo-card-links li {
-	display: inline;
+	display: inline-block;
 	margin: 0;
+	white-space: nowrap;
 }
 
 .french-typo-card-links li + li::before {
