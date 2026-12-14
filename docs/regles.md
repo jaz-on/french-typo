@@ -45,6 +45,7 @@ Les lettres en exposant sont des caractères Unicode ordinaires, pas une balise 
 | `1e5`, `5e-3`, `3e4` | notation scientifique |
 | `#2e2e2e`, `0x4e` | couleurs et nombres hexadécimaux |
 | `1st`, `2nd` | ordinaux anglais |
+| `1ème` | graphie non standard, laissée telle quelle (`3ème` devient bien `3e`) |
 | au-delà de `999e` | borne du plugin pour les ordinaux écrits directement |
 | `<code>a : b</code>` | zones brutes : `<pre>`, `<code>`, `<script>`, `<style>`, `<textarea>` |
 | URL, adresses e-mail, attributs HTML | jamais modifiés |

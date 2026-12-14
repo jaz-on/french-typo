@@ -106,7 +106,10 @@ In the [project wiki](https://github.com/jaz-on/french-typo/wiki) (in French): r
 
 == Screenshots ==
 
-1. Plugin settings page
+1. Settings: non-breaking spaces, characters and ordinals
+2. Settings: where to apply the rules, and the language restriction
+3. Advanced options: other areas, excluded tags and excluded blocks
+4. The same sentence without and with French Typo
 
 == Upgrade Notice ==
 
