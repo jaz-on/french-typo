@@ -201,11 +201,12 @@ function french_typo_sidebar_cards() {
 	$spte = '<p>' . esc_html__( 'Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org.', 'french-typo' ) . '</p>'
 		. '<p>' . $link( 'https://github.com/Association-WPFR/SPTE', __( 'SPTE on GitHub', 'french-typo' ) ) . '</p>';
 
-	$editor = '<p>' . sprintf(
-		/* translators: %s: "Consistency", linked to its page on WordPress.org */
-		esc_html__( 'Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time without changing your content.', 'french-typo' ),
-		$link( 'https://wordpress.org/plugins/consistency/', 'Consistency' )
-	) . '</p>';
+	$editor = '<p>' . esc_html__( 'Would you rather have the typography rules applied in your content itself?', 'french-typo' ) . '</p>'
+		. '<p>' . sprintf(
+			/* translators: %s: "Consistency", linked to its page on WordPress.org */
+			esc_html__( 'I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time without changing your content.', 'french-typo' ),
+			$link( 'https://wordpress.org/plugins/consistency/', 'Consistency' )
+		) . '</p>';
 	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
 		$editor .= '<p><strong>' . esc_html__( 'Consistency is active on this site.', 'french-typo' ) . '</strong></p>';
 	} elseif ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) ) {
@@ -799,7 +800,6 @@ function french_typo_admin_options() {
 				<div class="french-typo-panel-body"><?php echo wp_kses_post( $french_typo_card[1] ); ?></div>
 			</div>
 			<?php endforeach; ?>
-		</div>
 		</div>
 		</div>
 	</div>
