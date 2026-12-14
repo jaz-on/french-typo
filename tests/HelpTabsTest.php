@@ -101,7 +101,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertStringContainsString( 'wp-admin/plugin-install.php?s=consistency&tab=search&type=term', $content );
 	}
 
-	public function test_the_editor_card_links_to_wordpress_org_for_other_users(): void {
+	public function test_the_editor_card_has_no_install_button_for_other_users(): void {
 		$GLOBALS['french_typo_test_user_can'] = false;
 		$content                              = french_typo_sidebar_cards()['editor'][1];
 		$this->assertStringContainsString( 'https://wordpress.org/plugins/consistency/', $content );

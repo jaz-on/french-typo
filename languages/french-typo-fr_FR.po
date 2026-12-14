@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T13:47:24+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:49:15+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -123,37 +123,35 @@ msgstr "Forum de support"
 msgid "Version %1$s, by %2$s"
 msgstr "Version %1$s, par %2$s"
 
-#: includes/admin.php:196
-msgid "Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste Audras, who helped rebuild it."
-msgstr "Merci à Gilles Marchand, qui a créé French Typo, et à Jean-Baptiste Audras, qui a aidé à la reconstruire."
-
-#: includes/admin.php:198
+#: includes/admin.php:197
 msgid "The official guide to the French typography rules used to translate WordPress: a reference to check your own texts."
 msgstr "Le guide officiel des règles typographiques françaises, appliquées à la traduction de WordPress : une référence pour vérifier vos propres textes."
 
-#: includes/admin.php:199
+#: includes/admin.php:198
 msgid "Read the typography rules"
 msgstr "Lire les règles typographiques"
 
-#: includes/admin.php:201
+#: includes/admin.php:200
 msgid "Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org."
 msgstr "Vous traduisez WordPress, une extension ou un thème ? SPTE vérifie ces règles pendant la traduction sur translate.wordpress.org."
 
-#: includes/admin.php:202
+#: includes/admin.php:201
 msgid "SPTE on GitHub"
 msgstr "SPTE sur GitHub"
 
-#: includes/admin.php:204
-msgid "Consistency, by Loïc Antignac, fixes the typography as you type in the block editor. French Typo works at display time and keeps the spaces it inserts."
-msgstr "Consistency, de Loïc Antignac, corrige la typographie pendant la saisie dans l’éditeur de blocs. French Typo agit à l’affichage et conserve les espaces qu’elle insère."
+#. translators: %s: "Consistency", linked to its page on WordPress.org
+#: includes/admin.php:205
+#, php-format
+msgid "Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time."
+msgstr "Vous préférez que les règles typographiques soient appliquées dans vos contenus eux-mêmes ? Je vous conseille %s, de Loïc Antignac : l’extension corrige la typographie pendant la saisie dans l’éditeur de blocs, là où French Typo agit à l’affichage."
 
-#: includes/admin.php:206
+#: includes/admin.php:209
 msgid "Consistency is active on this site."
 msgstr "Consistency est active sur ce site."
 
 #: includes/admin.php:211
-msgid "Find Consistency in the plugin directory"
-msgstr "Trouver Consistency dans le répertoire des extensions"
+msgid "Install Consistency"
+msgstr "Installer Consistency"
 
 #: includes/admin.php:215
 msgid "About French Typo"

@@ -192,8 +192,7 @@ function french_typo_sidebar_cards() {
 	$about = '<p>'
 		/* translators: 1: version number, 2: author name linked to the author's WordPress.org profile */
 		. sprintf( esc_html__( 'Version %1$s, by %2$s', 'french-typo' ), esc_html( FRENCH_TYPO_VERSION ), $link( 'https://profiles.wordpress.org/jaz_on/', 'Jason Rouet' ) )
-		. '</p><ul class="french-typo-card-links"><li>' . implode( '</li><li>', $links ) . '</li></ul>'
-		. '<p class="description">' . esc_html__( 'Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste Audras, who helped rebuild it.', 'french-typo' ) . '</p>';
+		. '</p><ul class="french-typo-card-links"><li>' . implode( '</li><li>', $links ) . '</li></ul>';
 
 	$guide = '<p>' . esc_html__( 'The official guide to the French typography rules used to translate WordPress: a reference to check your own texts.', 'french-typo' ) . '</p>'
 		. '<p>' . $link( 'https://fr.wordpress.org/team/handbook/guide-du-traducteur/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/', __( 'Read the typography rules', 'french-typo' ) ) . '</p>';
@@ -201,14 +200,15 @@ function french_typo_sidebar_cards() {
 	$spte = '<p>' . esc_html__( 'Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org.', 'french-typo' ) . '</p>'
 		. '<p>' . $link( 'https://github.com/Association-WPFR/SPTE', __( 'SPTE on GitHub', 'french-typo' ) ) . '</p>';
 
-	$editor = '<p>' . esc_html__( 'Consistency, by Loïc Antignac, fixes the typography as you type in the block editor. French Typo works at display time and keeps the spaces it inserts.', 'french-typo' ) . '</p>';
+	$editor = '<p>' . sprintf(
+		/* translators: %s: "Consistency", linked to its page on WordPress.org */
+		esc_html__( 'Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time.', 'french-typo' ),
+		$link( 'https://wordpress.org/plugins/consistency/', 'Consistency' )
+	) . '</p>';
 	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
-		$editor .= '<p>' . esc_html__( 'Consistency is active on this site.', 'french-typo' ) . '</p>';
-	} else {
-		$url     = ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) )
-			? admin_url( 'plugin-install.php?s=consistency&tab=search&type=term' )
-			: 'https://wordpress.org/plugins/consistency/';
-		$editor .= '<p>' . $link( $url, __( 'Find Consistency in the plugin directory', 'french-typo' ) ) . '</p>';
+		$editor .= '<p><strong>' . esc_html__( 'Consistency is active on this site.', 'french-typo' ) . '</strong></p>';
+	} elseif ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) ) {
+		$editor .= '<p>' . $link( admin_url( 'plugin-install.php?s=consistency&tab=search&type=term' ), __( 'Install Consistency', 'french-typo' ), 'button' ) . '</p>';
 	}
 
 	return array(

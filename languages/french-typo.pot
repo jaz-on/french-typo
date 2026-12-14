@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T13:47:24+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:49:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
@@ -125,36 +125,34 @@ msgstr ""
 msgid "Version %1$s, by %2$s"
 msgstr ""
 
-#: includes/admin.php:196
-msgid "Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste Audras, who helped rebuild it."
-msgstr ""
-
-#: includes/admin.php:198
+#: includes/admin.php:197
 msgid "The official guide to the French typography rules used to translate WordPress: a reference to check your own texts."
 msgstr ""
 
-#: includes/admin.php:199
+#: includes/admin.php:198
 msgid "Read the typography rules"
 msgstr ""
 
-#: includes/admin.php:201
+#: includes/admin.php:200
 msgid "Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org."
 msgstr ""
 
-#: includes/admin.php:202
+#: includes/admin.php:201
 msgid "SPTE on GitHub"
 msgstr ""
 
-#: includes/admin.php:204
-msgid "Consistency, by Loïc Antignac, fixes the typography as you type in the block editor. French Typo works at display time and keeps the spaces it inserts."
+#. translators: %s: "Consistency", linked to its page on WordPress.org
+#: includes/admin.php:205
+#, php-format
+msgid "Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time."
 msgstr ""
 
-#: includes/admin.php:206
+#: includes/admin.php:209
 msgid "Consistency is active on this site."
 msgstr ""
 
 #: includes/admin.php:211
-msgid "Find Consistency in the plugin directory"
+msgid "Install Consistency"
 msgstr ""
 
 #: includes/admin.php:215
