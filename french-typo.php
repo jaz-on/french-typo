@@ -845,14 +845,15 @@ function french_typo_breadcrumbs( $items ) {
  * Normalize French ordinal abbreviations in a plain-text segment (1ère → 1re, 3ème → 3e, n-ième → nième).
  *
  * English forms (1st, 2nd) and non-standard 1ème are left unchanged. Uses UTF-8-safe patterns.
- * With `$superscript`, the suffix is written with Unicode modifier letters (1ère → 1ʳᵉ, 3ème → 3ᵉ,
- * n-ième → nⁱᵉᵐᵉ): plain text, so it is safe in titles, attributes and feeds, unlike a `<sup>` tag.
+ * With `$superscript`, the ending of every French ordinal, converted or typed that way (1er, 1re, 1res,
+ * 2e, 3es, nième), is written with Unicode modifier letters (1ʳᵉ, 3ᵉ, nⁱᵉᵐᵉ): plain text, so it is
+ * safe in titles, attributes and feeds, unlike a `<sup>` tag.
  *
  * @since 1.2.0
  * @since 1.3.0 Added `$superscript`.
  *
  * @param string $segment     Text segment (no HTML tags).
- * @param bool   $superscript Whether to write the suffix as superscript letters.
+ * @param bool   $superscript Whether to write the ending as superscript letters.
  * @return string|null Segment with ordinal abbreviations normalized, or null when a regex fails
  *                      (invalid UTF-8): the caller must then keep the original text.
  */
@@ -864,34 +865,19 @@ function french_typo_apply_ordinal_abbreviations( $segment, $superscript = false
 		return $segment;
 	}
 
-	// Safe entry gate: the three patterns below all need an è / È (UTF-8 bytes C3 A8 / C3 88). Without one,
-	// nothing can match, so skip them. Invalid UTF-8 must still give null, as the patterns' `u` flag would.
-	if ( false === strpos( $segment, "\xC3\xA8" ) && false === strpos( $segment, "\xC3\x88" ) ) {
+	// Safe entry gate: the conversions below all need an è / È (UTF-8 bytes C3 A8 / C3 88), and the
+	// superscript pass a digit or an n / x. Without any of them nothing can match, so skip the patterns.
+	// Invalid UTF-8 must still give null, as the patterns' `u` flag would.
+	$may_convert = false !== strpos( $segment, "\xC3\xA8" ) || false !== strpos( $segment, "\xC3\x88" );
+	if ( ! $may_convert && ! ( $superscript && 1 === preg_match( '/[0-9]|ième/', $segment ) ) ) {
 		return false === preg_match( '//u', $segment ) ? null : $segment;
 	}
-
-	// Letters of the suffixes, plain or superscript (modifier letters U+02B3, U+1D49, U+1D3F, U+1D31…).
-	$letters = $superscript
-		? array(
-			'r'    => "\u{02B3}",
-			'R'    => "\u{1D3F}",
-			'e'    => "\u{1D49}",
-			'E'    => "\u{1D31}",
-			'ieme' => "\u{2071}\u{1D49}\u{1D50}\u{1D49}",
-		)
-		: array(
-			'r'    => 'r',
-			'R'    => 'R',
-			'e'    => 'e',
-			'E'    => 'E',
-			'ieme' => 'ième',
-		);
 
 	// Indefinite ordinals: n-ième / x-ième (hyphen, non-breaking hyphen, en dash).
 	$segment = preg_replace_callback(
 		'#(?<![\p{L}\p{N}])([nNxX])([\-\x{2011}\x{2013}])ième(?![\p{L}\p{N}])#iu',
-		static function ( $m ) use ( $letters ) {
-			return $m[1] . $letters['ieme'];
+		static function ( $m ) {
+			return $m[1] . 'ième';
 		},
 		$segment
 	);
@@ -902,13 +888,13 @@ function french_typo_apply_ordinal_abbreviations( $segment, $superscript = false
 	// Feminine first: 1ère → 1re (not 11ère, 21ère, etc.).
 	$segment = preg_replace_callback(
 		'#(?<![0-9])1(?![0-9])(ère)#iu',
-		static function ( $m ) use ( $letters ) {
+		static function ( $m ) {
 			$s       = $m[1];
 			$first   = mb_substr( $s, 0, 1, 'UTF-8' );
 			$last    = mb_substr( $s, 2, 1, 'UTF-8' );
 			$r_upper = ( mb_strtoupper( $first, 'UTF-8' ) === $first && preg_match( '/\p{L}/u', $first ) );
-			$r_char  = $r_upper ? $letters['R'] : $letters['r'];
-			$e_char  = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? $letters['E'] : $letters['e'];
+			$r_char  = $r_upper ? 'R' : 'r';
+			$e_char  = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? 'E' : 'e';
 			return '1' . $r_char . $e_char;
 		},
 		$segment
@@ -920,17 +906,60 @@ function french_typo_apply_ordinal_abbreviations( $segment, $superscript = false
 	// Abbreviated ordinals ≥ 2: Nème → Ne for N in 2–999 (single digit 2–9 or 10–999).
 	$segment = preg_replace_callback(
 		'#(?<![0-9])((?:[2-9]|[1-9][0-9]{1,2}))(ème)(?![0-9])#iu',
-		static function ( $m ) use ( $letters ) {
+		static function ( $m ) {
 			$num  = $m[1];
 			$suf  = $m[2];
 			$last = mb_substr( $suf, -1, 1, 'UTF-8' );
-			$e_ch = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? $letters['E'] : $letters['e'];
+			$e_ch = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? 'E' : 'e';
 			return $num . $e_ch;
 		},
 		$segment
 	);
+	if ( null === $segment || ! $superscript ) {
+		return $segment; // Null on failure, see @return.
+	}
 
-	return $segment; // Null on failure, see @return.
+	// Superscript: the ending of 1er / 1re / 1ers / 1res, of 2e to 999e (and their plural) and of nième / xième,
+	// converted above or typed that way. Not 1e (a letter in 1e5), and not when a digit, a letter or a
+	// number sign follows (5e-3, 1e5, 3e3e3e): only a real ordinal is touched.
+	$map    = array(
+		'r' => "\u{02B3}",
+		'R' => "\u{1D3F}",
+		'e' => "\u{1D49}",
+		'E' => "\u{1D31}",
+		's' => "\u{02E2}",
+		'S' => "\u{02E2}",
+		'i' => "\u{2071}",
+		'I' => "\u{2071}",
+		'è' => "\u{1D49}",
+		'È' => "\u{1D31}",
+		'm' => "\u{1D50}",
+		'M' => "\u{1D50}",
+	);
+	$to_sup = static function ( $suffix ) use ( $map ) {
+		$out = '';
+		foreach ( preg_split( '//u', $suffix, -1, PREG_SPLIT_NO_EMPTY ) as $char ) {
+			$out .= isset( $map[ $char ] ) ? $map[ $char ] : $char;
+		}
+		return $out;
+	};
+	$stop   = '(?![\p{L}\p{N}]|[\-\x{2011}\x{2013}\x{2212}+.,]\p{N})';
+
+	return preg_replace_callback(
+		'#(?<![\p{L}\p{N}])(?:(1)(er|re)(s?)|([2-9]|[1-9][0-9]{1,2})(e)(s?)|([nNxX])(ième))' . $stop . '#iu',
+		static function ( $m ) use ( $to_sup ) {
+			// Groups 1–3: first; 4–6: second and later; 7–8: n-ième / x-ième. Trailing groups that did not
+			// take part in the match are absent from $m, so the last group present tells the branch.
+			if ( isset( $m[8] ) ) {
+				return $m[7] . $to_sup( $m[8] );
+			}
+			if ( isset( $m[5] ) ) {
+				return $m[4] . $to_sup( $m[5] . $m[6] );
+			}
+			return $m[1] . $to_sup( $m[2] . $m[3] );
+		},
+		$segment
+	); // Null on failure, see @return.
 }
 
 /**

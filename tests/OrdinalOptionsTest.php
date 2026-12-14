@@ -72,4 +72,40 @@ class OrdinalOptionsTest extends FrenchTypoTestCase {
 		$html = ob_get_clean();
 		$this->assertStringContainsString( 'french_typo_options[ordinal_superscript]', $html );
 	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public function superscript_forms(): array {
+		$e = "\u{1D49}";
+		$r = "\u{02B3}";
+		$s = "\u{02E2}";
+		return array(
+			'typed 1re'            => array( 'La 1re fois', "La 1{$r}{$e} fois" ),
+			'typed 1er'            => array( 'Le 1er jour', "Le 1{$e}{$r} jour" ),
+			'typed plural 1res'    => array( 'Les 1res', "Les 1{$r}{$e}{$s}" ),
+			'typed 2e'             => array( 'La 2e place', "La 2{$e} place" ),
+			'typed plural 3es'     => array( 'Les 3es', "Les 3{$e}{$s}" ),
+			'two digits'           => array( 'Le 21e siècle', "Le 21{$e} siècle" ),
+			'three digits'         => array( 'La 100e', "La 100{$e}" ),
+			'typed nième'          => array( 'La nième fois', "La n\u{2071}{$e}\u{1D50}{$e} fois" ),
+			'1e is left alone'     => array( 'Un 1e raté', 'Un 1e raté' ),
+			'scientific notation'  => array( 'Vaut 5e-3 ou 2e3 ou 1e5', 'Vaut 5e-3 ou 2e3 ou 1e5' ),
+			'hex and identifiers'  => array( 'Couleur #2e2e2e, 0x4e, abc3e', 'Couleur #2e2e2e, 0x4e, abc3e' ),
+			'above 999 and 3e4'    => array( 'Le 1000e et le 3e4', 'Le 1000e et le 3e4' ),
+			'english ordinals'     => array( 'The 1st and 2nd', 'The 1st and 2nd' ),
+		);
+	}
+
+	/**
+	 * @dataProvider superscript_forms
+	 */
+	public function test_superscript_covers_the_forms_typed_directly( string $input, string $expected ): void {
+		$GLOBALS['french_typo_test_options_override'] = array( 'ordinal_superscript' => true );
+		$this->assertSame( $expected, french_typo_replace( $input ) );
+	}
+
+	public function test_typed_forms_stay_plain_without_the_superscript_option(): void {
+		$this->assertSame( 'La 1re, le 1er, la 2e, les 3es', french_typo_replace( 'La 1re, le 1er, la 2e, les 3es' ) );
+	}
 }
