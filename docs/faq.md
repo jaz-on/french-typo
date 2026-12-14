@@ -179,7 +179,7 @@ Yes, you can use custom WordPress filters to disable processing for certain cont
 
 ### Can I exclude some tags from typography, for example headings?
 
-Yes, with the `french_typo_excluded_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: see [`french_typo_excluded_tags`](api.md#filter-french_typo_excluded_tags) for the example and the explanation.
+Yes: the "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, or the `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: see [`french_typo_excluded_tags`](api.md#filter-french_typo_excluded_tags) for the example and the explanation.
 
 ### Does the plugin respect HTML and shortcodes?
 

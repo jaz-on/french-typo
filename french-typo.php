@@ -128,6 +128,9 @@ function french_typo_hooks() {
 	// Generic filter for custom fields and other content.
 	add_filter( 'french_typo_process_text', 'french_typo_replace' );
 
+	// Blocks listed in the settings or by the `french_typo_excluded_blocks` filter are left untouched.
+	add_filter( 'render_block', 'french_typo_render_block', 10, 2 );
+
 	// Only load admin functionality when in WordPress admin area.
 	if ( is_admin() ) {
 		add_action( 'admin_menu', 'french_typo_admin_menu' );
@@ -184,6 +187,9 @@ function french_typo_get_options() {
 			// Language restriction (1.2.2).
 			'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
 			'language_restriction_locales' => array(),
+			// Exclusions (1.3.0): comma-separated tag names and block names left untouched.
+			'excluded_tags'                => '',
+			'excluded_blocks'              => '',
 			'mlp_notice_dismissed'         => false,
 		);
 
@@ -284,10 +290,10 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 
 	// Extra skipped tags (`french_typo_excluded_tags` filter) behave like raw-text tags.
 	$extra_flip = array();
-	$fast_regex = '/script|style|pre|code|textarea/i';
+	$fast_regex = '/script|style|pre|code|textarea|french-typo-skip/i';
 	if ( ! empty( $extra_tags ) ) {
 		$extra_flip = array_flip( $extra_tags );
-		$fast_regex = '/script|style|pre|code|textarea|' . implode( '|', array_map( 'preg_quote', $extra_tags ) ) . '/i';
+		$fast_regex = '/script|style|pre|code|textarea|french-typo-skip|' . implode( '|', array_map( 'preg_quote', $extra_tags ) ) . '/i';
 	}
 
 	// Fast reject: a segment that never mentions one of the raw-text names (in any case, with
@@ -296,8 +302,25 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 		return;
 	}
 
-	// HTML comments (and wp:* block delimiters) never open or close a raw zone.
+	// HTML comments (and wp:* block delimiters) never open or close a raw zone, except the two markers
+	// that french_typo_render_block() puts around the output of an excluded block.
 	if ( 0 === strncmp( $segment, '<!--', 4 ) ) {
+		if ( '<!--french-typo-skip-->' === $segment ) {
+			$stack[] = 'french-typo-skip';
+			if ( is_array( $stack_idx ) ) {
+				$stack_idx[] = $segment_idx;
+			}
+		} elseif ( '<!--/french-typo-skip-->' === $segment ) {
+			for ( $k = count( $stack ) - 1; $k >= 0; $k-- ) {
+				if ( 'french-typo-skip' === $stack[ $k ] ) {
+					array_splice( $stack, $k );
+					if ( is_array( $stack_idx ) ) {
+						array_splice( $stack_idx, $k );
+					}
+					break;
+				}
+			}
+		}
 		return;
 	}
 
@@ -354,26 +377,50 @@ function french_typo_markup_stack_update( array &$stack, $segment, $segment_idx 
 }
 
 /**
+ * Split a comma or space separated list of names and keep the valid, unique, lowercase ones.
+ *
+ * @since 1.3.0
+ *
+ * @param mixed  $value   Raw list (anything but a string is treated as empty).
+ * @param string $pattern PCRE that every name must match.
+ * @return string[] Valid names, in order.
+ */
+function french_typo_parse_name_list( $value, $pattern ) {
+	if ( ! is_string( $value ) || '' === trim( $value ) ) {
+		return array();
+	}
+	$names = array();
+	foreach ( preg_split( '/[\s,]+/', strtolower( $value ), -1, PREG_SPLIT_NO_EMPTY ) as $name ) {
+		if ( preg_match( $pattern, $name ) ) {
+			$names[] = $name;
+		}
+	}
+	return array_values( array_unique( $names ) );
+}
+
+/**
  * Tags whose content is left untouched in addition to the raw-text ones (script, style, pre, code, textarea).
  *
  * Same idea as core's `no_texturize_tags` filter. Some blocks (the table of contents of Kadence Blocks)
  * compare the raw heading text with the rendered one to anchor headings, and non-breaking spaces break
- * that comparison: the `french_typo_excluded_tags` filter lets a site leave such tags (e.g. h1 to h6) alone.
- * Nothing is skipped by default.
+ * that comparison: a site can leave such tags (e.g. h1 to h6) alone, from the settings page or with the
+ * `french_typo_excluded_tags` filter. Nothing is excluded by default.
  *
  * @since 1.3.0
  *
  * @return string[] Lowercase tag names.
  */
 function french_typo_get_excluded_tags() {
-	$tags = array();
+	$options = french_typo_get_options();
+	$tags    = french_typo_parse_name_list( isset( $options['excluded_tags'] ) ? $options['excluded_tags'] : '', '/^[a-z][a-z0-9]*$/' );
 	if ( function_exists( 'apply_filters' ) ) {
 		/**
 		 * Filters the tags whose content French Typo leaves untouched.
 		 *
 		 * @since 1.3.0
 		 *
-		 * @param string[] $tags Lowercase tag names, e.g. array( 'h2', 'figcaption' ). Empty by default.
+		 * @param string[] $tags Lowercase tag names, e.g. array( 'h2', 'figcaption' ). Starts with the tags
+		 *                       entered in the settings, empty by default.
 		 */
 		$tags = apply_filters( 'french_typo_excluded_tags', $tags );
 	}
@@ -385,6 +432,75 @@ function french_typo_get_excluded_tags() {
 		}
 	}
 	return array_values( array_unique( $clean ) );
+}
+
+/**
+ * Blocks whose whole output is left untouched.
+ *
+ * Counterpart of french_typo_get_excluded_tags() for blocks, from the settings page or the
+ * `french_typo_excluded_blocks` filter. Nothing is excluded by default. The result is computed once
+ * per request because it is read for every rendered block.
+ *
+ * @since 1.3.0
+ *
+ * @return string[] Block names such as `kadence/tableofcontents`.
+ */
+function french_typo_get_excluded_blocks() {
+	static $cached = null;
+
+	if ( defined( 'FRENCH_TYPO_TEST_NO_OPTIONS_CACHE' ) && FRENCH_TYPO_TEST_NO_OPTIONS_CACHE ) {
+		$cached = null;
+	}
+	if ( null !== $cached ) {
+		return $cached;
+	}
+
+	$pattern = '#^[a-z0-9-]+/[a-z0-9-]+$#';
+	$options = french_typo_get_options();
+	$blocks  = french_typo_parse_name_list( isset( $options['excluded_blocks'] ) ? $options['excluded_blocks'] : '', $pattern );
+	if ( function_exists( 'apply_filters' ) ) {
+		/**
+		 * Filters the blocks whose output French Typo leaves untouched.
+		 *
+		 * @since 1.3.0
+		 *
+		 * @param string[] $blocks Block names, e.g. array( 'core/code', 'kadence/tableofcontents' ). Starts
+		 *                         with the blocks entered in the settings, empty by default.
+		 */
+		$blocks = apply_filters( 'french_typo_excluded_blocks', $blocks );
+	}
+	$clean = array();
+	foreach ( $blocks as $block ) {
+		$block = strtolower( trim( $block ) );
+		if ( preg_match( $pattern, $block ) ) {
+			$clean[] = $block;
+		}
+	}
+	$cached = array_values( array_unique( $clean ) );
+	return $cached;
+}
+
+/**
+ * Mark the output of an excluded block so that french_typo_replace() skips it.
+ *
+ * The markers are HTML comments, removed again by french_typo_replace(). They are the only comments
+ * that open or close a raw zone in french_typo_markup_stack_update().
+ *
+ * @since 1.3.0
+ *
+ * @param string $content Rendered block HTML.
+ * @param array  $block   Parsed block.
+ * @return string Block HTML, wrapped in the markers when the block is excluded.
+ */
+function french_typo_render_block( $content, $block ) {
+	if ( '' === $content || empty( $block['blockName'] ) ) {
+		return $content;
+	}
+	$excluded = french_typo_get_excluded_blocks();
+	if ( empty( $excluded ) || ! in_array( $block['blockName'], $excluded, true ) ) {
+		return $content;
+	}
+	return '<!--french-typo-skip-->' . $content . '<!--/french-typo-skip-->';
 }
 
 /**
@@ -1167,6 +1283,11 @@ function french_typo_replace( $text, $post_id = null ) {
 		}
 	}
 
+	// Remove the markers put around excluded blocks by french_typo_render_block().
+	if ( false !== strpos( $text, 'french-typo-skip' ) ) {
+		$text = str_replace( array( '<!--french-typo-skip-->', '<!--/french-typo-skip-->' ), '', $text );
+	}
+
 	if ( $use_cache ) {
 		if ( count( $cache ) >= $cache_max_size ) {
 			$cache = array_slice( $cache, 10, null, true );
@@ -1398,116 +1519,6 @@ function french_typo_admin_init() {
 }
 
 /**
- * HTML fragment listing raw markup regions where typography does not run (settings UI). Not translated.
- *
- * @since 1.2.1
- *
- * @return string Markup fragment using encoded angle brackets.
- */
-function french_typo_settings_raw_markup_exclusions_html() {
-	return '&lt;script&gt;, &lt;style&gt;, nested &lt;pre&gt;/&lt;code&gt;, and &lt;textarea&gt;';
-}
-
-/**
- * Gutenberg Verse vs Code block markup tokens for settings UI. Not translated.
- *
- * @since 1.2.1
- *
- * @return string Comma-separated terms wrapped in code tags.
- */
-function french_typo_settings_gutenberg_verse_code_terms_html() {
-	return implode(
-		', ',
-		array(
-			'<code>pre</code>',
-			'<code>wp-block-verse</code>',
-			'<code>wp-block-code</code>',
-		)
-	);
-}
-
-/**
- * Character replacement examples for settings UI. Not translated.
- *
- * @since 1.2.1
- *
- * @return string HTML summary of (c)/(r)/(tm) mappings.
- */
-function french_typo_settings_character_replacements_html() {
-	return implode(
-		'; ',
-		array(
-			'<code>(c)</code> &rarr; <code>&#169;</code>',
-			'<code>(r)</code> &rarr; <code>&#174;</code>',
-			'<code>(tm)</code> / <code>(TM)</code> &rarr; <code>&#8482;</code>',
-		)
-	);
-}
-
-/**
- * Ordinal abbreviation examples for settings UI. Not translated.
- *
- * @since 1.2.1
- *
- * @return string HTML summary of normalized forms.
- */
-function french_typo_settings_ordinal_examples_html() {
-	return implode(
-		'; ',
-		array(
-			'<code>1ère</code> &rarr; <code>1re</code>',
-			'<code>3ème</code> &rarr; <code>3e</code>',
-			'<code>n-ième</code> &rarr; <code>nième</code>',
-		)
-	);
-}
-
-/**
- * Display description text for the non-breaking spaces section.
- *
- * @since 1.0.0
- */
-function french_typo_narrow_space_text() {
-	?>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-			/* translators: %1$s and %2$s are URL attributes (escaped). %3$s is a list of punctuation characters. */
-				__( 'This plugin automatically handles <a href="%1$s" target="_blank" rel="noopener noreferrer">non-breaking spaces</a> or <a href="%2$s" target="_blank" rel="noopener noreferrer">thin non-breaking spaces</a> for the characters %3$s.', 'french-typo' ),
-				esc_url( 'https://en.wikipedia.org/wiki/Non-breaking_space' ),
-				esc_url( 'https://en.wikipedia.org/wiki/Non-breaking_space#Narrow_non-breaking_space' ),
-				wp_sprintf_l( '%l', array( '<code>;</code>', '<code>:</code>', '<code>!</code>', '<code>?</code>', '<code>%</code>', '<code>«</code>', '<code>»</code>' ) )
-			)
-		);
-		?>
-	</p>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-				/* translators: %s: list of raw markup regions where narrow spaces are not inserted (encoded tag names, not translated). */
-				__( 'Narrow spaces are <strong>not</strong> inserted inside raw markup: %s', 'french-typo' ),
-				french_typo_settings_raw_markup_exclusions_html()
-			)
-		);
-		?>
-	</p>
-	<p>
-		<?php
-		esc_html_e(
-			'In the block editor, Verse blocks still receive typography unless the same paragraph is also treated as a Code block.',
-			'french-typo'
-		);
-		?>
-	</p>
-	<p>
-		<?php echo wp_kses_post( french_typo_settings_gutenberg_verse_code_terms_html() ); ?>
-	</p>
-	<?php
-}
-
-/**
  * Render the non-breaking spaces settings field.
  *
  * @since 1.0.0
@@ -1515,6 +1526,17 @@ function french_typo_narrow_space_text() {
 function french_typo_narrow_space() {
 	$options = french_typo_get_options();
 	?>
+	<p>
+		<?php
+		echo wp_kses_post(
+			sprintf(
+				/* translators: %s: list of punctuation characters, each in a code tag. */
+				__( 'A non-breaking space is added before %s, and inside « » quotation marks. Your stored content is never changed.', 'french-typo' ),
+				wp_sprintf_l( '%l', array( '<code>;</code>', '<code>:</code>', '<code>!</code>', '<code>?</code>', '<code>%</code>' ) )
+			)
+		);
+		?>
+	</p>
 	<div class="french-typo-checkbox-group">
 		<label>
 			<input type="radio" name="french_typo_options[narrow_space]" value="0" <?php checked( $options['narrow_space'], false ); ?> />
@@ -1522,141 +1544,62 @@ function french_typo_narrow_space() {
 		</label>
 		<label>
 			<input type="radio" name="french_typo_options[narrow_space]" value="1" <?php checked( $options['narrow_space'], "\u{00A0}" ); ?> />
-			<?php
-			printf(
-				/* translators: %s are both HTML entity codes */
-				esc_html__( 'Enable and use regular non-breaking spaces (HTML entity %1$s or %2$s)', 'french-typo' ),
-				'<code>&amp;nbsp;</code>',
-				'<code>&amp;#160;</code>'
-			);
-			?>
+			<?php esc_html_e( 'Regular non-breaking space (U+00A0)', 'french-typo' ); ?>
 		</label>
 		<label>
 			<input type="radio" name="french_typo_options[narrow_space]" value="2" <?php checked( $options['narrow_space'], "\u{202F}" ); ?> />
-			<?php
-			printf(
-				/* translators: %s is an HTML entity code */
-				esc_html__( 'Enable and use thin non-breaking spaces (HTML entity %s)', 'french-typo' ),
-				'<code>&amp;#8239;</code>'
-			);
-			?>
+			<?php esc_html_e( 'Thin non-breaking space (U+202F)', 'french-typo' ); ?>
 		</label>
 	</div>
 	<p class="description">
-		<?php esc_html_e( 'Non-breaking spaces stay off until you pick regular or thin above and save your settings at least once (or they remain off if you keep disabling this feature).', 'french-typo' ); ?>
-	</p>
-	<p class="description">
-		<?php esc_html_e( 'Note: The thin non-breaking space may not display correctly. This depends on the font, browser version, and operating system used.', 'french-typo' ); ?>
+		<?php esc_html_e( 'The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system.', 'french-typo' ); ?>
 	</p>
 	<?php
 }
 
 /**
- * Display description text for the special characters section.
+ * Render the special characters and ordinal abbreviations fields.
  *
  * @since 1.0.0
  */
-function french_typo_special_characters_text() {
-	?>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-				/* translators: %s: HTML list of character-to-symbol mappings built in PHP (not translated). */
-				__( 'The following character sequences are replaced: %s', 'french-typo' ),
-				french_typo_settings_character_replacements_html()
-			)
-		);
-		?>
-	</p>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-				/* translators: %s: list of raw markup regions (encoded tag names, not translated). */
-				__( 'These replacements use the same raw-markup rules as narrow spaces: they do not run inside %s.', 'french-typo' ),
-				french_typo_settings_raw_markup_exclusions_html()
-			)
-		);
-		?>
-	</p>
-	<?php
-}
-
-/**
- * Render the special characters settings field.
- *
- * @since 1.0.0
- */
-function french_typo_special_characters() {
+function french_typo_characters() {
 	$options = french_typo_get_options();
 	?>
 	<div class="french-typo-checkbox-group">
 		<label>
 			<input type="checkbox" name="french_typo_options[special_characters]" value="1" <?php checked( $options['special_characters'], 1 ); ?> />
-			<?php esc_html_e( 'Replace special characters', 'french-typo' ); ?>
+			<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %1$s, %2$s, %3$s: the sequences (c), (r) and (tm) in code tags; %4$s, %5$s, %6$s: the symbols they become. */
+					__( 'Replace %1$s, %2$s and %3$s with %4$s, %5$s and %6$s', 'french-typo' ),
+					'<code>(c)</code>',
+					'<code>(r)</code>',
+					'<code>(tm)</code>',
+					'©',
+					'®',
+					'™'
+				)
+			);
+			?>
 		</label>
-	</div>
-	<?php
-}
-
-/**
- * Display description text for the ordinal abbreviations section.
- *
- * @since 1.2.0
- */
-function french_typo_ordinal_abbreviations_text() {
-	?>
-	<p>
-		<?php
-		esc_html_e(
-			'Normalizes common French ordinal abbreviations in running text. Typical normalizations:',
-			'french-typo'
-		);
-		?>
-	</p>
-	<p>
-		<?php echo wp_kses_post( french_typo_settings_ordinal_examples_html() ); ?>
-	</p>
-	<p>
-		<?php
-		esc_html_e(
-			'English forms such as 1st and 2nd are left as-is; non-standard 1ème is unchanged.',
-			'french-typo'
-		);
-		?>
-	</p>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-				/* translators: %s: list of raw markup regions (encoded tag names, not translated). */
-				__( 'These rules use the same raw-markup boundaries as narrow spaces and special characters: they do not run inside %s.', 'french-typo' ),
-				french_typo_settings_raw_markup_exclusions_html()
-			)
-		);
-		?>
-	</p>
-	<p class="description">
-		<?php esc_html_e( 'Enabled by default when the option has never been saved. After upgrading, turn this off here if you prefer to keep forms like 3ème in displayed text.', 'french-typo' ); ?>
-	</p>
-	<?php
-}
-
-/**
- * Render the ordinal abbreviations settings field.
- *
- * @since 1.2.0
- */
-function french_typo_ordinal_abbreviations() {
-	$options = french_typo_get_options();
-	?>
-	<div class="french-typo-checkbox-group">
 		<label>
 			<input type="checkbox" name="french_typo_options[ordinal_abbreviations]" value="1" <?php checked( ! empty( $options['ordinal_abbreviations'] ) ); ?> />
-			<?php esc_html_e( 'Normalize French ordinal abbreviations', 'french-typo' ); ?>
+			<?php
+			echo wp_kses_post(
+				sprintf(
+					/* translators: %1$s, %2$s: examples of ordinal abbreviations, each in a code tag. */
+					__( 'Normalize French ordinal abbreviations (%1$s becomes %2$s)', 'french-typo' ),
+					'<code>1ère</code>',
+					'<code>1re</code>'
+				)
+			);
+			?>
 		</label>
 	</div>
+	<p class="description">
+		<?php esc_html_e( 'English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are.', 'french-typo' ); ?>
+	</p>
 	<?php
 }
 
@@ -1704,6 +1647,8 @@ function french_typo_options_validate( $input ) {
 		$defaults + array(
 			'language_restriction_mode'    => true,
 			'language_restriction_locales' => true,
+			'excluded_tags'                => true,
+			'excluded_blocks'              => true,
 		)
 	);
 
@@ -1719,7 +1664,9 @@ function french_typo_options_validate( $input ) {
 	$locales_value = isset( $validated['language_restriction_locales'] ) && is_array( $validated['language_restriction_locales'] )
 		? $validated['language_restriction_locales']
 		: array();
-	unset( $validated['language_restriction_mode'], $validated['language_restriction_locales'] );
+	$tags_value    = isset( $validated['excluded_tags'] ) ? $validated['excluded_tags'] : '';
+	$blocks_value  = isset( $validated['excluded_blocks'] ) ? $validated['excluded_blocks'] : '';
+	unset( $validated['language_restriction_mode'], $validated['language_restriction_locales'], $validated['excluded_tags'], $validated['excluded_blocks'] );
 
 	// Convert all remaining values to booleans.
 	foreach ( $validated as $key => $value ) {
@@ -1753,133 +1700,17 @@ function french_typo_options_validate( $input ) {
 	}
 	$validated['language_restriction_locales'] = array_values( array_unique( $clean_locales ) );
 
+	// Excluded tags and blocks: stored as a clean, comma-separated list (invalid names are dropped).
+	$validated['excluded_tags']   = implode( ', ', french_typo_parse_name_list( $tags_value, '/^[a-z][a-z0-9]*$/' ) );
+	$validated['excluded_blocks'] = implode( ', ', french_typo_parse_name_list( $blocks_value, '#^[a-z0-9-]+/[a-z0-9-]+$#' ) );
+
 	return $validated;
 }
 
 /**
- * Display description text for the content types section.
+ * Render the content areas settings field (titles, content, excerpts, comments).
  *
- * @since 1.0.0
- */
-function french_typo_content_types_text() {
-	?>
-	<p><?php esc_html_e( 'Turn typography on or off for post and page titles and main content. Excerpts and all other areas are controlled under advanced options below.', 'french-typo' ); ?></p>
-	<?php
-}
-
-/**
- * Display description text for the advanced options section.
- *
- * @since 1.0.0
- */
-function french_typo_advanced_text() {
-	?>
-	<p><?php esc_html_e( 'Typography rules also apply to many other areas: widgets, menus, excerpts, custom fields, taxonomies, archives, comments, RSS feeds, REST API, user profiles, and breadcrumbs.', 'french-typo' ); ?></p>
-	<p><?php esc_html_e( 'RSS feeds only run typography when RSS is enabled plus the matching area: titles (RSS + titles), full content (RSS + post content), excerpts (RSS + excerpts), comments (RSS + comments).', 'french-typo' ); ?></p>
-	<p><?php esc_html_e( 'REST API responses require REST API enabled plus titles/content/excerpts as appropriate for each field.', 'french-typo' ); ?></p>
-	<p><?php esc_html_e( 'Meta descriptions and social tags (Open Graph, Twitter Cards) from SEO plugins (Yoast SEO, Rank Math, SEOPress) are processed automatically when those integrations are enabled.', 'french-typo' ); ?></p>
-	<p>
-		<?php
-		echo wp_kses_post(
-			sprintf(
-			/* translators: %s is a code example. */
-				__( 'You can process custom text in PHP with the filter %s.', 'french-typo' ),
-				'<code>apply_filters( \'french_typo_process_text\', $text )</code>'
-			)
-		);
-		?>
-	</p>
-	<?php
-}
-
-/**
- * Render the advanced options settings field.
- *
- * @since 1.0.0
- */
-function french_typo_advanced() {
-	$options = french_typo_get_options();
-	?>
-	<details class="french-typo-advanced-details">
-		<summary class="french-typo-advanced-toggle">
-			<span class="french-typo-toggle-text"><?php esc_html_e( 'Show advanced options', 'french-typo' ); ?></span>
-		</summary>
-		<div class="french-typo-advanced-content">
-			<!-- Core WordPress Areas -->
-			<div class="french-typo-checkbox-subgroup">
-				<h3 class="french-typo-checkbox-subgroup-title"><?php esc_html_e( 'Core WordPress Areas', 'french-typo' ); ?></h3>
-				<div class="french-typo-checkbox-group">
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_excerpts]" value="1" <?php checked( $options['apply_to_excerpts'], true ); ?> />
-						<?php esc_html_e( 'Excerpts', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_widgets]" value="1" <?php checked( $options['apply_to_widgets'], true ); ?> />
-						<?php esc_html_e( 'Widgets (text widgets and widget titles)', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_menus]" value="1" <?php checked( $options['apply_to_menus'], true ); ?> />
-						<?php esc_html_e( 'Menu items', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_archives]" value="1" <?php checked( $options['apply_to_archives'], true ); ?> />
-						<?php esc_html_e( 'Archives (titles and descriptions)', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_comments]" value="1" <?php checked( $options['apply_to_comments'], true ); ?> />
-						<?php esc_html_e( 'Comment text and author names', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_user_profiles]" value="1" <?php checked( $options['apply_to_user_profiles'], true ); ?> />
-						<?php esc_html_e( 'User profiles (descriptions)', 'french-typo' ); ?>
-					</label>
-				</div>
-			</div>
-
-			<!-- Custom Content -->
-			<div class="french-typo-checkbox-subgroup">
-				<h3 class="french-typo-checkbox-subgroup-title"><?php esc_html_e( 'Custom Content', 'french-typo' ); ?></h3>
-				<div class="french-typo-checkbox-group">
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_custom_fields]" value="1" <?php checked( $options['apply_to_custom_fields'], true ); ?> />
-						<?php esc_html_e( 'Custom fields (ACF, Meta Box, etc.)', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_taxonomies]" value="1" <?php checked( $options['apply_to_taxonomies'], true ); ?> />
-						<?php esc_html_e( 'Taxonomies (categories, tags, custom taxonomies)', 'french-typo' ); ?>
-					</label>
-				</div>
-			</div>
-
-			<!-- Integrations -->
-			<div class="french-typo-checkbox-subgroup">
-				<h3 class="french-typo-checkbox-subgroup-title"><?php esc_html_e( 'Integrations', 'french-typo' ); ?></h3>
-				<div class="french-typo-checkbox-group">
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_rss]" value="1" <?php checked( $options['apply_to_rss'], true ); ?> />
-						<?php esc_html_e( 'RSS feeds', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_rest_api]" value="1" <?php checked( $options['apply_to_rest_api'], true ); ?> />
-						<?php esc_html_e( 'REST API responses', 'french-typo' ); ?>
-					</label>
-					<label>
-						<input type="checkbox" name="french_typo_options[apply_to_breadcrumbs]" value="1" <?php checked( $options['apply_to_breadcrumbs'], true ); ?> />
-						<?php esc_html_e( 'Breadcrumbs (Yoast, Rank Math, SEOPress)', 'french-typo' ); ?>
-					</label>
-				</div>
-			</div>
-
-			<p class="description">
-				<?php esc_html_e( 'By default, all additional content areas are processed.', 'french-typo' ); ?>
-			</p>
-		</div>
-	</details>
-	<?php
-}
-
-/**
- * Render the content types settings field.
+ * The other areas live in the advanced options.
  *
  * @since 1.0.0
  */
@@ -1895,28 +1726,113 @@ function french_typo_content_types() {
 			<input type="checkbox" name="french_typo_options[apply_to_content]" value="1" <?php checked( $options['apply_to_content'], true ); ?> />
 			<?php esc_html_e( 'Post and page content', 'french-typo' ); ?>
 		</label>
+		<label>
+			<input type="checkbox" name="french_typo_options[apply_to_excerpts]" value="1" <?php checked( $options['apply_to_excerpts'], true ); ?> />
+			<?php esc_html_e( 'Excerpts', 'french-typo' ); ?>
+		</label>
+		<label>
+			<input type="checkbox" name="french_typo_options[apply_to_comments]" value="1" <?php checked( $options['apply_to_comments'], true ); ?> />
+			<?php esc_html_e( 'Comment text and author names', 'french-typo' ); ?>
+		</label>
 	</div>
 	<p class="description">
-		<?php esc_html_e( 'By default, both titles and content are processed. Use advanced options for excerpts and other areas.', 'french-typo' ); ?>
+		<?php esc_html_e( 'Widgets, menus, archives and the other areas are in the advanced options below.', 'french-typo' ); ?>
 	</p>
 	<?php
 }
 
 /**
- * Display description text for the language restriction section.
+ * Render the advanced options: other areas, excluded tags and blocks.
  *
- * @since 1.2.2
+ * @since 1.0.0
  */
-function french_typo_language_restriction_text() {
+function french_typo_advanced() {
+	$options = french_typo_get_options();
+	$areas   = array(
+		'apply_to_widgets'       => __( 'Widgets (text widgets and widget titles)', 'french-typo' ),
+		'apply_to_menus'         => __( 'Menu items', 'french-typo' ),
+		'apply_to_archives'      => __( 'Archives (titles and descriptions)', 'french-typo' ),
+		'apply_to_taxonomies'    => __( 'Taxonomies (categories, tags, custom taxonomies)', 'french-typo' ),
+		'apply_to_user_profiles' => __( 'User profiles (descriptions)', 'french-typo' ),
+		'apply_to_custom_fields' => __( 'Custom fields (ACF, Meta Box, etc.)', 'french-typo' ),
+		'apply_to_rss'           => __( 'RSS feeds', 'french-typo' ),
+		'apply_to_rest_api'      => __( 'REST API responses', 'french-typo' ),
+		'apply_to_breadcrumbs'   => __( 'Breadcrumbs (Yoast, Rank Math, SEOPress)', 'french-typo' ),
+	);
 	?>
-	<p class="description">
-		<?php
-		esc_html_e(
-			'By default, French Typo is applied to every piece of content. Pick a restriction here to only apply the typography rules to content in selected languages. Polylang and WPML are detected automatically; otherwise the site locale (get_locale()) is used.',
-			'french-typo'
-		);
-		?>
-	</p>
+	<details class="french-typo-advanced-details">
+		<summary class="french-typo-advanced-toggle">
+			<span class="french-typo-toggle-text"><?php esc_html_e( 'Show advanced options', 'french-typo' ); ?></span>
+		</summary>
+		<div class="french-typo-advanced-content">
+			<h3 class="french-typo-field-title"><?php esc_html_e( 'Other areas', 'french-typo' ); ?></h3>
+			<div class="french-typo-checkbox-group">
+				<?php foreach ( $areas as $key => $label ) : ?>
+					<label>
+						<input type="checkbox" name="french_typo_options[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $options[ $key ] ), true ); ?> />
+						<?php echo esc_html( $label ); ?>
+					</label>
+				<?php endforeach; ?>
+			</div>
+			<p class="description">
+				<?php esc_html_e( 'RSS feeds and REST API responses also need the matching area above (titles, content, excerpts or comments). Meta descriptions and social tags from Yoast SEO, Rank Math and SEOPress are processed automatically.', 'french-typo' ); ?>
+			</p>
+
+			<h3 class="french-typo-field-title"><label for="french-typo-excluded-tags"><?php esc_html_e( 'Excluded tags', 'french-typo' ); ?></label></h3>
+			<p class="description">
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %s: list of tag names, each in a code tag. */
+						__( 'Always excluded: %s.', 'french-typo' ),
+						wp_sprintf_l( '%l', array( '<code>script</code>', '<code>style</code>', '<code>pre</code>', '<code>code</code>', '<code>textarea</code>' ) )
+					)
+				);
+				?>
+			</p>
+			<input type="text" class="regular-text" id="french-typo-excluded-tags" name="french_typo_options[excluded_tags]" value="<?php echo esc_attr( $options['excluded_tags'] ); ?>" aria-describedby="french-typo-excluded-tags-help" spellcheck="false" autocomplete="off" />
+			<p class="description" id="french-typo-excluded-tags-help">
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %1$s: tag name examples, each in a code tag; %2$s: filter name in a code tag. */
+						__( 'Tags to exclude as well, separated by commas, for example %1$s. The filter %2$s does the same in code.', 'french-typo' ),
+						wp_sprintf_l( '%l', array( '<code>h2</code>', '<code>kbd</code>', '<code>blockquote</code>' ) ),
+						'<code>french_typo_excluded_tags</code>'
+					)
+				);
+				?>
+			</p>
+
+			<h3 class="french-typo-field-title"><label for="french-typo-excluded-blocks"><?php esc_html_e( 'Excluded blocks', 'french-typo' ); ?></label></h3>
+			<input type="text" class="regular-text" id="french-typo-excluded-blocks" name="french_typo_options[excluded_blocks]" value="<?php echo esc_attr( $options['excluded_blocks'] ); ?>" aria-describedby="french-typo-excluded-blocks-help" spellcheck="false" autocomplete="off" />
+			<p class="description" id="french-typo-excluded-blocks-help">
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %1$s: block name examples, each in a code tag; %2$s: filter name in a code tag. */
+						__( 'Block names separated by commas, for example %1$s. The whole output of these blocks is left untouched. The filter %2$s does the same in code.', 'french-typo' ),
+						wp_sprintf_l( '%l', array( '<code>core/code</code>', '<code>core/verse</code>' ) ),
+						'<code>french_typo_excluded_blocks</code>'
+					)
+				);
+				?>
+			</p>
+			<p class="description">
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %1$s: block name in a code tag; %2$s, %3$s: tag and block names in code tags. */
+						__( 'A table of contents block that matches heading text (such as %1$s) needs the headings excluded, not the table of contents itself: add %2$s to the tags, or %3$s to the blocks.', 'french-typo' ),
+						'<code>kadence/tableofcontents</code>',
+						'<code>h2</code>',
+						'<code>core/heading</code>'
+					)
+				);
+				?>
+			</p>
+		</div>
+	</details>
 	<?php
 }
 
@@ -1929,6 +1845,9 @@ function french_typo_language_restriction_mode() {
 	$options = french_typo_get_options();
 	$mode    = isset( $options['language_restriction_mode'] ) ? $options['language_restriction_mode'] : 'off';
 	?>
+	<p>
+		<?php esc_html_e( 'By default, French Typo is applied to every piece of content. Pick a restriction to only apply the rules to content in French. Polylang and WPML are detected automatically; otherwise the site locale is used.', 'french-typo' ); ?>
+	</p>
 	<div class="french-typo-checkbox-group">
 		<label>
 			<input type="radio" name="french_typo_options[language_restriction_mode]" value="off" <?php checked( $mode, 'off' ); ?> />
@@ -1936,11 +1855,11 @@ function french_typo_language_restriction_mode() {
 		</label>
 		<label>
 			<input type="radio" name="french_typo_options[language_restriction_mode]" value="auto_fr" <?php checked( $mode, 'auto_fr' ); ?> />
-			<?php esc_html_e( 'Auto (French content only — fr_FR, fr_BE, fr_CA, etc.)', 'french-typo' ); ?>
+			<?php esc_html_e( 'Auto (French content only: fr_FR, fr_BE, fr_CA, etc.)', 'french-typo' ); ?>
 		</label>
 		<label>
 			<input type="radio" name="french_typo_options[language_restriction_mode]" value="custom" <?php checked( $mode, 'custom' ); ?> />
-			<?php esc_html_e( 'Custom (pick locales below)', 'french-typo' ); ?>
+			<?php esc_html_e( 'Custom (pick the locales below)', 'french-typo' ); ?>
 		</label>
 	</div>
 	<?php
@@ -1959,7 +1878,8 @@ function french_typo_language_restriction_locales() {
 	$known    = french_typo_get_known_locales();
 	sort( $known );
 	?>
-	<div class="french-typo-checkbox-group">
+	<h3 class="french-typo-field-title"><?php esc_html_e( 'Allowed locales', 'french-typo' ); ?></h3>
+	<div class="french-typo-checkbox-group french-typo-locales">
 		<?php foreach ( $known as $locale ) : ?>
 			<label>
 				<input type="checkbox" name="french_typo_options[language_restriction_locales][]" value="<?php echo esc_attr( $locale ); ?>" <?php checked( in_array( $locale, $selected, true ), true ); ?> />
@@ -1976,94 +1896,62 @@ function french_typo_language_restriction_locales() {
 /**
  * Render the main settings page.
  *
+ * One page, no tabs: panels, a collapsed advanced section and a save bar that stays at the bottom.
+ *
  * @since 1.0.0
  */
 function french_typo_admin_options() {
 	?>
-	<div class="wrap">
+	<div class="wrap french-typo-admin-wrap">
 		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+		<p class="french-typo-lead">
+			<?php esc_html_e( 'French typography rules applied when your content is displayed. Your stored content is never rewritten.', 'french-typo' ); ?>
+		</p>
 		<?php settings_errors( 'french_typo_settings' ); ?>
-		
-		<div class="card french-typo-intro-card">
-			<h2 class="title"><?php esc_html_e( 'Thank you for using this plugin', 'french-typo' ); ?></h2>
-			<p>
-				<?php esc_html_e( 'This plugin automatically applies French typography rules to your WordPress content: non-breaking spaces before punctuation marks and special character replacements. Configure the options below according to your needs.', 'french-typo' ); ?>
-			</p>
-			<p class="french-typo-intro-footer">
-				<?php
-				echo wp_kses_post(
-					sprintf(
-					/* translators: %1$s is a link to GitHub, %2$s is a link to Buy Me a Coffee */
-						__( 'Find the source code on %1$s. If this plugin is useful to you, you can support its author and help make further developments on %2$s.', 'french-typo' ),
-						'<a href="' . esc_url( 'https://github.com/jaz-on/french-typo' ) . '" target="_blank" rel="noopener noreferrer">GitHub</a>',
-						'<a href="' . esc_url( 'https://buymeacoffee.com/jasonrouet' ) . '" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>'
-					)
-				);
-				?>
-			</p>
-		</div>
 
 		<form method="post" action="options.php" novalidate="novalidate">
 			<?php settings_fields( 'french_typo_settings' ); ?>
-			
-			<div class="card french-typo-settings-card">
-				<!-- Typography Rules -->
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Non-breaking spaces', 'french-typo' ); ?></legend>
-					<?php french_typo_narrow_space_text(); ?>
-					<?php french_typo_narrow_space(); ?>
-				</fieldset>
 
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Special characters', 'french-typo' ); ?></legend>
-					<?php french_typo_special_characters_text(); ?>
-					<?php french_typo_special_characters(); ?>
-				</fieldset>
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Non-breaking spaces', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body"><?php french_typo_narrow_space(); ?></div>
+			</div>
 
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Ordinal abbreviations', 'french-typo' ); ?></legend>
-					<?php french_typo_ordinal_abbreviations_text(); ?>
-					<?php french_typo_ordinal_abbreviations(); ?>
-				</fieldset>
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Characters and ordinals', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body"><?php french_typo_characters(); ?></div>
+			</div>
 
-				<!-- Application Zones -->
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Posts and pages', 'french-typo' ); ?></legend>
-					<?php french_typo_content_types_text(); ?>
-					<?php french_typo_content_types(); ?>
-				</fieldset>
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Where to apply', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body"><?php french_typo_content_types(); ?></div>
+			</div>
 
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Advanced options', 'french-typo' ); ?></legend>
-					<?php french_typo_advanced_text(); ?>
-					<?php french_typo_advanced(); ?>
-				</fieldset>
-
-				<fieldset class="french-typo-fieldset-group">
-					<legend class="french-typo-fieldset-title"><?php esc_html_e( 'Language restriction', 'french-typo' ); ?></legend>
-					<?php french_typo_language_restriction_text(); ?>
-					<h4 class="french-typo-field-title"><?php esc_html_e( 'Restriction mode', 'french-typo' ); ?></h4>
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Languages', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body">
 					<?php french_typo_language_restriction_mode(); ?>
-					<h4 class="french-typo-field-title"><?php esc_html_e( 'Allowed locales', 'french-typo' ); ?></h4>
 					<?php french_typo_language_restriction_locales(); ?>
-				</fieldset>
-
-				<div class="french-typo-save-wrapper">
-					<?php submit_button(); ?>
 				</div>
 			</div>
-		</form>
-		
-		<div class="french-typo-version-info">
-			<?php
-			printf(
-				/* translators: %s is the version number */
-				esc_html__( 'Installed version: %s', 'french-typo' ),
-				esc_html( FRENCH_TYPO_VERSION )
-			);
-			?>
-		</div>
 
+			<div class="french-typo-panel">
+				<div class="french-typo-panel-body"><?php french_typo_advanced(); ?></div>
+			</div>
+
+			<div class="french-typo-save-bar">
+				<?php submit_button( __( 'Save changes', 'french-typo' ), 'primary', 'submit', false ); ?>
+				<span class="french-typo-version-info">
+					<?php
+					printf(
+						/* translators: %s is the version number */
+						esc_html__( 'Installed version: %s', 'french-typo' ),
+						esc_html( FRENCH_TYPO_VERSION )
+					);
+					?>
+				</span>
+			</div>
+		</form>
 	</div>
 	<?php
 }

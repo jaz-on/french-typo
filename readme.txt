@@ -58,9 +58,9 @@ Yes. In **Settings > French Typo > Language restriction**, choose **Auto** to ap
 
 No. Typography is skipped inside `<script>`, `<style>`, `<pre>`, `<code>` (nested), `<textarea>`, and embedded CSS (e.g. inline SVG). Gutenberg's Verse block stays typographic unless it is also a Code block.
 
-= Can I exclude some tags from typography, for example headings? =
+= Can I exclude some tags or blocks from typography, for example headings? =
 
-Yes, with the `french_typo_excluded_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
+Yes. Under Settings > French Typo > Show advanced options, the "Excluded tags" field takes tag names separated by commas and the "Excluded blocks" field takes block names (for example `core/code`). In code, use the `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. In that case exclude the headings (`h2`, `h3`, ... or the `core/heading` block), not the table of contents block. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
 
     add_filter( 'french_typo_excluded_tags', function ( $tags ) {
         if ( has_block( 'kadence/tableofcontents' ) ) {

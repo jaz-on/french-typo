@@ -128,6 +128,15 @@ In **Settings > French Typo**, **Posts and pages** controls only **post and page
 **Custom Fields:**
 - Automatic support for ACF (Advanced Custom Fields) and Meta Box
 
+### Excluded Tags and Blocks
+
+Under **Show advanced options**, two text fields leave some markup untouched, on top of the built-in raw zones (`script`, `style`, `pre`, `code`, `textarea`):
+
+- **Excluded tags** — tag names separated by commas, for example `h2, kbd`. Same list as the `french_typo_excluded_tags` filter.
+- **Excluded blocks** — block names separated by commas, for example `core/code`. The whole output of those blocks is left untouched. Same list as the `french_typo_excluded_blocks` filter.
+
+Invalid names are dropped when you save. Nothing is excluded by default. A table of contents block that matches heading text (Kadence Blocks) needs the headings excluded, not the table of contents itself. See [api.md](api.md#filter-french_typo_excluded_tags).
+
 ## Default Behavior
 
 When **no options are saved yet**, `french_typo_get_options()` merges the empty (or partial) stored array with built-in defaults:

@@ -91,13 +91,13 @@ add_filter( 'my_plugin_content', function( $content ) {
 
 ## Filter: `french_typo_excluded_tags`
 
-Tags whose content French Typo leaves untouched, in addition to the raw-text ones (`script`, `style`, `pre`, `code`, `textarea`). Same idea as WordPress's [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/). Nothing is excluded by default.
+Tags whose content French Typo leaves untouched, in addition to the raw-text ones (`script`, `style`, `pre`, `code`, `textarea`). Same idea as WordPress's [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/). Nothing is excluded by default. The "Excluded tags" field of the advanced options feeds the same list: the filter receives the tags entered there and can add to them.
 
 ```php
 $tags = apply_filters( 'french_typo_excluded_tags', array() );
 ```
 
-- **`$tags`** (string[]) — lowercase tag names, e.g. `array( 'h2', 'figcaption' )`. Names are lowercased and anything that is not a plain tag name is dropped.
+- **`$tags`** (string[]) — lowercase tag names, e.g. `array( 'h2', 'figcaption' )`, starting with the tags entered in the settings. Names are lowercased and anything that is not a plain tag name is dropped.
 
 The filter runs while the content is processed (`the_content`, widgets, etc.), so a callback can use conditional tags such as `has_block()` or `is_singular()` to limit the exclusion to some contents.
 
@@ -115,6 +115,20 @@ add_filter( 'french_typo_excluded_tags', function ( $tags ) {
 ```
 
 Headings of those contents lose their non-breaking spaces; the others keep them. The cleaner fix belongs to the other plugin, which should ignore non-breaking spaces in its comparison.
+
+## Filter: `french_typo_excluded_blocks`
+
+Blocks whose whole output French Typo leaves untouched. Nothing is excluded by default. The "Excluded blocks" field of the advanced options feeds the same list.
+
+```php
+$blocks = apply_filters( 'french_typo_excluded_blocks', array() );
+```
+
+- **`$blocks`** (string[]) — block names such as `core/code` or `kadence/tableofcontents`, starting with the blocks entered in the settings. Anything that is not a `namespace/name` block name is dropped.
+
+The list is read once per request, for every rendered block, so it should not depend on the current post. French Typo wraps the output of an excluded block in two HTML comment markers (`<!--french-typo-skip-->` and `<!--/french-typo-skip-->`) while the content is rendered, and removes them when it processes the text. They stay in the HTML only if typography is switched off for that content.
+
+A table of contents that matches heading text (see above) needs the headings excluded: use `core/heading` here, or the `h1` to `h6` tags in the filter above. Excluding the table of contents block itself does not fix it.
 
 ## WordPress Filters Used by the Plugin
 
