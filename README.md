@@ -118,7 +118,7 @@ Regular (`&nbsp;`) is universally supported. Thin (`&#8239;`) is typographically
 
 **Can I limit rules to French content only?**
 
-Yes. In **Settings > French Typo > Language restriction**, choose **Auto** to apply only to `fr_*` locales, or **Custom** to pick specific locales. Polylang and WPML are detected per post; otherwise the site locale is used.
+Yes. In **Settings > French Typo > Languages**, choose **Auto** to apply only to `fr_*` locales, or **Custom** to pick specific locales. Polylang and WPML are detected per post; otherwise the site locale is used.
 
 **Will it run inside code blocks, scripts, or `<textarea>`?**
 

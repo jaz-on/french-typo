@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T10:38:35+00:00\n"
+"POT-Creation-Date: 2026-12-14T10:43:04+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -42,8 +42,8 @@ msgid "https://profiles.wordpress.org/jaz_on/"
 msgstr "https://profiles.wordpress.org/jaz_on/"
 
 #: french-typo.php:1356
-msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Language restriction\" section below."
-msgstr "French Typo a détecté une extension multilingue (Polylang ou WPML). Vous pouvez restreindre les règles typographiques à certaines langues dans la section « Restriction par langue » ci-dessous."
+msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Languages\" section below."
+msgstr "French Typo a détecté une extension multilingue (Polylang ou WPML). Vous pouvez restreindre les règles typographiques à certaines langues dans la section « Langues » ci-dessous."
 
 #: french-typo.php:1364
 msgid "Dismiss this notice"

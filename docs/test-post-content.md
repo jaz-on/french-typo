@@ -481,7 +481,7 @@ Pré-requis : un site WordPress avec **Polylang** (ou WPML) activé, configuré 
 
 ### Scénario 1 — Mode "Disabled" (compat ascendante)
 
-1. Page **Réglages > French Typo** → section **Language restriction** → cocher **Disabled**.
+1. Page **Réglages > French Typo** → section **Languages** → cocher **Disabled**.
 2. Publier un post FR contenant « Bonjour : monde » et un post EN contenant « Hello: world ».
 3. **Résultat attendu** : les deux posts reçoivent un NBSP avant `:` (comportement antérieur préservé).
 

@@ -1354,7 +1354,7 @@ function french_typo_mlp_notice() {
 		<p>
 			<?php
 			esc_html_e(
-				'French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the "Language restriction" section below.',
+				'French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the "Languages" section below.',
 				'french-typo'
 			);
 			?>
@@ -1779,7 +1779,7 @@ function french_typo_advanced() {
 		'apply_to_breadcrumbs'   => __( 'Breadcrumbs (Yoast, Rank Math, SEOPress)', 'french-typo' ),
 	);
 	?>
-	<details class="french-typo-advanced-details">
+	<details class="french-typo-advanced-details"<?php echo ( '' !== $options['excluded_tags'] || '' !== $options['excluded_blocks'] ) ? ' open' : ''; ?>>
 		<summary class="french-typo-advanced-toggle">
 			<span class="french-typo-toggle-text"><?php esc_html_e( 'Show advanced options', 'french-typo' ); ?></span>
 		</summary>
