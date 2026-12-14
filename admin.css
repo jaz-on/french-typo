@@ -116,7 +116,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 6px;
+	gap: 8px;
 	width: 100%;
 	min-height: 44px;
 	box-sizing: border-box;
@@ -124,13 +124,14 @@
 	border: 1px solid #000;
 	border-radius: 6px;
 	color: #000;
-	font-size: 24px;
+	font-size: 15px;
 	font-weight: 600;
 	text-decoration: none;
 }
 
+/* The cup is larger than the text, as on the official button: an emoji looks smaller than a letter of the same size. */
 .french-typo-coffee span {
-	font-size: 1em;
+	font-size: 22px;
 	line-height: 1;
 }
 
