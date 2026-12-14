@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T13:46:48+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:47:24+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -102,12 +102,12 @@ msgid "Polylang and WPML are detected for each post; without them, the language 
 msgstr "Polylang et WPML sont détectés article par article ; sans eux, la langue du site est utilisée."
 
 #: includes/admin.php:186
-msgid "WordPress.org"
-msgstr "WordPress.org"
+msgid "Source code (GitHub)"
+msgstr "Code source (GitHub)"
 
-#: includes/admin.php:187 includes/admin.php:295
-msgid "GitHub"
-msgstr "GitHub"
+#: includes/admin.php:187
+msgid "WordPress.org page"
+msgstr "Fiche WordPress.org"
 
 #: includes/admin.php:188 includes/admin.php:310
 msgid "Documentation"
@@ -174,6 +174,10 @@ msgstr "SPTE"
 #: includes/admin.php:258
 msgid "Settings"
 msgstr "Réglages"
+
+#: includes/admin.php:295
+msgid "GitHub"
+msgstr "GitHub"
 
 #: includes/admin.php:300
 msgid "Support"

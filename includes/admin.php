@@ -183,8 +183,8 @@ function french_typo_sidebar_cards() {
 	};
 
 	$links = array(
-		$link( 'https://wordpress.org/plugins/french-typo/', __( 'WordPress.org', 'french-typo' ), 'button' ),
-		$link( 'https://github.com/jaz-on/french-typo', __( 'GitHub', 'french-typo' ), 'button' ),
+		$link( 'https://github.com/jaz-on/french-typo', __( 'Source code (GitHub)', 'french-typo' ), 'button' ),
+		$link( 'https://wordpress.org/plugins/french-typo/', __( 'WordPress.org page', 'french-typo' ), 'button' ),
 		$link( 'https://github.com/jaz-on/french-typo/tree/main/docs', __( 'Documentation', 'french-typo' ), 'button' ),
 		$link( 'https://wordpress.org/support/plugin/french-typo/', __( 'Support forum', 'french-typo' ), 'button' ),
 	);
