@@ -165,8 +165,8 @@ function french_typo_help_tabs() {
 }
 
 /**
- * The cards of the column next to the settings: about the plugin, the French translation guide,
- * SPTE, and Consistency for typing in the editor.
+ * The cards of the column next to the settings: about the plugin, Consistency for typing in the
+ * editor, the French translation guide and SPTE.
  *
  * Consistency (by Loïc Antignac) fixes the typography as you type in the block editor and stores
  * it, while French Typo works at display time. Its card only links to it: nothing is installed for
@@ -213,9 +213,9 @@ function french_typo_sidebar_cards() {
 
 	return array(
 		'about'  => array( __( 'About French Typo', 'french-typo' ), $about ),
+		'editor' => array( __( 'Typing in the editor', 'french-typo' ), $editor ),
 		'guide'  => array( __( 'French translation guide', 'french-typo' ), $guide ),
 		'spte'   => array( __( 'SPTE', 'french-typo' ), $spte ),
-		'editor' => array( __( 'Typing in the editor', 'french-typo' ), $editor ),
 	);
 }
 

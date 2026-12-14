@@ -120,7 +120,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 
 	public function test_the_guide_and_spte_cards_link_to_their_sources(): void {
 		$cards = french_typo_sidebar_cards();
-		$this->assertSame( array( 'about', 'guide', 'spte', 'editor' ), array_keys( $cards ) );
+		$this->assertSame( array( 'about', 'editor', 'guide', 'spte' ), array_keys( $cards ) );
 		$this->assertStringContainsString( 'guide-du-traducteur', $cards['guide'][1] );
 		$this->assertStringContainsString( 'github.com/Association-WPFR/SPTE', $cards['spte'][1] );
 	}
