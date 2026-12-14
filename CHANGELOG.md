@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it (#45, #47)
 
 ### Changed
-- Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. Help texts reworded; the French catalog is updated
+- Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. The long explanations moved to the native contextual help (the Help button at the top right, four tabs), and every group of checkboxes or radio buttons is now a `fieldset` with a `legend`, so a screen reader announces what a group is about. Help texts reworded; the French catalog is updated (#14, #18, #27)
 - Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags, `mailto:` links and other plain-text consumers (#34)
 - REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time after the display filters (#35)
 - `Tested up to` is declared in `readme.txt` only, as Plugin Check requires, and now reads 7.2
@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The direct link to the 5-star reviews, the unneeded `load_plugin_textdomain()` call and the orphan strings of the fr_FR catalog (#39)
 
 ### Changed (development)
+- The admin side (settings page, notices, plugin list links) moved to `includes/admin.php`, loaded only in the admin area: a front-end request no longer reads about 650 lines of settings markup. The typography engine stays in `french-typo.php` (#14)
+- One per-request memory, `french_typo_cache_store()`, replaces the scattered static caches. The processed options are reused only while the stored option is identical to the one they were built from, so there is nothing to invalidate; the two test switches (`FRENCH_TYPO_TEST_NO_OPTIONS_CACHE`, `FRENCH_TYPO_TEST_NO_LOCALE_CACHE`) are gone from the production code (#14)
 - The POT check in CI pins WP-CLI 2.12.0, so the file header order no longer depends on the latest release
 
 ## [1.2.5] - 2026-11-03

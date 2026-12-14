@@ -59,8 +59,32 @@ class AdvancedOptionsTest extends FrenchTypoTestCase {
 		);
 		$html = $this->render();
 		foreach ( array( 'excluded-tags' => 'h2, kbd', 'excluded-blocks' => 'core/code' ) as $slug => $value ) {
-			$this->assertStringContainsString( '<label for="french-typo-' . $slug . '">', $html );
+			$this->assertMatchesRegularExpression( '#<label class="french-typo-field-title" for="french-typo-' . $slug . '">#', $html );
 			$this->assertMatchesRegularExpression( '#<input type="text"[^>]*id="french-typo-' . $slug . '"[^>]*value="' . preg_quote( $value, '#' ) . '"#', $html );
 		}
+	}
+
+	public function test_checkbox_groups_are_fieldsets_with_a_legend_not_headings(): void {
+		$html = $this->render();
+		$this->assertStringNotContainsString( '<h3', $html );
+		$this->assertSame( 1, preg_match( '#<fieldset[^>]*>\s*<legend[^>]*>Other areas</legend>#', $html ), 'other areas is a fieldset with a legend' );
+	}
+
+	public function test_every_checkbox_and_radio_of_the_settings_page_sits_in_a_fieldset(): void {
+		$GLOBALS['french_typo_test_options_override'] = array();
+		ob_start();
+		french_typo_narrow_space();
+		french_typo_characters();
+		french_typo_content_types();
+		french_typo_language_restriction_mode();
+		french_typo_language_restriction_locales();
+		$html = (string) ob_get_clean();
+
+		$this->assertSame( substr_count( $html, '<fieldset' ), substr_count( $html, '</fieldset>' ) );
+		$this->assertSame( 5, substr_count( $html, '<fieldset' ), 'one fieldset per control group' );
+		$this->assertSame( 5, substr_count( $html, '<legend' ) );
+		// No control outside a fieldset: strip the fieldsets, nothing with a name= must remain.
+		$outside = preg_replace( '#<fieldset.*?</fieldset>#s', '', $html );
+		$this->assertStringNotContainsString( '<input', (string) $outside );
 	}
 }

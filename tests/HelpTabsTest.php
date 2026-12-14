@@ -1,0 +1,92 @@
+<?php
+/**
+ * The settings page explains itself through the native contextual help (add_help_tab).
+ *
+ * @package French_Typo
+ */
+
+foreach ( array( '__', 'esc_html__', 'esc_url' ) as $french_typo_stub ) {
+	if ( ! function_exists( $french_typo_stub ) ) {
+		eval( 'function ' . $french_typo_stub . '( $text ) { return $text; }' ); // phpcs:ignore
+	}
+}
+if ( ! function_exists( 'wp_kses_post' ) ) {
+	function wp_kses_post( $html ) { // phpcs:ignore
+		return $html;
+	}
+}
+if ( ! function_exists( 'get_current_screen' ) ) {
+	function get_current_screen() { // phpcs:ignore
+		return isset( $GLOBALS['french_typo_test_screen'] ) ? $GLOBALS['french_typo_test_screen'] : null;
+	}
+}
+if ( ! function_exists( 'add_options_page' ) ) {
+	function add_options_page( $page_title, $menu_title, $capability, $slug, $callback ) { // phpcs:ignore
+		$GLOBALS['french_typo_test_menu'] = array( $page_title, $menu_title, $capability, $slug, $callback );
+		return 'settings_page_french-typo';
+	}
+}
+
+class FrenchTypoTestScreen {
+	public $tabs    = array();
+	public $sidebar = '';
+
+	public function add_help_tab( $args ) { // phpcs:ignore
+		$this->tabs[ $args['id'] ] = $args;
+	}
+
+	public function set_help_sidebar( $content ) { // phpcs:ignore
+		$this->sidebar = $content;
+	}
+}
+
+class HelpTabsTest extends FrenchTypoTestCase {
+
+	protected function tearDown(): void {
+		unset( $GLOBALS['french_typo_test_screen'], $GLOBALS['french_typo_test_menu'] );
+		parent::tearDown();
+	}
+
+	public function test_menu_registers_the_help_tabs_on_the_page_load_hook(): void {
+		french_typo_admin_menu();
+		$hooks = $GLOBALS['french_typo_test_hooks'];
+		$found = false;
+		foreach ( $hooks as $hook ) {
+			if ( 'load-settings_page_french-typo' === $hook['hook'] && 'french_typo_help_tabs' === $hook['callback'] ) {
+				$found = true;
+			}
+		}
+		$this->assertTrue( $found, 'help tabs are added when the settings page loads' );
+	}
+
+	public function test_four_help_tabs_and_a_sidebar_are_added(): void {
+		$GLOBALS['french_typo_test_screen'] = new FrenchTypoTestScreen();
+		french_typo_help_tabs();
+		$screen = $GLOBALS['french_typo_test_screen'];
+
+		$this->assertSame(
+			array( 'french-typo-overview', 'french-typo-spaces', 'french-typo-excluded', 'french-typo-languages' ),
+			array_keys( $screen->tabs )
+		);
+		foreach ( $screen->tabs as $tab ) {
+			$this->assertNotSame( '', $tab['title'] );
+			$this->assertStringStartsWith( '<p>', $tab['content'] );
+		}
+		$this->assertStringContainsString( 'wordpress.org/support/plugin/french-typo/', $screen->sidebar );
+		$this->assertStringContainsString( 'github.com/jaz-on/french-typo', $screen->sidebar );
+	}
+
+	public function test_the_kadence_guidance_lives_in_the_help_not_on_the_page(): void {
+		$GLOBALS['french_typo_test_screen'] = new FrenchTypoTestScreen();
+		french_typo_help_tabs();
+		$content = $GLOBALS['french_typo_test_screen']->tabs['french-typo-excluded']['content'];
+		$this->assertStringContainsString( 'Kadence Blocks', $content );
+		$this->assertStringContainsString( 'core/heading', $content );
+	}
+
+	public function test_nothing_happens_without_a_screen(): void {
+		unset( $GLOBALS['french_typo_test_screen'] );
+		french_typo_help_tabs();
+		$this->assertTrue( true );
+	}
+}

@@ -260,6 +260,7 @@ if ( ! function_exists( 'wp_parse_args' ) ) {
 }
 
 require dirname( __DIR__ ) . '/french-typo.php';
+require dirname( __DIR__ ) . '/includes/admin.php';
 
 // Hooks registered while the plugin file loads (before any test resets the recorder).
 $GLOBALS['french_typo_test_load_hooks'] = isset( $GLOBALS['french_typo_test_hooks'] ) ? $GLOBALS['french_typo_test_hooks'] : array();

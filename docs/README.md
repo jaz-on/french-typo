@@ -27,7 +27,8 @@ This documentation is maintained in the project's Git repository and is versione
 ```
 french-typo/
 ├── docs/              # Documentation (this folder)
-├── french-typo.php    # Main plugin file
+├── french-typo.php    # Main plugin file (typography engine)
+├── includes/          # Admin side, loaded only in the admin area
 ├── readme.txt         # WordPress.org documentation
 ├── README.md          # Project overview
 └── ...

@@ -47,11 +47,11 @@ If you use Git Updater or want to install from GitHub:
 
 To make the plugin mandatory on your site (Must-Use plugin):
 
-1. **Copy** the `french-typo.php` file to `/wp-content/mu-plugins/`
+1. **Copy** the `french-typo.php` file and the `includes` folder to `/wp-content/mu-plugins/`
 2. The plugin will be automatically activated (no need to activate manually)
 3. **Note**: MU-plugins cannot be deactivated from the WordPress interface
 
-> **Note**: If you install as a MU-plugin, you must copy only the main `french-typo.php` file. Other files (like `admin.css`) must remain in a separate folder if needed.
+> **Note**: A MU-plugin is loaded from the `mu-plugins` folder itself, not from sub-folders, so create a one-line loader file there that requires `french-typo/french-typo.php`, and keep the whole plugin folder (`french-typo.php`, `includes/`, `admin.css`) next to it.
 
 ## Git Updater Compatibility
 

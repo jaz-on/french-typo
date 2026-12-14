@@ -4,7 +4,7 @@ Conventions du projet à respecter par tout agent (Claude Code, ou tout autre ou
 
 ## Architecture
 
-- **Monolithique** : presque tout le runtime vit dans [`french-typo.php`](french-typo.php). Pas d'autoload de code plugin. Ne pas éclater en sous-fichiers sans raison forte.
+- **Deux fichiers** : le moteur typographique vit dans [`french-typo.php`](french-typo.php), l'administration (page de réglages, notices, liens de la liste des extensions) dans [`includes/admin.php`](includes/admin.php), chargé par `french_typo_hooks()` seulement en admin. Pas d'autoload de code plugin. Le découpage s'arrête là : ne pas éclater davantage sans raison forte.
 - Préfixe `french_typo_*` pour toutes les fonctions, hooks et clés d'options.
 - Détails dans [`docs/architecture.md`](docs/architecture.md), [`docs/configuration.md`](docs/configuration.md), [`docs/faq.md`](docs/faq.md) — aligner code et nouveaux tests sur ces documents.
 

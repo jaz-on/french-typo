@@ -4,17 +4,19 @@ This document describes the technical architecture of the French Typo plugin, it
 
 ## Plugin Structure
 
-The French Typo plugin follows a **monolithic** architecture: almost all runtime code lives in [`french-typo.php`](../french-typo.php). Admin styles load from [`admin.css`](../admin.css) on the settings screen (`settings_page_french-typo`).
+The French Typo plugin has two PHP files and no autoloader. The typography engine lives in [`french-typo.php`](../french-typo.php). The admin side (settings page, notices, plugin list links) lives in [`includes/admin.php`](../includes/admin.php), loaded with `require_once` by `french_typo_hooks()` only in the admin area, so a front-end request never reads it. Admin styles load from [`admin.css`](../admin.css) on the settings screen (`settings_page_french-typo`).
 
 ### Main file responsibilities
 
 - **`french-typo.php`**
-  - Plugin header and constants
-  - `french_typo_hooks()` — registers WordPress filters and (in admin) menu, settings, assets, action links
-  - Options: `french_typo_get_options()`, `french_typo_options_validate()`
+  - Plugin header and constants (`FRENCH_TYPO_VERSION`, `FRENCH_TYPO_FILE`)
+  - `french_typo_hooks()` — registers WordPress filters and, in admin, loads `includes/admin.php` and registers its hooks
+  - Options and per-request memory: `french_typo_get_options()`, `french_typo_cache_store()`
   - Processing: `french_typo_replace()`, `french_typo_replace_wrapper()`, RSS/REST/breadcrumb/user-meta helpers
   - Markup helpers (v1.2.0): `french_typo_markup_*` — stack-aware boundaries for raw text in HTML
-  - Administration UI callbacks and settings page
+- **`includes/admin.php`** (admin only)
+  - Settings page and its panels, `french_typo_options_validate()`, the contextual help tabs
+  - Multilingual-plugin notice, menu entry, assets, plugin action links
 
 ### Code organization (by function)
 
@@ -92,9 +94,9 @@ The wrapper (`french_typo_replace_wrapper()`) resolves `get_the_ID()` only for t
 
 ## Design decisions
 
-### Monolithic file
+### Two files, split at the admin boundary
 
-Single entry point, easy deployment, no autoload overhead, appropriate for the project size.
+The engine and the admin UI are separate responsibilities: changing a punctuation regex should not mean scrolling through 650 lines of settings markup. The split stops there on purpose (no autoloader, no further sub-files), and the admin file is loaded only when `is_admin()` is true. A front-end request pays nothing for it.
 
 ### Static in-request caches
 

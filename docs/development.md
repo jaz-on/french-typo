@@ -48,8 +48,8 @@ The plugin follows **WordPress Coding Standards** with the **WordPress-Extra** s
 
 ### Code Architecture Notes
 
-- **Monolithic structure**: All code in a single file (`french-typo.php`)
-- **In-request caches**: Merged options are cached in `french_typo_get_options()`; long strings may be cached inside `french_typo_replace()` with keys that reflect typography settings
+- **Two files**: the engine in `french-typo.php`, the admin side in `includes/admin.php` (loaded only in the admin area)
+- **In-request memory**: everything cached lives in `french_typo_cache_store()`. The processed options are reused only while the stored option is identical to the one they were built from, so there is nothing to invalidate and no test switch in the production code; long strings may be cached inside `french_typo_replace()` with keys that reflect typography settings
 - **Wrapper**: `french_typo_replace_wrapper()` maps the current filter to an `apply_to_*` option before calling `french_typo_replace()`
 - **Default behavior**: Unsaved installs use merged defaults in `french_typo_get_options()` (most `apply_to_*` and special characters on; non-breaking spaces off until the user picks a mode or saved options include it)
 
@@ -158,7 +158,8 @@ french-typo/
 ├── admin.css                # Administration interface styles
 ├── composer.json            # Composer dependencies
 ├── composer.lock             # Version lock
-├── french-typo.php          # Main plugin file
+├── french-typo.php          # Main plugin file (typography engine)
+├── includes/admin.php       # Settings page, notices, plugin list links (admin only)
 ├── readme.txt               # WordPress.org documentation
 ├── README.md                # Project overview
 └── CHANGELOG.md             # Version history
