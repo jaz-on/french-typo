@@ -214,6 +214,8 @@ function french_typo_get_options() {
 		'apply_to_user_profiles'       => true,
 		'apply_to_breadcrumbs'         => true,
 		'ordinal_abbreviations'        => true,
+		// Ordinal suffix as superscript letters (1.3.0), off by default: see french_typo_apply_ordinal_abbreviations().
+		'ordinal_superscript'          => false,
 		// Language restriction (1.2.2).
 		'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
 		'language_restriction_locales' => array(),
@@ -843,14 +845,18 @@ function french_typo_breadcrumbs( $items ) {
  * Normalize French ordinal abbreviations in a plain-text segment (1ère → 1re, 3ème → 3e, n-ième → nième).
  *
  * English forms (1st, 2nd) and non-standard 1ème are left unchanged. Uses UTF-8-safe patterns.
+ * With `$superscript`, the suffix is written with Unicode modifier letters (1ère → 1ʳᵉ, 3ème → 3ᵉ,
+ * n-ième → nⁱᵉᵐᵉ): plain text, so it is safe in titles, attributes and feeds, unlike a `<sup>` tag.
  *
  * @since 1.2.0
+ * @since 1.3.0 Added `$superscript`.
  *
- * @param string $segment Text segment (no HTML tags).
+ * @param string $segment     Text segment (no HTML tags).
+ * @param bool   $superscript Whether to write the suffix as superscript letters.
  * @return string|null Segment with ordinal abbreviations normalized, or null when a regex fails
  *                      (invalid UTF-8): the caller must then keep the original text.
  */
-function french_typo_apply_ordinal_abbreviations( $segment ) {
+function french_typo_apply_ordinal_abbreviations( $segment, $superscript = false ) {
 	// Fewer than 3 characters: return as is. Characters are at most 6 bytes in UTF-8 (even malformed),
 	// so from 18 bytes on there are at least 3 of them and mb_strlen() can be skipped.
 	$byte_length = strlen( $segment );
@@ -864,11 +870,28 @@ function french_typo_apply_ordinal_abbreviations( $segment ) {
 		return false === preg_match( '//u', $segment ) ? null : $segment;
 	}
 
+	// Letters of the suffixes, plain or superscript (modifier letters U+02B3, U+1D49, U+1D3F, U+1D31…).
+	$letters = $superscript
+		? array(
+			'r'    => "\u{02B3}",
+			'R'    => "\u{1D3F}",
+			'e'    => "\u{1D49}",
+			'E'    => "\u{1D31}",
+			'ieme' => "\u{2071}\u{1D49}\u{1D50}\u{1D49}",
+		)
+		: array(
+			'r'    => 'r',
+			'R'    => 'R',
+			'e'    => 'e',
+			'E'    => 'E',
+			'ieme' => 'ième',
+		);
+
 	// Indefinite ordinals: n-ième / x-ième (hyphen, non-breaking hyphen, en dash).
 	$segment = preg_replace_callback(
 		'#(?<![\p{L}\p{N}])([nNxX])([\-\x{2011}\x{2013}])ième(?![\p{L}\p{N}])#iu',
-		static function ( $m ) {
-			return $m[1] . 'ième';
+		static function ( $m ) use ( $letters ) {
+			return $m[1] . $letters['ieme'];
 		},
 		$segment
 	);
@@ -879,13 +902,13 @@ function french_typo_apply_ordinal_abbreviations( $segment ) {
 	// Feminine first: 1ère → 1re (not 11ère, 21ère, etc.).
 	$segment = preg_replace_callback(
 		'#(?<![0-9])1(?![0-9])(ère)#iu',
-		static function ( $m ) {
+		static function ( $m ) use ( $letters ) {
 			$s       = $m[1];
 			$first   = mb_substr( $s, 0, 1, 'UTF-8' );
 			$last    = mb_substr( $s, 2, 1, 'UTF-8' );
 			$r_upper = ( mb_strtoupper( $first, 'UTF-8' ) === $first && preg_match( '/\p{L}/u', $first ) );
-			$r_char  = $r_upper ? 'R' : 'r';
-			$e_char  = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? 'E' : 'e';
+			$r_char  = $r_upper ? $letters['R'] : $letters['r'];
+			$e_char  = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? $letters['E'] : $letters['e'];
 			return '1' . $r_char . $e_char;
 		},
 		$segment
@@ -897,11 +920,11 @@ function french_typo_apply_ordinal_abbreviations( $segment ) {
 	// Abbreviated ordinals ≥ 2: Nème → Ne for N in 2–999 (single digit 2–9 or 10–999).
 	$segment = preg_replace_callback(
 		'#(?<![0-9])((?:[2-9]|[1-9][0-9]{1,2}))(ème)(?![0-9])#iu',
-		static function ( $m ) {
+		static function ( $m ) use ( $letters ) {
 			$num  = $m[1];
 			$suf  = $m[2];
 			$last = mb_substr( $suf, -1, 1, 'UTF-8' );
-			$e_ch = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? 'E' : 'e';
+			$e_ch = ( mb_strtoupper( $last, 'UTF-8' ) === $last && preg_match( '/\p{L}/u', $last ) ) ? $letters['E'] : $letters['e'];
 			return $num . $e_ch;
 		},
 		$segment
@@ -1087,7 +1110,7 @@ function french_typo_apply_rules( $text, $options, $symbol_map, $nbs_marker, $nb
 		$text = strtr( $text, $symbol_map );
 	}
 	if ( ! empty( $options['ordinal_abbreviations'] ) ) {
-		$text = french_typo_apply_ordinal_abbreviations( $text );
+		$text = french_typo_apply_ordinal_abbreviations( $text, ! empty( $options['ordinal_superscript'] ) );
 		if ( null === $text ) {
 			return null;
 		}
@@ -1170,7 +1193,7 @@ function french_typo_replace( $text, $post_id = null ) {
 
 	$narrow_key    = $options['narrow_space'] ? (string) crc32( (string) $options['narrow_space'] ) : '0';
 	$special_key   = $options['special_characters'] ? '1' : '0';
-	$ordinal_key   = ! empty( $options['ordinal_abbreviations'] ) ? '1' : '0';
+	$ordinal_key   = ! empty( $options['ordinal_abbreviations'] ) ? ( ! empty( $options['ordinal_superscript'] ) ? '2' : '1' ) : '0';
 	$lang_key      = 'off' === $lang_mode ? 'a' : 'b';
 	$excluded_tags = french_typo_get_excluded_tags();
 	$excluded_key  = empty( $excluded_tags ) ? '0' : (string) crc32( implode( ',', $excluded_tags ) );

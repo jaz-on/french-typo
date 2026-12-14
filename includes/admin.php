@@ -400,10 +400,22 @@ function french_typo_characters() {
 			);
 			?>
 		</label>
+			<label>
+				<input type="checkbox" name="french_typo_options[ordinal_superscript]" value="1" <?php checked( ! empty( $options['ordinal_superscript'] ) ); ?> />
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %s: example of an ordinal with its ending in superscript letters, in a code tag. */
+						__( 'Write the ending as superscript letters (%s)', 'french-typo' ),
+						'<code>1ʳᵉ</code>'
+					)
+				);
+				?>
+			</label>
 		</div>
 	</fieldset>
 	<p class="description">
-		<?php esc_html_e( 'English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are.', 'french-typo' ); ?>
+		<?php esc_html_e( 'English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: leave this off if in doubt.', 'french-typo' ); ?>
 	</p>
 	<?php
 }
@@ -425,6 +437,7 @@ function french_typo_options_validate( $input ) {
 		'narrow_space'           => false,
 		'special_characters'     => false,
 		'ordinal_abbreviations'  => false,
+		'ordinal_superscript'    => false,
 		'apply_to_titles'        => false,
 		'apply_to_content'       => false,
 		'apply_to_excerpts'      => false,

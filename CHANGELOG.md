@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it (#45, #47)
+- Optional superscript endings for French ordinals: with "Write the ending as superscript letters" ticked, `1ère` becomes `1ʳᵉ`, `3ème` becomes `3ᵉ` and `n-ième` becomes `nⁱᵉᵐᵉ`. The letters are plain text (Unicode modifier letters), so titles, attributes, feeds and the REST API stay valid, unlike a `<sup>` tag. Off by default: some screen readers and fonts handle these letters poorly, and a text search for `1re` no longer matches. Only the forms the plugin already converts are affected
 - A "Typing in the editor" panel of the settings page points to [Consistency](https://wordpress.org/plugins/consistency/), which fixes the typography as you type in the block editor and stores it, while French Typo keeps working at display time. The link opens the plugin installer for users who can install plugins; nothing is installed automatically, and the link disappears once Consistency is active
 
 ### Changed

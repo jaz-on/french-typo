@@ -19,7 +19,7 @@ French Typo applies French typography rules to your content **as it is displayed
 
 * Adds non-breaking spaces before `: ; ! ? %` and around `« »`
 * Replaces `(c)` with `©`, `(r)` with `®`, `(tm)` / `(TM)` with `™`
-* Optionally normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième`
+* Optionally normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième` (optionally with a superscript ending: `1ʳᵉ`, `3ᵉ`)
 * Works across posts, pages, widgets, menus, comments, RSS, REST, ACF / Meta Box fields, and SEO output (Yoast, Rank Math, SEOPress)
 * On multilingual sites, can apply rules to French content only (Polylang and WPML auto-detected)
 
@@ -92,6 +92,7 @@ No (since 1.2.2). All non-breaking space variants — `&nbsp;`, `&#160;`, `&#xA0
 Full history for all versions: [CHANGELOG.md](https://github.com/jaz-on/french-typo/blob/main/CHANGELOG.md) on GitHub.
 
 = 1.3.0 =
+* Added: Optional superscript endings for French ordinals (`1ère` → `1ʳᵉ`, `3ème` → `3ᵉ`), written as plain-text letters so titles and feeds stay valid; off by default because some screen readers and fonts handle them poorly
 * Added: "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it
 * Added: A "Typing in the editor" panel of the settings page points to Consistency, which fixes the typography as you type in the block editor; nothing is installed automatically
 * Changed: Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. The long explanations moved to the native contextual help (the Help button at the top right), and every group of options is a fieldset with a legend for screen readers
