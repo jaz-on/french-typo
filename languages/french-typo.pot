@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T13:56:56+00:00\n"
+"POT-Creation-Date: 2026-12-14T14:00:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
@@ -245,7 +245,7 @@ msgid "Write the ending as superscript letters (%s)"
 msgstr ""
 
 #: includes/admin.php:439
-msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: leave this off if in doubt."
+msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: untick it if that matters on your site."
 msgstr ""
 
 #: includes/admin.php:560

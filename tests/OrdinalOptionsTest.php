@@ -21,7 +21,13 @@ class OrdinalOptionsTest extends FrenchTypoTestCase {
 		$this->assertSame( 'La 3e fois', french_typo_replace( 'La 3ème fois' ) );
 	}
 
-	public function test_superscript_is_off_by_default(): void {
+	public function test_superscript_is_on_by_default_like_the_other_rules(): void {
+		// A saved option set that never mentions the key gets the default.
+		$GLOBALS['french_typo_test_options_unset'] = array( 'ordinal_superscript' );
+		$this->assertSame( "La 1\u{02B3}\u{1D49} et la 3\u{1D49} fois", french_typo_replace( 'La 1ère et la 3ème fois' ) );
+	}
+
+	public function test_superscript_can_be_switched_off(): void {
 		$this->assertSame( 'La 1re et la 3e fois', french_typo_replace( 'La 1ère et la 3ème fois' ) );
 	}
 
@@ -105,7 +111,7 @@ class OrdinalOptionsTest extends FrenchTypoTestCase {
 		$this->assertSame( $expected, french_typo_replace( $input ) );
 	}
 
-	public function test_typed_forms_stay_plain_without_the_superscript_option(): void {
+	public function test_typed_forms_stay_plain_when_superscript_is_off(): void {
 		$this->assertSame( 'La 1re, le 1er, la 2e, les 3es', french_typo_replace( 'La 1re, le 1er, la 2e, les 3es' ) );
 	}
 }

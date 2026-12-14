@@ -28,6 +28,7 @@ abstract class FrenchTypoTestCase extends TestCase {
 		}
 		foreach ( array(
 			'french_typo_test_options_override',
+			'french_typo_test_options_unset',
 			'french_typo_test_site_locale',
 			'french_typo_test_available_languages',
 			'french_typo_test_current_post_id',

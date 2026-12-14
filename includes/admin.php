@@ -436,7 +436,7 @@ function french_typo_characters() {
 		</div>
 	</fieldset>
 	<p class="description">
-		<?php esc_html_e( 'English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: leave this off if in doubt.', 'french-typo' ); ?>
+		<?php esc_html_e( 'English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: untick it if that matters on your site.', 'french-typo' ); ?>
 	</p>
 	<?php
 }

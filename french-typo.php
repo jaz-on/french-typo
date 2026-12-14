@@ -214,8 +214,8 @@ function french_typo_get_options() {
 		'apply_to_user_profiles'       => true,
 		'apply_to_breadcrumbs'         => true,
 		'ordinal_abbreviations'        => true,
-		// Ordinal suffix as superscript letters (1.3.0), off by default: see french_typo_apply_ordinal_abbreviations().
-		'ordinal_superscript'          => false,
+		// Ordinal suffix as superscript letters (1.3.0), on like the other typography rules: see french_typo_apply_ordinal_abbreviations().
+		'ordinal_superscript'          => true,
 		// Language restriction (1.2.2).
 		'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
 		'language_restriction_locales' => array(),

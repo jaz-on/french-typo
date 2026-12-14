@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T13:49:41+00:00\n"
+"POT-Creation-Date: 2026-12-14T14:00:04+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -242,8 +242,8 @@ msgid "Write the ending as superscript letters (%s)"
 msgstr "Écrire la terminaison en lettres en exposant (%s)"
 
 #: includes/admin.php:439
-msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: leave this off if in doubt."
-msgstr "Les formes anglaises comme 1st et 2nd, et le 1ème non standard, restent telles quelles. Les lettres en exposant sont du texte simple : elles fonctionnent dans les titres et les flux, mais certains lecteurs d’écran et certaines polices les gèrent mal. En cas de doute, laissez cette option désactivée."
+msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: untick it if that matters on your site."
+msgstr ""
 
 #: includes/admin.php:560 includes/admin.php:766
 msgid "Where to apply"

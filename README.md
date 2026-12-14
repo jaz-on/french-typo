@@ -91,7 +91,7 @@ French Typo applies French typography rules to your content **as it is displayed
 
 - Adds non-breaking spaces before `: ; ! ? %` and around `« »`
 - Replaces `(c)` with `©`, `(r)` with `®`, `(tm)` / `(TM)` with `™`
-- Optionally normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième` (optionally with a superscript ending: `1ʳᵉ`, `3ᵉ`)
+- Optionally normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième` (with a superscript ending by default: `1ʳᵉ`, `3ᵉ`; can be switched off)
 - Works across posts, pages, widgets, menus, comments, RSS, REST, ACF / Meta Box fields, and SEO output (Yoast, Rank Math, SEOPress)
 - On multilingual sites, can apply rules to French content only (Polylang and WPML auto-detected)
 

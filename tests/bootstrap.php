@@ -105,9 +105,13 @@ if ( ! function_exists( 'get_option' ) ) {
 				'narrow_space'          => 1,
 				'special_characters'    => 1,
 				'ordinal_abbreviations' => true,
+				'ordinal_superscript'   => false,
 			);
 			if ( isset( $GLOBALS['french_typo_test_options_override'] ) && is_array( $GLOBALS['french_typo_test_options_override'] ) ) {
 				$opts = array_merge( $opts, $GLOBALS['french_typo_test_options_override'] );
+			}
+			if ( isset( $GLOBALS['french_typo_test_options_unset'] ) && is_array( $GLOBALS['french_typo_test_options_unset'] ) ) {
+				$opts = array_diff_key( $opts, array_flip( $GLOBALS['french_typo_test_options_unset'] ) );
 			}
 			return $opts;
 		}
