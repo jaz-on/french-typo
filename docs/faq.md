@@ -108,7 +108,7 @@ The plugin may conflict with other plugins that also modify typography. If you u
 
 ### Can my content be fixed as I type, in the database?
 
-Not by French Typo, which only works at display time. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), by Loïc Antignac, fixes the typography as you type or paste in the block editor and stores the result. The two work together: French Typo keeps the non-breaking spaces Consistency inserts (U+00A0) and displays them with the space you chose, and it still covers what Consistency does not reach (titles, menus, widgets, custom fields, SEO tags, comments, feeds, content written before). The "Typing in the editor" panel of the settings page links to it; nothing is installed automatically.
+Not by French Typo, which only works at display time. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), by Loïc Antignac, fixes the typography as you type or paste in the block editor and stores the result. The two work together: French Typo keeps the non-breaking spaces Consistency inserts (U+00A0) and displays them with the space you chose, and it still covers what Consistency does not reach (titles, menus, widgets, custom fields, SEO tags, comments, feeds, content written before). The "French typography" card, in the column next to the settings, links to it; nothing is installed automatically.
 
 ### Where does typography not run?
 

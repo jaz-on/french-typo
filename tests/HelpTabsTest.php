@@ -96,16 +96,33 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertTrue( true );
 	}
 
-	public function test_the_editor_panel_opens_the_plugin_installer_for_users_who_can_install(): void {
-		$content = french_typo_editor_panel_content();
+	public function test_the_typography_card_opens_the_plugin_installer_for_users_who_can_install(): void {
+		$content = french_typo_sidebar_typography();
 		$this->assertStringContainsString( 'Consistency', $content );
 		$this->assertStringContainsString( 'wp-admin/plugin-install.php?s=consistency&tab=search&type=term', $content );
 	}
 
-	public function test_the_editor_panel_links_to_wordpress_org_for_other_users(): void {
+	public function test_the_typography_card_links_to_wordpress_org_for_other_users(): void {
 		$GLOBALS['french_typo_test_user_can'] = false;
-		$content                              = french_typo_editor_panel_content();
+		$content                              = french_typo_sidebar_typography();
 		$this->assertStringContainsString( 'https://wordpress.org/plugins/consistency/', $content );
 		$this->assertStringNotContainsString( 'plugin-install.php', $content );
+	}
+
+	public function test_the_about_card_links_to_wordpress_org_github_and_the_author(): void {
+		if ( ! defined( 'FRENCH_TYPO_VERSION' ) ) {
+			$this->markTestSkipped( 'plugin constant missing' );
+		}
+		$content = french_typo_sidebar_about();
+		$this->assertStringContainsString( 'https://wordpress.org/plugins/french-typo/', $content );
+		$this->assertStringContainsString( 'https://github.com/jaz-on/french-typo', $content );
+		$this->assertStringContainsString( 'profiles.wordpress.org/jaz_on/', $content );
+		$this->assertStringContainsString( FRENCH_TYPO_VERSION, $content );
+	}
+
+	public function test_the_typography_card_links_to_the_guide_and_spte(): void {
+		$content = french_typo_sidebar_typography();
+		$this->assertStringContainsString( 'guide-du-traducteur', $content );
+		$this->assertStringContainsString( 'github.com/Association-WPFR/SPTE', $content );
 	}
 }

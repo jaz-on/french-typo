@@ -171,23 +171,57 @@ function french_typo_help_tabs() {
 }
 
 /**
- * Content of the "Typing in the editor" panel of the settings page, which points to Consistency.
- *
- * French Typo works at display time; Consistency (by Loïc Antignac) fixes the typography as you type
- * in the block editor and stores it. The panel only links to it: nothing is installed for the user.
- * The link opens the plugin installer when the user can install plugins, the WordPress.org page
- * otherwise, and disappears once Consistency is active.
+ * The "About French Typo" card of the settings page sidebar: version, author, links and thanks.
  *
  * @since 1.3.0
  *
- * @return string HTML of the panel body, to be passed through wp_kses_post().
+ * @return string HTML of the card body, to be passed through wp_kses_post().
  */
-function french_typo_editor_panel_content() {
-	$html = '<p>' . __( 'French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac.', 'french-typo' ) . '</p>'
-		. '<p>' . __( 'The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before.', 'french-typo' ) . '</p>';
+function french_typo_sidebar_about() {
+	$links = array(
+		'https://wordpress.org/plugins/french-typo/' => __( 'Plugin page on WordPress.org', 'french-typo' ),
+		'https://github.com/jaz-on/french-typo'      => __( 'Source code on GitHub', 'french-typo' ),
+		'https://github.com/jaz-on/french-typo/tree/main/docs' => __( 'Documentation', 'french-typo' ),
+		'https://wordpress.org/support/plugin/french-typo/' => __( 'Support forum', 'french-typo' ),
+	);
+
+	$html = '<p>'
+		/* translators: %s is the version number */
+		. sprintf( esc_html__( 'Version %s', 'french-typo' ), esc_html( FRENCH_TYPO_VERSION ) )
+		. '<br />'
+		/* translators: %s is the author name, linked to the author's WordPress.org profile */
+		. sprintf( esc_html__( 'By %s', 'french-typo' ), '<a href="' . esc_url( 'https://profiles.wordpress.org/jaz_on/' ) . '">Jason Rouet</a>' )
+		. '</p><ul class="french-typo-card-links">';
+	foreach ( $links as $url => $label ) {
+		$html .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+
+	return $html . '</ul><p>' . esc_html__( 'Thanks to Gilles Marchand, who created French Typo, to Jean-Baptiste Audras, who helped rebuild it, and to everyone who reports a bug or suggests an idea.', 'french-typo' ) . '</p>';
+}
+
+/**
+ * The "French typography" card of the settings page sidebar: the rules of the French WordPress
+ * translators guide, SPTE, and Consistency for typing in the editor.
+ *
+ * French Typo works at display time; Consistency (by Loïc Antignac) fixes the typography as you type
+ * in the block editor and stores it. The card only links to it: nothing is installed for the user.
+ * The link opens the plugin installer when the user can install plugins, the WordPress.org page
+ * otherwise, and gives way to a short note once Consistency is active.
+ *
+ * @since 1.3.0
+ *
+ * @return string HTML of the card body, to be passed through wp_kses_post().
+ */
+function french_typo_sidebar_typography() {
+	$html = '<p>' . __( 'The guide of the French WordPress translators asks for a non-breaking space before <code>:</code> and inside « », and a thin non-breaking space before <code>;</code> <code>!</code> <code>?</code>.', 'french-typo' ) . '</p>'
+		. '<p><a href="' . esc_url( 'https://fr.wordpress.org/team/handbook/guide-du-traducteur/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/' ) . '">' . esc_html__( 'Typography rules of the French translation guide', 'french-typo' ) . '</a></p>'
+		. '<p>' . esc_html__( 'Translating on translate.wordpress.org? SPTE, a browser extension of the French-speaking WordPress association, highlights typography errors as you translate.', 'french-typo' ) . '</p>'
+		. '<p><a href="' . esc_url( 'https://github.com/Association-WPFR/SPTE' ) . '">' . esc_html__( 'SPTE on GitHub', 'french-typo' ) . '</a></p>'
+		. '<h3>' . esc_html__( 'Typing in the editor', 'french-typo' ) . '</h3>'
+		. '<p>' . esc_html__( 'French Typo never rewrites your content. To fix the typography as you type in the block editor, and keep it in your stored content, add Consistency, a free plugin by Loïc Antignac. French Typo keeps the spaces it inserts and still covers titles, menus, widgets, custom fields, SEO tags, comments, feeds and older content.', 'french-typo' ) . '</p>';
 
 	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
-		return $html . '<p>' . __( 'Consistency is active on this site.', 'french-typo' ) . '</p>';
+		return $html . '<p>' . esc_html__( 'Consistency is active on this site.', 'french-typo' ) . '</p>';
 	}
 
 	if ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) ) {
@@ -196,7 +230,7 @@ function french_typo_editor_panel_content() {
 		$url = 'https://wordpress.org/plugins/consistency/';
 	}
 
-	return $html . '<p><a href="' . esc_url( $url ) . '">' . __( 'Find Consistency in the plugin directory', 'french-typo' ) . '</a></p>';
+	return $html . '<p><a href="' . esc_url( $url ) . '">' . esc_html__( 'Find Consistency in the plugin directory', 'french-typo' ) . '</a></p>';
 }
 
 /**
@@ -727,7 +761,8 @@ function french_typo_admin_options() {
 		</p>
 		<?php settings_errors( 'french_typo_settings' ); ?>
 
-		<form method="post" action="options.php" novalidate="novalidate">
+		<div class="french-typo-layout">
+		<form class="french-typo-main" method="post" action="options.php" novalidate="novalidate">
 			<?php settings_fields( 'french_typo_settings' ); ?>
 
 			<div class="french-typo-panel">
@@ -754,27 +789,25 @@ function french_typo_admin_options() {
 			</div>
 
 			<div class="french-typo-panel">
-				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Typing in the editor', 'french-typo' ); ?></h2>
-				<div class="french-typo-panel-body"><?php echo wp_kses_post( french_typo_editor_panel_content() ); ?></div>
-			</div>
-
-			<div class="french-typo-panel">
 				<div class="french-typo-panel-body"><?php french_typo_advanced(); ?></div>
 			</div>
 
 			<div class="french-typo-save-bar">
 				<?php submit_button( __( 'Save changes', 'french-typo' ), 'primary', 'submit', false ); ?>
-				<span class="french-typo-version-info">
-					<?php
-					printf(
-						/* translators: %s is the version number */
-						esc_html__( 'Installed version: %s', 'french-typo' ),
-						esc_html( FRENCH_TYPO_VERSION )
-					);
-					?>
-				</span>
 			</div>
 		</form>
+
+		<div class="french-typo-sidebar">
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'About French Typo', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body"><?php echo wp_kses_post( french_typo_sidebar_about() ); ?></div>
+			</div>
+			<div class="french-typo-panel">
+				<h2 class="french-typo-panel-title"><?php esc_html_e( 'French typography', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body"><?php echo wp_kses_post( french_typo_sidebar_typography() ); ?></div>
+			</div>
+		</div>
+		</div>
 	</div>
 	<?php
 }

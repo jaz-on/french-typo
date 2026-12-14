@@ -14,7 +14,53 @@
 	--french-typo-muted: #50575e;
 	--french-typo-hover: #f6f7f7;
 	--french-typo-radius: 4px;
-	max-width: 900px;
+	max-width: 1240px;
+}
+
+/* Layout: settings on the left, two information cards on the right ---------- */
+
+.french-typo-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 900px);
+	gap: 0 24px;
+	align-items: start;
+}
+
+@media (min-width: 1280px) {
+	.french-typo-layout {
+		grid-template-columns: minmax(0, 900px) minmax(260px, 316px);
+	}
+}
+
+.french-typo-main {
+	min-width: 0;
+}
+
+.french-typo-sidebar .french-typo-panel-body h3 {
+	margin: 20px 0 6px;
+	padding-top: 14px;
+	border-top: 1px solid var(--french-typo-border);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.french-typo-card-links {
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+	line-height: 1.8;
+}
+
+/* Inline links in a flowing line: compact, and exempt from the target size rule like links in a sentence. */
+.french-typo-card-links li {
+	display: inline;
+	margin: 0;
+}
+
+.french-typo-card-links li + li::before {
+	content: "·";
+	margin: 0 6px;
+	color: var(--french-typo-muted);
 }
 
 .french-typo-lead {
@@ -164,9 +210,4 @@
 
 .french-typo-save-bar .button-primary {
 	margin: 0;
-}
-
-.french-typo-version-info {
-	font-size: 13px;
-	color: var(--french-typo-muted);
 }
