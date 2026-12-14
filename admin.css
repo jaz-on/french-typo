@@ -61,12 +61,13 @@
 	padding: 0 4px;
 }
 
-/* Links of the About card: a two by two grid of admin buttons, 44 px tap targets. */
+/* Links of the About card: plain links in a two by two grid, 44 px tap targets; the coffee
+   button spans both columns. */
 .french-typo-card-links {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 6px;
-	margin: 8px 0;
+	gap: 0 12px;
+	margin: 4px 0 8px;
 	padding: 0;
 	list-style: none;
 }
@@ -75,8 +76,15 @@
 	margin: 0;
 }
 
+.french-typo-card-links a:not(.button) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
 .french-typo-card-links-wide {
 	grid-column: 1 / -1;
+	margin-top: 4px !important;
 }
 
 .french-typo-card-links .button {
@@ -85,10 +93,6 @@
 	justify-content: center;
 	width: 100%;
 	min-height: 44px;
-	padding: 0 8px;
-	text-align: center;
-	white-space: normal;
-	line-height: 1.3;
 }
 
 .french-typo-lead {
