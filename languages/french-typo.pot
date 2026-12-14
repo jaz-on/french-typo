@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T14:08:07+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:55:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
@@ -74,7 +74,7 @@ msgid "The regular non-breaking space (U+00A0) is displayed correctly everywhere
 msgstr ""
 
 #: includes/admin.php:142
-msgid "Nothing is added until you choose one of the two and save."
+msgid "The regular space is used until you choose otherwise: pick the thin one, or switch the rule off, and save."
 msgstr ""
 
 #: includes/admin.php:145
@@ -222,7 +222,7 @@ msgid "Thin non-breaking space (U+202F)"
 msgstr ""
 
 #: includes/admin.php:387
-msgid "The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system."
+msgid "The regular space is used until you choose otherwise and save. The thin space may not display correctly with every font, browser and operating system."
 msgstr ""
 
 #: includes/admin.php:401

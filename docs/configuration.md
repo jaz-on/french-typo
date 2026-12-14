@@ -59,8 +59,8 @@ Ces contenus perdent leurs espaces insécables dans les titres, les autres les g
 
 Pour un site en plusieurs langues (depuis la 1.2.2) :
 
-- **Désactivée** (défaut) : les règles s’appliquent à tous les contenus.
-- **Auto** : les règles ne s’appliquent que si la locale du contenu commence par `fr_` (ou vaut `fr`). Ordre de détection : Polylang par contenu, WPML par contenu, langue courante de Polylang, langue courante de WPML, `get_locale()`.
+- **Désactivée** (défaut hors des sites en français) : les règles s’appliquent à tous les contenus.
+- **Auto** (défaut d’un site en français) : les règles ne s’appliquent que si la locale du contenu commence par `fr_` (ou vaut `fr`). Ordre de détection : Polylang par contenu, WPML par contenu, langue courante de Polylang, langue courante de WPML, `get_locale()`.
 - **Personnalisée** : vous choisissez les locales. La liste combine les locales WordPress installées, celles de Polylang ou WPML s’ils sont présents, et `fr_FR`, `fr_BE`, `fr_CA`, `fr_CH`, `fr_LU`.
 
 Le contrôle s’exécute au début de `french_typo_replace()` : il couvre aussi les métadonnées SEO. Quand une extension multilingue est détectée et que le mode reste « Désactivée », un message de la page de réglages le suggère ; il peut être masqué définitivement.
@@ -70,9 +70,10 @@ Le contrôle s’exécute au début de `french_typo_replace()` : il couvre auss
 Tant qu’aucune option n’est enregistrée, `french_typo_get_options()` fusionne le tableau stocké avec les valeurs par défaut :
 
 - caractères spéciaux, ordinaux, exposant et toutes les zones de contenu : **activés** ;
-- espaces insécables : **désactivées** tant que vous n’avez pas choisi « classiques » ou « fines » et enregistré.
+- espaces insécables : **classiques** (U+00A0) ;
+- restriction par langue : **Auto** quand la langue du site est le français, **Désactivée** sinon.
 
-Après le premier enregistrement, les valeurs stockées l’emportent pour chaque clé présente. Un site dont les réglages datent d’avant la 1.3.0 n’a pas la clé de l’exposant : il prend la valeur par défaut (activée) jusqu’au prochain enregistrement. Une case décochée puis enregistrée reste décochée.
+Après le premier enregistrement, les valeurs stockées l’emportent pour chaque clé présente. Un site dont les réglages datent d’avant la 1.3.0 n’a pas la clé de l’exposant ni, selon son ancienneté, celles des espaces insécables ou de la restriction par langue : ces réglages prennent leur valeur par défaut jusqu’au prochain enregistrement. Une case décochée puis enregistrée reste décochée.
 
 Il n’y a pas de bouton de réinitialisation : pour revenir aux valeurs par défaut, cochez de nouveau les options à la main.
 

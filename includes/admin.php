@@ -139,7 +139,7 @@ function french_typo_help_tabs() {
 		'french-typo-spaces'    => array(
 			__( 'Non-breaking spaces', 'french-typo' ),
 			'<p>' . __( 'The regular non-breaking space (U+00A0) is displayed correctly everywhere. The thin non-breaking space (U+202F) is the finer, more traditional choice before <code>;</code> <code>!</code> <code>?</code>, but not every font, browser and operating system draws it correctly: check your pages after switching.', 'french-typo' ) . '</p>'
-			. '<p>' . __( 'Nothing is added until you choose one of the two and save.', 'french-typo' ) . '</p>',
+			. '<p>' . __( 'The regular space is used until you choose otherwise: pick the thin one, or switch the rule off, and save.', 'french-typo' ) . '</p>',
 		),
 		'french-typo-excluded'  => array(
 			__( 'Excluded tags and blocks', 'french-typo' ),
@@ -384,7 +384,7 @@ function french_typo_narrow_space() {
 		</div>
 	</fieldset>
 	<p class="description">
-		<?php esc_html_e( 'The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system.', 'french-typo' ); ?>
+		<?php esc_html_e( 'The regular space is used until you choose otherwise and save. The thin space may not display correctly with every font, browser and operating system.', 'french-typo' ); ?>
 	</p>
 	<?php
 }

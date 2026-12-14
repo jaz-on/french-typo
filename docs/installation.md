@@ -92,7 +92,7 @@ Après l’activation, il est recommandé de configurer l’extension :
    - Zones de contenu à traiter
 3. Cliquez sur **Enregistrer les modifications**
 
-Tant que vous n’avez pas enregistré les réglages une première fois, l’extension fusionne les **options par défaut** : le remplacement des caractères spéciaux, les abréviations ordinales (avec leurs lettres en exposant) et la plupart des zones de contenu sont activés, mais **les espaces insécables restent désactivés** jusqu’à ce que vous choisissiez « classique » ou « fine » sous Espaces insécables. Après le premier enregistrement, ce sont les valeurs enregistrées qui s’appliquent.
+Tant que vous n’avez pas enregistré les réglages une première fois, l’extension utilise ses **options par défaut** : espaces insécables classiques, caractères spéciaux, ordinaux avec leurs lettres en exposant et toutes les zones de contenu sont activés. Sur un site dont la langue est le français, la restriction par langue démarre sur « Auto ». Après le premier enregistrement, ce sont les valeurs enregistrées qui s’appliquent.
 
 ## Vérification de l’installation
 

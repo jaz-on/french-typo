@@ -198,7 +198,8 @@ function french_typo_get_options() {
 
 	// Default values for all options.
 	$defaults = array(
-		'narrow_space'                 => false,
+		// Regular non-breaking space (1) from the start; 2 is the thin one, false switches the rule off.
+		'narrow_space'                 => 1,
 		'special_characters'           => true,
 		'apply_to_titles'              => true,
 		'apply_to_content'             => true,
@@ -217,7 +218,8 @@ function french_typo_get_options() {
 		// Ordinal suffix as superscript letters (1.3.0), on like the other typography rules: see french_typo_apply_ordinal_abbreviations().
 		'ordinal_superscript'          => true,
 		// Language restriction (1.2.2).
-		'language_restriction_mode'    => 'off',  // One of: off, auto_fr, custom.
+		// One of: off, auto_fr, custom. A site whose own locale is French starts on auto_fr, so English content is left alone.
+		'language_restriction_mode'    => 0 === strpos( (string) get_locale(), 'fr' ) ? 'auto_fr' : 'off',
 		'language_restriction_locales' => array(),
 		// Exclusions (1.3.0): comma-separated tag names and block names left untouched.
 		'excluded_tags'                => '',

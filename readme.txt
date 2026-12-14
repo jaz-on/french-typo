@@ -35,7 +35,7 @@ After: `Résultat : une 1ʳᵉ place 100 % méritée !` (non-breaking spaces bef
 
 * Regular (`&nbsp;`) or thin (`&#8239;`) non-breaking spaces
 * Enable / disable each content area (title, content, excerpt, widgets, RSS, REST, etc.)
-* Language restriction: off (default), auto French, or pick specific locales
+* Language restriction: off, auto French (the default on a French site), or pick specific locales
 * Ordinals: on by default, with the superscript ending as a separate option
 * Excluded tags and blocks (advanced options), for markup that must stay untouched
 
@@ -114,7 +114,7 @@ In the [project wiki](https://github.com/jaz-on/french-typo/wiki) (in French): r
 == Upgrade Notice ==
 
 = 1.3.0 =
-Ordinals such as 1ère now display with a superscript ending (1ʳᵉ) by default. Untick "Write the ending as superscript letters" in Settings > French Typo to keep plain letters. Display only: nothing stored changes.
+Ordinals such as 1ère now display with a superscript ending (1ʳᵉ) by default. Untick "Write the ending as superscript letters" in Settings > French Typo to keep plain letters. New installs start with the regular non-breaking space on. Display only: nothing stored changes.
 
 == Changelog ==
 
@@ -127,6 +127,7 @@ Full history for all versions: [CHANGELOG.md](https://github.com/jaz-on/french-t
 * Changed: Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. The long explanations moved to the native contextual help (the Help button at the top right), and every group of options is a fieldset with a legend for screen readers
 * Changed: Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags and `mailto:` links
 * Changed: REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time
+* Changed: Safer defaults on a new install: the regular non-breaking space is on from the start, and a site whose language is French starts with the language restriction on Auto, so English content is left alone. Sites that saved their settings keep their choices; display only, nothing stored changes
 * Removed: The direct link to the 5-star reviews, the unneeded `load_plugin_textdomain()` call and the orphan strings of the French catalog
 
 = 1.2.5 =

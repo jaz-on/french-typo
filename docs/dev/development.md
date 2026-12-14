@@ -54,7 +54,7 @@ L’extension suit les **WordPress Coding Standards** avec le standard **WordPre
 - **Deux fichiers** : le moteur dans `french-typo.php`, la partie administration dans `includes/admin.php` (chargé seulement en administration)
 - **Mémoire en cours de requête** : tout ce qui est mis en cache vit dans `french_typo_cache_store()`. Les options traitées ne sont réutilisées que tant que l’option enregistrée est identique à celle dont elles proviennent : il n’y a donc rien à invalider et aucun interrupteur de test dans le code de production. Les longues chaînes peuvent être mises en cache dans `french_typo_replace()` avec des clés qui reflètent les réglages typographiques
 - **Enveloppe** : `french_typo_replace_wrapper()` associe le filtre courant à une option `apply_to_*` avant d’appeler `french_typo_replace()`
-- **Comportement par défaut** : les installations sans réglages enregistrés utilisent les valeurs par défaut fusionnées dans `french_typo_get_options()` (la plupart des `apply_to_*` et les caractères spéciaux activés ; espaces insécables désactivées tant que l’utilisateur n’a pas choisi un mode ou que les options enregistrées ne l’incluent pas)
+- **Comportement par défaut** : les installations sans réglages enregistrés utilisent les valeurs par défaut fusionnées dans `french_typo_get_options()` (tous les `apply_to_*`, les caractères spéciaux et les espaces insécables classiques activés ; restriction par langue sur `auto_fr` quand la locale du site est française, `off` sinon)
 
 ### Vérification du code
 

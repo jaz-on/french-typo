@@ -95,7 +95,7 @@ Si vous modifiez les réglages de l’extension, pensez à vider le cache de vot
 
 ### Les espaces insécables ne s’affichent pas
 
-Vérifiez que l’option « Espaces insécables » n’est pas désactivée (c’est le cas juste après l’installation), que la zone de contenu concernée est activée, et que vous avez vidé le cache du site. Avec les espaces fines, essayez les classiques.
+Vérifiez que l’option « Espaces insécables » n’est pas désactivée, que la zone de contenu concernée est activée, et que vous avez vidé le cache du site. Avec les espaces fines, essayez les classiques.
 
 ### Les caractères spéciaux ne sont pas remplacés
 
