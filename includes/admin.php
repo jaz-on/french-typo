@@ -191,7 +191,7 @@ function french_typo_sidebar_cards() {
 
 	$about = '<p>'
 		/* translators: 1: version number, 2: author name linked to the author's WordPress.org profile */
-		. sprintf( esc_html__( 'Version %1$s, by %2$s', 'french-typo' ), esc_html( FRENCH_TYPO_VERSION ), $link( 'https://profiles.wordpress.org/jaz_on/', 'Jason Rouet' ) )
+		. sprintf( esc_html__( 'Version %1$s by %2$s.', 'french-typo' ), esc_html( FRENCH_TYPO_VERSION ), $link( 'https://profiles.wordpress.org/jaz_on/', 'Jason Rouet' ) )
 		. '</p><ul class="french-typo-card-links"><li>' . implode( '</li><li>', $links ) . '</li>'
 		. '<li class="french-typo-card-links-wide"><a class="french-typo-coffee" href="' . esc_url( 'https://buymeacoffee.com/jasonrouet' ) . '"><span aria-hidden="true">☕</span> ' . esc_html__( 'Buy me a coffee', 'french-typo' ) . '</a></li></ul>';
 
