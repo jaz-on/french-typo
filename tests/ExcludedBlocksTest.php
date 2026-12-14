@@ -67,6 +67,37 @@ class ExcludedBlocksTest extends FrenchTypoTestCase {
 		);
 	}
 
+	public function test_nested_excluded_blocks_stay_untouched_and_the_text_after_them_is_processed(): void {
+		$n    = self::NBSP;
+		$html = self::OPEN . '<div>a : b' . self::OPEN . '<p>c : d</p>' . self::CLOSE . 'e : f</div>' . self::CLOSE . '<p>g : h</p>';
+		$this->assertSame(
+			'<div>a : b<p>c : d</p>e : f</div><p>g' . $n . ': h</p>',
+			french_typo_replace( $html )
+		);
+	}
+
+	public function test_excluded_block_inside_a_raw_zone_is_handled(): void {
+		$n = self::NBSP;
+		$this->assertSame(
+			'<pre>a : b' . '</pre><p>c' . $n . ': d</p>',
+			french_typo_replace( '<pre>a : b' . self::OPEN . '</pre><p>c : d</p>' )
+		);
+	}
+
+	public function test_strip_filter_removes_the_markers_when_typography_did_not_run(): void {
+		$this->assertSame( '<p>a : b</p>', french_typo_strip_skip_markers( self::OPEN . '<p>a : b</p>' . self::CLOSE ) );
+		$this->assertSame( '<p>a : b</p>', french_typo_strip_skip_markers( '<p>a : b</p>' ) );
+	}
+
+	public function test_markers_are_removed_even_when_typography_is_off(): void {
+		$GLOBALS['french_typo_test_options_override'] = array(
+			'narrow_space'       => 0,
+			'special_characters' => false,
+		);
+		$out = french_typo_strip_skip_markers( french_typo_replace( self::OPEN . '<p>a : b</p>' . self::CLOSE ) );
+		$this->assertStringNotContainsString( 'french-typo-skip', $out );
+	}
+
 	public function test_tags_setting_is_used_and_the_filter_sees_it(): void {
 		$n = self::NBSP;
 		$GLOBALS['french_typo_test_options_override']['excluded_tags'] = 'H2, kbd';

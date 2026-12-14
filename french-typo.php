@@ -6,7 +6,6 @@
  * Version: 1.2.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Tested up to: 7.2
  * Author: Jason Rouet
  * Author URI: https://profiles.wordpress.org/jaz_on/
  * Contributors: jaz_on, audrasjb, juliobox, beryldlg
@@ -130,6 +129,9 @@ function french_typo_hooks() {
 
 	// Blocks listed in the settings or by the `french_typo_excluded_blocks` filter are left untouched.
 	add_filter( 'render_block', 'french_typo_render_block', 10, 2 );
+	// Last chance to remove the markers when typography did not run on that content (feature off, other language).
+	add_filter( 'the_content', 'french_typo_strip_skip_markers', 9999 );
+	add_filter( 'widget_block_content', 'french_typo_strip_skip_markers', 9999 );
 
 	// Only load admin functionality when in WordPress admin area.
 	if ( is_admin() ) {
@@ -501,6 +503,25 @@ function french_typo_render_block( $content, $block ) {
 		return $content;
 	}
 	return '<!--french-typo-skip-->' . $content . '<!--/french-typo-skip-->';
+}
+
+/**
+ * Remove the markers put around excluded blocks by french_typo_render_block().
+ *
+ * french_typo_replace() already removes them when it processes the text. This runs at the very end of
+ * the content filters for the cases where it did not (typography off for that area, or a language the
+ * restriction leaves alone), so that no marker comment reaches the page.
+ *
+ * @since 1.3.0
+ *
+ * @param string $text Filtered content.
+ * @return string Content without the markers.
+ */
+function french_typo_strip_skip_markers( $text ) {
+	if ( false !== strpos( $text, 'french-typo-skip' ) ) {
+		return str_replace( array( '<!--french-typo-skip-->', '<!--/french-typo-skip-->' ), '', $text );
+	}
+	return $text;
 }
 
 /**
@@ -1284,9 +1305,7 @@ function french_typo_replace( $text, $post_id = null ) {
 	}
 
 	// Remove the markers put around excluded blocks by french_typo_render_block().
-	if ( false !== strpos( $text, 'french-typo-skip' ) ) {
-		$text = str_replace( array( '<!--french-typo-skip-->', '<!--/french-typo-skip-->' ), '', $text );
-	}
+	$text = french_typo_strip_skip_markers( $text );
 
 	if ( $use_cache ) {
 		if ( count( $cache ) >= $cache_max_size ) {
@@ -1913,23 +1932,23 @@ function french_typo_admin_options() {
 			<?php settings_fields( 'french_typo_settings' ); ?>
 
 			<div class="french-typo-panel">
-				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Non-breaking spaces', 'french-typo' ); ?></h2>
-				<div class="french-typo-panel-body"><?php french_typo_narrow_space(); ?></div>
+				<h2 class="french-typo-panel-title" id="french-typo-panel-non-breaking-spaces"><?php esc_html_e( 'Non-breaking spaces', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body" role="group" aria-labelledby="french-typo-panel-non-breaking-spaces"><?php french_typo_narrow_space(); ?></div>
 			</div>
 
 			<div class="french-typo-panel">
-				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Characters and ordinals', 'french-typo' ); ?></h2>
-				<div class="french-typo-panel-body"><?php french_typo_characters(); ?></div>
+				<h2 class="french-typo-panel-title" id="french-typo-panel-characters-and-ordinals"><?php esc_html_e( 'Characters and ordinals', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body" role="group" aria-labelledby="french-typo-panel-characters-and-ordinals"><?php french_typo_characters(); ?></div>
 			</div>
 
 			<div class="french-typo-panel">
-				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Where to apply', 'french-typo' ); ?></h2>
-				<div class="french-typo-panel-body"><?php french_typo_content_types(); ?></div>
+				<h2 class="french-typo-panel-title" id="french-typo-panel-where-to-apply"><?php esc_html_e( 'Where to apply', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body" role="group" aria-labelledby="french-typo-panel-where-to-apply"><?php french_typo_content_types(); ?></div>
 			</div>
 
 			<div class="french-typo-panel">
-				<h2 class="french-typo-panel-title"><?php esc_html_e( 'Languages', 'french-typo' ); ?></h2>
-				<div class="french-typo-panel-body">
+				<h2 class="french-typo-panel-title" id="french-typo-panel-languages"><?php esc_html_e( 'Languages', 'french-typo' ); ?></h2>
+				<div class="french-typo-panel-body" role="group" aria-labelledby="french-typo-panel-languages">
 					<?php french_typo_language_restriction_mode(); ?>
 					<?php french_typo_language_restriction_locales(); ?>
 				</div>

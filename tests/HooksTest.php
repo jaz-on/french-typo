@@ -76,6 +76,12 @@ class HooksTest extends FrenchTypoTestCase {
 		$this->assertHook( $this->registered(), 'render_block', 'french_typo_render_block', 10, 2 );
 	}
 
+	public function test_marker_strip_runs_last_on_block_content(): void {
+		$by_hook = $this->registered();
+		$this->assertHook( $by_hook, 'the_content', 'french_typo_strip_skip_markers', 9999 );
+		$this->assertHook( $by_hook, 'widget_block_content', 'french_typo_strip_skip_markers', 9999 );
+	}
+
 	public function test_user_metadata_filter_takes_five_arguments(): void {
 		$this->assertHook( $this->registered(), 'get_user_metadata', 'french_typo_user_meta', 10, 5 );
 	}
