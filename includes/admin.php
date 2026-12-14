@@ -216,7 +216,7 @@ function french_typo_sidebar_cards() {
 
 	return array(
 		'about'  => array( __( 'About French Typo', 'french-typo' ), $about ),
-		'editor' => array( __( 'Typing in the editor', 'french-typo' ), $editor ),
+		'editor' => array( __( 'Companion plugin: Consistency', 'french-typo' ), $editor ),
 		'guide'  => array( __( 'French translation guide', 'french-typo' ), $guide ),
 		'spte'   => array( __( 'SPTE', 'french-typo' ), $spte ),
 	);
