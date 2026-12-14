@@ -243,7 +243,7 @@ msgstr "Écrire la terminaison en lettres en exposant (%s)"
 
 #: includes/admin.php:439
 msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: untick it if that matters on your site."
-msgstr ""
+msgstr "Les formes anglaises comme 1st et 2nd, et le 1ème non standard, restent telles quelles. Les lettres en exposant sont du texte simple : elles fonctionnent dans les titres et les flux, mais certains lecteurs d’écran et certaines polices les gèrent mal. Décochez cette option si cela compte sur votre site."
 
 #: includes/admin.php:560 includes/admin.php:766
 msgid "Where to apply"
