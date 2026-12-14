@@ -209,7 +209,9 @@ function french_typo_sidebar_cards() {
 	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
 		$editor .= '<p><strong>' . esc_html__( 'Consistency is active on this site.', 'french-typo' ) . '</strong></p>';
 	} elseif ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) ) {
-		$editor .= '<p>' . $link( admin_url( 'plugin-install.php?s=consistency&tab=search&type=term' ), __( 'Install Consistency', 'french-typo' ), 'button' ) . '</p>';
+		// Same link and classes as the "More details" link of Plugins > Add New: opens the details of Consistency
+		// in a modal, with the native Install now (or Activate) button.
+		$editor .= '<p>' . $link( self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=consistency&TB_iframe=true&width=772&height=600' ), __( 'Install Consistency', 'french-typo' ), 'button thickbox open-plugin-details-modal' ) . '</p>';
 	}
 
 	return array(
@@ -242,6 +244,12 @@ function french_typo_admin_enqueue_scripts( $hook_suffix ) {
 		array(),
 		$version
 	);
+
+	// The "Install Consistency" button opens the native plugin details modal, as on Plugins > Add New.
+	if ( current_user_can( 'install_plugins' ) ) {
+		add_thickbox();
+		wp_enqueue_script( 'plugin-install' );
+	}
 }
 
 /**

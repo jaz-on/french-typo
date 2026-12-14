@@ -5,6 +5,11 @@
  * @package French_Typo
  */
 
+if ( ! function_exists( 'self_admin_url' ) ) {
+	function self_admin_url( $path = '' ) { // phpcs:ignore
+		return 'https://example.test/wp-admin/' . $path;
+	}
+}
 if ( ! function_exists( 'admin_url' ) ) {
 	function admin_url( $path = '' ) { // phpcs:ignore
 		return 'https://example.test/wp-admin/' . $path;
@@ -98,7 +103,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 	public function test_the_editor_card_opens_the_plugin_installer_for_users_who_can_install(): void {
 		$content = french_typo_sidebar_cards()['editor'][1];
 		$this->assertStringContainsString( 'Consistency', $content );
-		$this->assertStringContainsString( 'wp-admin/plugin-install.php?s=consistency&tab=search&type=term', $content );
+		$this->assertStringContainsString( 'plugin-install.php?tab=plugin-information&plugin=consistency', $content );
 	}
 
 	public function test_the_editor_card_has_no_install_button_for_other_users(): void {
