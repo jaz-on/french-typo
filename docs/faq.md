@@ -177,6 +177,10 @@ Yes, the plugin exposes a `french_typo_process_text` hook that you can use in yo
 
 Yes, you can use custom WordPress filters to disable processing for certain content. See the [API Documentation](api.md) for examples.
 
+### Can I exclude some tags from typography, for example headings?
+
+Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: see [`french_typo_skip_tags`](api.md#filter-french_typo_skip_tags) for the example and the explanation.
+
 ### Does the plugin respect HTML and shortcodes?
 
 Yes, the plugin is designed not to break HTML and shortcodes. It processes only text outside HTML tags and shortcodes.

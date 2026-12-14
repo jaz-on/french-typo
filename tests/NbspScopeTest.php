@@ -41,19 +41,19 @@ class NbspScopeTest extends FrenchTypoTestCase {
 
 	public function test_mode_2_still_canonicalises_next_to_punctuation(): void {
 		$GLOBALS['french_typo_test_options_override'] = array( 'narrow_space' => 2 );
-		$this->assertSame( 'Quoi&#8239;? 1' . self::A0 . '000', french_typo_replace( 'Quoi&nbsp;? 1' . self::A0 . '000' ) );
-		$this->assertSame( 'Quoi&#8239;?', french_typo_replace( 'Quoi' . self::A0 . '?' ) );
+		$this->assertSame( "Quoi\u{202F}? 1" . self::A0 . '000', french_typo_replace( 'Quoi&nbsp;? 1' . self::A0 . '000' ) );
+		$this->assertSame( "Quoi\u{202F}?", french_typo_replace( 'Quoi' . self::A0 . '?' ) );
 	}
 
 	public function test_author_thin_space_next_to_punctuation_follows_the_configured_mode(): void {
 		$GLOBALS['french_typo_test_options_override'] = array( 'narrow_space' => 1 );
-		$this->assertSame( 'Quoi&#160;?', french_typo_replace( 'Quoi' . self::T . '?' ) );
+		$this->assertSame( "Quoi\u{00A0}?", french_typo_replace( 'Quoi' . self::T . '?' ) );
 	}
 
 	public function test_raw_zone_next_to_text_with_nbsp(): void {
 		$GLOBALS['french_typo_test_options_override'] = array( 'narrow_space' => 2 );
 		$in  = '<p>Oui&nbsp;! <code>a&nbsp;b</code> 1' . self::A0 . '000</p>';
-		$out = '<p>Oui&#8239;! <code>a&nbsp;b</code> 1' . self::A0 . '000</p>';
+		$out = "<p>Oui\u{202F}! <code>a&nbsp;b</code> 1" . self::A0 . '000</p>';
 		$this->assertSame( $out, french_typo_replace( $in ) );
 		$this->assertSame( $out, french_typo_replace( $out ) );
 	}

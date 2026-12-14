@@ -8,8 +8,8 @@
 class EntityPunctuationTest extends FrenchTypoTestCase {
 
 	private const NBSP_MODES = array(
-		1 => '&#160;',
-		2 => '&#8239;',
+		1 => "\u{00A0}",
+		2 => "\u{202F}",
 	);
 
 	/**

@@ -89,6 +89,33 @@ add_filter( 'my_plugin_content', function( $content ) {
 }, 10, 1 );
 ```
 
+## Filter: `french_typo_skip_tags`
+
+Tags whose content French Typo leaves untouched, in addition to the raw-text ones (`script`, `style`, `pre`, `code`, `textarea`). Same idea as WordPress's [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/). Nothing is excluded by default.
+
+```php
+$tags = apply_filters( 'french_typo_skip_tags', array() );
+```
+
+- **`$tags`** (string[]) — lowercase tag names, e.g. `array( 'h2', 'figcaption' )`. Names are lowercased and anything that is not a plain tag name is dropped.
+
+The filter runs while the content is processed (`the_content`, widgets, etc.), so a callback can use conditional tags such as `has_block()` or `is_singular()` to limit the exclusion to some contents.
+
+### Why it exists: table of contents blocks
+
+Some blocks anchor a heading by comparing its raw text, read from the stored content, with the text of the rendered `<h2>`. Non-breaking spaces make the two differ, so the heading gets no `id` and the table of contents link leads nowhere. The Kadence Blocks table of contents does this (its front-end script compares `encodeURIComponent()` of both texts, and already normalises curly quotes and dashes, but not non-breaking spaces). Leave headings alone on the contents that use that block:
+
+```php
+add_filter( 'french_typo_skip_tags', function ( $tags ) {
+	if ( has_block( 'kadence/tableofcontents' ) ) {
+		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+	}
+	return $tags;
+} );
+```
+
+Headings of those contents lose their non-breaking spaces; the others keep them. The cleaner fix belongs to the other plugin, which should ignore non-breaking spaces in its comparison.
+
 ## WordPress Filters Used by the Plugin
 
 The plugin integrates with WordPress using many native filters. Here is the complete list of filters used:
@@ -140,11 +167,7 @@ All of the above widget hooks share the same `apply_to_widgets` flag in `french_
 
 ### REST API
 
-- `rest_prepare_post` — REST API response for posts (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-- `rest_prepare_page` — REST API response for pages (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-- `rest_prepare_attachment` — REST API response for attachments (processes `title.rendered`, `content.rendered`, `excerpt.rendered`)
-
-**Note**: The REST API function checks both `apply_to_rest_api` and the specific content type options (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
+`title.rendered`, `content.rendered` and `excerpt.rendered` are built by WordPress with `the_title`, `the_content` and `the_excerpt`, so the filters above already process them. Since 1.3.0 there is no second pass on `rest_prepare_*`, and the **REST API responses** setting switches those three filters off for REST requests (`REST_REQUEST`). The fields follow the usual content switches (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
 
 ### User Profiles
 

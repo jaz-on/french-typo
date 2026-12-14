@@ -43,7 +43,7 @@ class ShortcodeSegmentTest extends FrenchTypoTestCase {
 			),
 			'symbol in attribute untouched'    => array(
 				'[box legend="(c) Jo"] (c) Jo',
-				'[box legend="(c) Jo"] &#169; Jo',
+				'[box legend="(c) Jo"] © Jo',
 			),
 			'unbalanced bracket is plain text' => array( '[ Voir ceci : oui', '[ Voir ceci' . $n . ': oui' ),
 			'shortcode inside raw code'        => array( '<code>[a b="x : y"] z !</code>', '<code>[a b="x : y"] z !</code>' ),

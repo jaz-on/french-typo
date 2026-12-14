@@ -279,7 +279,7 @@ jobs:
 
       - name: Verify POT matches source strings
         run: |
-          curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp.phar
+          curl -fsSL https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar -o wp.phar
           chmod +x wp.phar
           php wp.phar i18n make-pot . languages/french-typo.pot.ci --slug=french-typo --domain=french-typo --exclude=vendor,.git
           strip_dates() { sed -e '/^"POT-Creation-Date:/d' -e '/^"PO-Revision-Date:/d' -e '/^"X-Generator:/d' "$1"; }
@@ -288,7 +288,7 @@ jobs:
           if ! diff -q /tmp/pot-repo.txt /tmp/pot-gen.txt >/dev/null; then
             echo "❌ languages/french-typo.pot is out of date."
             diff -u /tmp/pot-repo.txt /tmp/pot-gen.txt | head -n 120 || true
-            echo "Regenerate with: wp i18n make-pot . languages/french-typo.pot --slug=french-typo --domain=french-typo --exclude=vendor,.git"
+            echo "Regenerate with WP-CLI 2.12.0: wp i18n make-pot . languages/french-typo.pot --slug=french-typo --domain=french-typo --exclude=vendor,.git"
             exit 1
           fi
           echo "✅ POT file matches plugin strings"

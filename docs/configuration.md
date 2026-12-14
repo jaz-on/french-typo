@@ -19,8 +19,10 @@ Non-breaking spaces prevent line breaks before French punctuation marks.
 #### Available Options
 
 - **Disabled** — No non-breaking space is added
-- **Regular non-breaking spaces** — Uses HTML entity `&nbsp;` or `&#160;`
-- **Thin non-breaking spaces** — Uses HTML entity `&#8239;` (narrower space)
+- **Regular non-breaking spaces** — Uses the U+00A0 character (`&nbsp;`)
+- **Thin non-breaking spaces** — Uses the U+202F character (`&#8239;`, narrower space)
+
+Since 1.3.0 the plugin writes the characters themselves, not HTML entities, so that titles keep working in JSON-LD, `rawurlencode()` links and other plain-text uses.
 
 #### Affected Punctuation Marks
 
