@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T14:04:46+00:00\n"
+"POT-Creation-Date: 2026-12-14T14:07:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
@@ -148,7 +148,7 @@ msgstr ""
 #. translators: %s: "Consistency", linked to its page on WordPress.org
 #: includes/admin.php:206
 #, php-format
-msgid "Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time."
+msgid "Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time without changing your content."
 msgstr ""
 
 #: includes/admin.php:210

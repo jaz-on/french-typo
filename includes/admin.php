@@ -203,7 +203,7 @@ function french_typo_sidebar_cards() {
 
 	$editor = '<p>' . sprintf(
 		/* translators: %s: "Consistency", linked to its page on WordPress.org */
-		esc_html__( 'Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time.', 'french-typo' ),
+		esc_html__( 'Would you rather have the typography rules applied in your content itself? I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time without changing your content.', 'french-typo' ),
 		$link( 'https://wordpress.org/plugins/consistency/', 'Consistency' )
 	) . '</p>';
 	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
