@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T10:29:39+00:00\n"
+"POT-Creation-Date: 2026-12-14T10:38:35+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: french-typo\n"
 
 #. Plugin Name of the plugin
-#: french-typo.php french-typo.php:1396
+#: french-typo.php french-typo.php:1415
 msgid "French Typo"
 msgstr "French Typo"
 
@@ -41,230 +41,230 @@ msgstr "Jason Rouet"
 msgid "https://profiles.wordpress.org/jaz_on/"
 msgstr "https://profiles.wordpress.org/jaz_on/"
 
-#: french-typo.php:1337
+#: french-typo.php:1356
 msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Language restriction\" section below."
 msgstr "French Typo a détecté une extension multilingue (Polylang ou WPML). Vous pouvez restreindre les règles typographiques à certaines langues dans la section « Restriction par langue » ci-dessous."
 
-#: french-typo.php:1345
+#: french-typo.php:1364
 msgid "Dismiss this notice"
 msgstr "Ignorer cette notification"
 
-#: french-typo.php:1395
+#: french-typo.php:1414
 msgid "French Typo Settings"
 msgstr "Réglages de French Typo"
 
-#: french-typo.php:1439
+#: french-typo.php:1458
 msgid "Settings"
 msgstr "Réglages"
 
-#: french-typo.php:1476
+#: french-typo.php:1495
 msgid "GitHub"
 msgstr "GitHub"
 
-#: french-typo.php:1481
+#: french-typo.php:1500
 msgid "Support"
 msgstr "Support"
 
-#: french-typo.php:1486
+#: french-typo.php:1505
 msgid "Donate"
 msgstr "Faire un don"
 
-#: french-typo.php:1491
+#: french-typo.php:1510
 msgid "Documentation"
 msgstr "Documentation"
 
-#: french-typo.php:1496
+#: french-typo.php:1515
 msgid "Review French Typo on WordPress.org"
 msgstr "Donner votre avis sur French Typo sur WordPress.org"
 
 #. translators: %s: list of punctuation characters, each in a code tag.
-#: french-typo.php:1534
+#: french-typo.php:1553
 #, php-format
 msgid "A non-breaking space is added before %s, and inside « » quotation marks. Your stored content is never changed."
 msgstr "Une espace insécable est ajoutée avant %s, et à l’intérieur des guillemets « ». Votre contenu enregistré n’est jamais modifié."
 
-#: french-typo.php:1543
+#: french-typo.php:1562
 msgid "Disable"
 msgstr "Désactiver"
 
-#: french-typo.php:1547
+#: french-typo.php:1566
 msgid "Regular non-breaking space (U+00A0)"
 msgstr "Espace insécable classique (U+00A0)"
 
-#: french-typo.php:1551
+#: french-typo.php:1570
 msgid "Thin non-breaking space (U+202F)"
 msgstr "Espace fine insécable (U+202F)"
 
-#: french-typo.php:1555
+#: french-typo.php:1574
 msgid "The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system."
 msgstr "Les espaces restent désactivées tant que vous n’en choisissez pas une et que vous n’enregistrez pas. L’espace fine peut ne pas s’afficher correctement selon la police, le navigateur et le système d’exploitation."
 
 #. translators: %1$s, %2$s, %3$s: the sequences (c), (r) and (tm) in code tags; %4$s, %5$s, %6$s: the symbols they become.
-#: french-typo.php:1575
+#: french-typo.php:1594
 #, php-format
 msgid "Replace %1$s, %2$s and %3$s with %4$s, %5$s and %6$s"
 msgstr "Remplacer %1$s, %2$s et %3$s par %4$s, %5$s et %6$s"
 
 #. translators: %1$s, %2$s: examples of ordinal abbreviations, each in a code tag.
-#: french-typo.php:1592
+#: french-typo.php:1611
 #, php-format
 msgid "Normalize French ordinal abbreviations (%1$s becomes %2$s)"
 msgstr "Normaliser les abréviations ordinales françaises (%1$s devient %2$s)"
 
-#: french-typo.php:1601
+#: french-typo.php:1620
 msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are."
 msgstr "Les formes anglaises comme 1st et 2nd, et la forme non standard 1ème, sont laissées telles quelles."
 
-#: french-typo.php:1723
+#: french-typo.php:1742
 msgid "Post and page titles"
 msgstr "Titres des articles et des pages"
 
-#: french-typo.php:1727
+#: french-typo.php:1746
 msgid "Post and page content"
 msgstr "Contenu des articles et des pages"
 
-#: french-typo.php:1731
+#: french-typo.php:1750
 msgid "Excerpts"
 msgstr "Extraits"
 
-#: french-typo.php:1735
+#: french-typo.php:1754
 msgid "Comment text and author names"
 msgstr "Texte des commentaires et noms des auteurs"
 
-#: french-typo.php:1739
+#: french-typo.php:1758
 msgid "Widgets, menus, archives and the other areas are in the advanced options below."
 msgstr "Les widgets, les menus, les archives et les autres zones sont dans les options avancées ci-dessous."
 
-#: french-typo.php:1752
+#: french-typo.php:1771
 msgid "Widgets (text widgets and widget titles)"
 msgstr "Widgets (widgets texte et titres de widgets)"
 
-#: french-typo.php:1753
+#: french-typo.php:1772
 msgid "Menu items"
 msgstr "Éléments de menu"
 
-#: french-typo.php:1754
+#: french-typo.php:1773
 msgid "Archives (titles and descriptions)"
 msgstr "Archives (titres et descriptions)"
 
-#: french-typo.php:1755
+#: french-typo.php:1774
 msgid "Taxonomies (categories, tags, custom taxonomies)"
 msgstr "Taxonomies (catégories, étiquettes, taxonomies personnalisées)"
 
-#: french-typo.php:1756
+#: french-typo.php:1775
 msgid "User profiles (descriptions)"
 msgstr "Profils utilisateur (descriptions)"
 
-#: french-typo.php:1757
+#: french-typo.php:1776
 msgid "Custom fields (ACF, Meta Box, etc.)"
 msgstr "Champs personnalisés (ACF, Meta Box, etc.)"
 
-#: french-typo.php:1758
+#: french-typo.php:1777
 msgid "RSS feeds"
 msgstr "Flux RSS"
 
-#: french-typo.php:1759
+#: french-typo.php:1778
 msgid "REST API responses"
 msgstr "Réponses de l’API REST"
 
-#: french-typo.php:1760
+#: french-typo.php:1779
 msgid "Breadcrumbs (Yoast, Rank Math, SEOPress)"
 msgstr "Fil d’ariane (Yoast, Rank Math, SEOPress)"
 
-#: french-typo.php:1765
+#: french-typo.php:1784
 msgid "Show advanced options"
 msgstr "Afficher les options avancées"
 
-#: french-typo.php:1768
+#: french-typo.php:1787
 msgid "Other areas"
 msgstr "Autres zones"
 
-#: french-typo.php:1778
+#: french-typo.php:1797
 msgid "RSS feeds and REST API responses also need the matching area above (titles, content, excerpts or comments). Meta descriptions and social tags from Yoast SEO, Rank Math and SEOPress are processed automatically."
 msgstr "Les flux RSS et les réponses de l’API REST demandent aussi la zone correspondante ci-dessus (titres, contenu, extraits ou commentaires). Les méta-descriptions et les balises sociales de Yoast SEO, Rank Math et SEOPress sont traitées automatiquement."
 
-#: french-typo.php:1781
+#: french-typo.php:1800
 msgid "Excluded tags"
 msgstr "Balises exclues"
 
 #. translators: %s: list of tag names, each in a code tag.
-#: french-typo.php:1787
+#: french-typo.php:1806
 #, php-format
 msgid "Always excluded: %s."
 msgstr "Toujours exclues : %s."
 
 #. translators: %1$s: tag name examples, each in a code tag; %2$s: filter name in a code tag.
-#: french-typo.php:1799
+#: french-typo.php:1818
 #, php-format
 msgid "Tags to exclude as well, separated by commas, for example %1$s. The filter %2$s does the same in code."
 msgstr "Balises à exclure en plus, séparées par des virgules, par exemple %1$s. Le filtre %2$s fait la même chose en code."
 
-#: french-typo.php:1807
+#: french-typo.php:1826
 msgid "Excluded blocks"
 msgstr "Blocs exclus"
 
 #. translators: %1$s: block name examples, each in a code tag; %2$s: filter name in a code tag.
-#: french-typo.php:1814
+#: french-typo.php:1833
 #, php-format
 msgid "Block names separated by commas, for example %1$s. The whole output of these blocks is left untouched. The filter %2$s does the same in code."
 msgstr "Noms de blocs séparés par des virgules, par exemple %1$s. Toute la sortie de ces blocs est laissée intacte. Le filtre %2$s fait la même chose en code."
 
 #. translators: %1$s: block name in a code tag; %2$s, %3$s: tag and block names in code tags.
-#: french-typo.php:1826
+#: french-typo.php:1845
 #, php-format
 msgid "A table of contents block that matches heading text (such as %1$s) needs the headings excluded, not the table of contents itself: add %2$s to the tags, or %3$s to the blocks."
 msgstr "Un bloc de sommaire qui compare le texte des titres (comme %1$s) demande d’exclure les titres, pas le sommaire lui-même : ajoutez %2$s aux balises, ou %3$s aux blocs."
 
-#: french-typo.php:1849
+#: french-typo.php:1868
 msgid "By default, French Typo is applied to every piece of content. Pick a restriction to only apply the rules to content in French. Polylang and WPML are detected automatically; otherwise the site locale is used."
 msgstr "Par défaut, French Typo s’applique à tous les contenus. Choisissez une restriction pour n’appliquer les règles qu’aux contenus en français. Polylang et WPML sont détectés automatiquement ; sinon, la langue du site est utilisée."
 
-#: french-typo.php:1854
+#: french-typo.php:1873
 msgid "Disabled (apply to all content)"
 msgstr "Désactivée (appliquer à tous les contenus)"
 
-#: french-typo.php:1858
+#: french-typo.php:1877
 msgid "Auto (French content only: fr_FR, fr_BE, fr_CA, etc.)"
 msgstr "Auto (contenus en français uniquement : fr_FR, fr_BE, fr_CA, etc.)"
 
-#: french-typo.php:1862
+#: french-typo.php:1881
 msgid "Custom (pick the locales below)"
 msgstr "Personnalisée (choisir les locales ci-dessous)"
 
-#: french-typo.php:1881
+#: french-typo.php:1900
 msgid "Allowed locales"
 msgstr "Locales autorisées"
 
-#: french-typo.php:1891
+#: french-typo.php:1910
 msgid "Only used when the restriction mode is set to \"Custom\". Selections outside this list are ignored on save."
 msgstr "Utilisé uniquement lorsque le mode de restriction est réglé sur « Personnalisée ». Les sélections hors de cette liste sont ignorées à l’enregistrement."
 
-#: french-typo.php:1908
+#: french-typo.php:1927
 msgid "French typography rules applied when your content is displayed. Your stored content is never rewritten."
 msgstr "Les règles de la typographie française, appliquées à l’affichage de votre contenu. Votre contenu enregistré n’est jamais réécrit."
 
-#: french-typo.php:1916
+#: french-typo.php:1935
 msgid "Non-breaking spaces"
 msgstr "Espaces insécables"
 
-#: french-typo.php:1921
+#: french-typo.php:1940
 msgid "Characters and ordinals"
 msgstr "Caractères et ordinaux"
 
-#: french-typo.php:1926
+#: french-typo.php:1945
 msgid "Where to apply"
 msgstr "Où appliquer"
 
-#: french-typo.php:1931
+#: french-typo.php:1950
 msgid "Languages"
 msgstr "Langues"
 
-#: french-typo.php:1943
+#: french-typo.php:1962
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
 #. translators: %s is the version number
-#: french-typo.php:1948
+#: french-typo.php:1967
 #, php-format
 msgid "Installed version: %s"
 msgstr "Version installée : %s"
