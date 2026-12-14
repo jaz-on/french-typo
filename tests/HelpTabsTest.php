@@ -115,6 +115,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertStringContainsString( 'tree/main/docs', $content );
 		$this->assertStringContainsString( 'wordpress.org/support/plugin/french-typo/', $content );
 		$this->assertStringContainsString( 'profiles.wordpress.org/jaz_on/', $content );
+		$this->assertStringContainsString( 'buymeacoffee.com/jasonrouet', $content );
 		$this->assertStringContainsString( FRENCH_TYPO_VERSION, $content );
 	}
 

@@ -75,6 +75,10 @@
 	margin: 0;
 }
 
+.french-typo-card-links-wide {
+	grid-column: 1 / -1;
+}
+
 .french-typo-card-links .button {
 	display: flex;
 	align-items: center;
