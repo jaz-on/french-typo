@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-14
+
+### Added
+- "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it (#45, #47)
+- Optional superscript endings for French ordinals: with "Write the ending as superscript letters" ticked, `1ère` becomes `1ʳᵉ`, `3ème` becomes `3ᵉ` and `n-ième` becomes `nⁱᵉᵐᵉ`. Forms typed directly get the same treatment (`1er`, `1re`, `1res`, `2e` to `999e`, `3es`, `nième`), while `1e5`, `5e-3`, `#2e2e2e` and `0x4e` are left alone. The letters are plain text (Unicode modifier letters), so titles, attributes, feeds and the REST API stay valid, unlike a `<sup>` tag. On by default, like the other rules, and applied to existing sites on update (display only, nothing stored changes): untick "Write the ending as superscript letters" to keep plain letters. Some screen readers and fonts handle these letters poorly, and a text search for `1re` no longer matches
+- A column next to the settings with four short cards: "About French Typo" (version, author, links to WordPress.org, GitHub, the documentation and the support forum, and a "Buy me a coffee" button), [Consistency](https://wordpress.org/plugins/consistency/), which fixes the typography as you type in the block editor while French Typo keeps working at display time, the typography rules of the French WordPress translation guide, and [SPTE](https://github.com/Association-WPFR/SPTE), which checks them as you translate. The Consistency card links to its WordPress.org page and, for users who can install plugins, adds an "Install Consistency" button that opens the plugin installer; nothing is installed automatically, and the button gives way to a note in bold once Consistency is active. The version number moved from the save bar to the first card, and the documentation and support links moved from the Help sidebar to it
+
+### Changed
+- Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. The long explanations moved to the native contextual help (the Help button at the top right, four tabs), and every group of checkboxes or radio buttons is now a `fieldset` with a `legend`, so a screen reader announces what a group is about. Help texts reworded; the French catalog is updated (#14, #18, #27)
+- Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags, `mailto:` links and other plain-text consumers (#34)
+- REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time after the display filters (#35)
+- Safer defaults on a new install: the regular non-breaking space is on from the start (it used to do nothing until a choice was saved), and a site whose own language is French starts with the language restriction on "Auto", so English content is left alone. Sites that already saved their settings keep what they chose; a site that never saved the non-breaking space choice starts using the regular space (display only, nothing stored changes) (#42)
+- `Tested up to` is declared in `readme.txt` only, as Plugin Check requires, and now reads 7.2
+
+### Removed
+- The direct link to the 5-star reviews, the unneeded `load_plugin_textdomain()` call and the orphan strings of the fr_FR catalog (#39)
+
+### Changed (development)
+- The admin side (settings page, notices, plugin list links) moved to `includes/admin.php`, loaded only in the admin area: a front-end request no longer reads about 650 lines of settings markup. The typography engine stays in `french-typo.php` (#14)
+- One per-request memory, `french_typo_cache_store()`, replaces the scattered static caches. The processed options are reused only while the stored option is identical to the one they were built from, so there is nothing to invalidate; the two test switches (`FRENCH_TYPO_TEST_NO_OPTIONS_CACHE`, `FRENCH_TYPO_TEST_NO_LOCALE_CACHE`) are gone from the production code (#14)
+- The POT check in CI pins WP-CLI 2.12.0, so the file header order no longer depends on the latest release
+
 ## [1.2.5] - 2026-11-03
 
 ### Added

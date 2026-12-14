@@ -1,66 +1,70 @@
 # French Typo
 
+![French Typo : la typographie française, appliquée automatiquement](.wordpress-org/banner-1544x500-fr_FR.png)
+
+[![Version sur WordPress.org](https://img.shields.io/wordpress/plugin/v/french-typo)](https://wordpress.org/plugins/french-typo/)
+[![Installations actives](https://img.shields.io/wordpress/plugin/installs/french-typo)](https://wordpress.org/plugins/french-typo/)
+[![Licence GPLv2 ou ultérieure](https://img.shields.io/badge/licence-GPLv2%2B-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
+
 [English below](#english).
 
-> French Typo applique les règles typographiques françaises **à l'affichage** de votre contenu. Votre texte reste exactement tel que vous l'avez écrit dans l'éditeur, seul le rendu visible est enrichi.
+French Typo applique les règles typographiques françaises **à l’affichage** de votre contenu. Votre texte reste exactement tel que vous l’avez écrit dans l’éditeur, seul le rendu visible est enrichi.
 
-## Ce que fait l'extension
+```text
+Avant : Résultat : une 1ère place 100 % méritée !
+Après : Résultat : une 1ʳᵉ place 100 % méritée !
+        (espaces insécables avant : % !, 1ère devient 1re en exposant)
+```
 
-- Ajoute des espaces insécables avant `: ; ! ? %` et autour de `« »`
+## Ce que fait l’extension
+
+- Ajoute des espaces insécables avant `: ; ! ? %` et à l’intérieur des guillemets `« »`
 - Remplace `(c)` par `©`, `(r)` par `®`, `(tm)` / `(TM)` par `™`
-- Convertit (en option) les ordinaux français : `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième`
-- S'applique aux articles, pages, widgets, menus, commentaires, RSS, API REST, champs ACF / Meta Box, et au SEO (Yoast, Rank Math, SEOPress)
+- Normalise les ordinaux français : `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième`, avec la terminaison en exposant par défaut (`1ʳᵉ`, `3ᵉ`), à décocher dans les réglages
+- S’applique aux articles, pages, widgets, menus, commentaires, flux RSS, API REST, champs ACF / Meta Box et au SEO (Yoast, Rank Math, SEOPress)
 - Sur un site multilingue, peut ne traiter que les contenus français (Polylang et WPML détectés automatiquement)
 
-## Ce qu'elle ne fait pas
+## Ce qu’elle ne fait pas
 
-- Toucher au HTML brut, au code, aux scripts, aux styles, ou aux `<textarea>`
-- Modifier le contenu en base
+- Toucher au HTML brut, au code, aux scripts, aux styles ni aux `<textarea>`
+- Modifier le contenu en base : désactivez l’extension et votre contenu revient à l’identique
 
 ## Installation
 
-1. Téléchargez et décompressez dans `/wp-content/plugins/french-typo` (ou installez via le menu Extensions).
-2. Activez l'extension.
-3. Configurez dans **Réglages > French Typo**.
+1. Installez l’extension depuis le menu Extensions de WordPress, ou téléchargez-la et décompressez-la dans `/wp-content/plugins/french-typo`.
+2. Activez-la.
+3. Réglez-la dans **Réglages > French Typo**.
 
-> **Note** : Compatible avec Git Updater pour les mises à jour automatiques depuis GitHub.
+Compatible avec Git Updater pour les mises à jour depuis GitHub.
 
 ## Questions fréquentes
 
-**L'extension modifie-t-elle mon contenu ?**
+**L’extension modifie-t-elle mon contenu ?**
 
-Non. Le texte enregistré en base n'est jamais altéré. French Typo intercepte la sortie juste avant l'affichage et ajoute les règles typographiques à cet endroit. Désactivez l'extension et votre contenu revient à l'identique.
+Non. Le texte enregistré en base n’est jamais altéré : French Typo intercepte la sortie juste avant l’affichage.
 
-**Espaces insécables normales ou fines ?**
+**Espaces insécables normales ou fines ?**
 
-Normales (`&nbsp;`) : compatibilité maximale. Fines (`&#8239;`) : plus juste typographiquement pour `: ;`, mais peut s'afficher trop étroit ou comme glyphe manquant sur certaines polices anciennes ou navigateurs.
+Normales (U+00A0) : compatibilité maximale. Fines (U+202F) : plus juste typographiquement avant `: ; ! ?`, mais certaines polices anciennes les affichent mal. Testez avant d’activer.
 
-**Puis-je limiter les règles aux contenus français uniquement ?**
+**L’exposant de `1ʳᵉ` pose-t-il un problème ?**
 
-Oui. Dans **Réglages > French Typo > Restriction par langue**, choisissez **Auto** (locales `fr_*`) ou **Personnalisé** (sélectionner des locales précises). Polylang et WPML sont détectés par post ; sinon la locale du site est utilisée.
+Il est activé par défaut et se décoche dans **Réglages > French Typo**. Ce sont des lettres Unicode, pas une balise `<sup>` : elles fonctionnent dans les titres et les flux, mais certains lecteurs d’écran et certaines polices les gèrent mal, et une recherche de `1re` ne les trouve plus.
 
-**La typographie s'applique-t-elle dans le code, les scripts ou les `<textarea>` ?**
+**Un bloc ne fonctionne plus avec les espaces insécables (Sommaire de Kadence Blocks, par exemple).**
 
-Non. La typo n'est pas appliquée à l'intérieur de `<script>`, `<style>`, `<pre>`, `<code>` (imbriqués), `<textarea>`, ni au CSS embarqué (par exemple SVG inline). Le bloc Vers de Gutenberg reste traité sauf s'il est aussi bloc Code.
+Excluez les titres avec le champ « Balises exclues » (réglages avancés) ou avec le filtre `french_typo_excluded_tags`. Le détail et un exemple de code sont dans la [page Configuration](docs/configuration.md).
 
-**Puis-je exclure certaines balises de la typographie, par exemple les titres ?**
+Toutes les réponses, dont le multilingue, le code, les caches et les builders, sont dans la [FAQ complète](docs/faq.md).
 
-Oui, avec le filtre `french_typo_skip_tags` (même principe que `no_texturize_tags` dans WordPress). Rien n’est exclu par défaut. C’est utile quand un bloc compare le texte brut d’un titre à son rendu, comme le bloc Sommaire de Kadence Blocks : les insécables empêchent la correspondance, le titre ne reçoit pas d’ancre et le lien du sommaire ne mène nulle part. Pour ne l’appliquer qu’aux contenus qui portent ce bloc, à placer dans le thème enfant ou dans un plugin d’extraits de code :
+## Documentation
 
-```php
-add_filter( 'french_typo_skip_tags', function ( $tags ) {
-	if ( has_block( 'kadence/tableofcontents' ) ) {
-		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
-	}
-	return $tags;
-} );
-```
+- [Règles appliquées, avec exemples avant/après](docs/regles.md)
+- [Configuration](docs/configuration.md) et [FAQ](docs/faq.md)
+- [Installation](docs/installation.md), [API](docs/api.md), [architecture](docs/dev/architecture.md) et [développement](docs/dev/development.md)
+- [Changelog](CHANGELOG.md)
 
-Le vrai correctif appartient à Kadence, qui devrait ignorer les insécables dans cette comparaison ; ce filtre est un contournement en attendant.
-
-**Mon thème ou éditeur insère déjà des insécables. L'extension va-t-elle les doubler ?**
-
-Non depuis la 1.2.2. Toutes les variantes (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;`, U+00A0 / U+202F littéraux) sont détectées et fusionnées en une seule.
+Ces pages sont aussi publiées dans le [wiki du projet](https://github.com/jaz-on/french-typo/wiki).
 
 ## Auteur et crédits
 
@@ -68,13 +72,8 @@ Non depuis la 1.2.2. Toutes les variantes (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239
 
 Vous pouvez soutenir ce projet sur [Buy Me a Coffee](https://buymeacoffee.com/jasonrouet) ou [GitHub Sponsors](https://github.com/sponsors/jaz-on).
 
-Cette extension est un fork de **French Typo** créé par Gilles Marchand (master_shiva), entièrement refondu depuis mars 2024 avec l'aide de [Jean-Baptiste Audras](https://profiles.wordpress.org/audrasjb/).
+Cette extension est un fork de **French Typo** créé par Gilles Marchand (master_shiva), entièrement refondu depuis mars 2024 avec l’aide de [Jean-Baptiste Audras](https://profiles.wordpress.org/audrasjb/).
 Inspiré par [TypoFR](https://wordpress.org/plugins/typofr/), [Orthotypo](https://wordpress.org/plugins/orthotypo-orthotypographie-automatique/) et [Consistency](https://wordpress.org/plugins/consistency/).
-
-## Documentation
-
-* [Changelog](CHANGELOG.md) - Historique des versions
-* [Documentation détaillée](docs/README.md) - Tutoriels d'utilisation et documentation technique
 
 ## Licence
 
@@ -85,24 +84,30 @@ Inspiré par [TypoFR](https://wordpress.org/plugins/typofr/), [Orthotypo](https:
 <a name="english"></a>
 ## English
 
-French Typo applies French typography rules to your content **as it is displayed**. Your text stays exactly as you wrote it in the editor — only the rendered output is enriched.
+French Typo applies French typography rules to your content **as it is displayed**. Your text stays exactly as you wrote it in the editor, only the rendered output is enriched.
+
+```text
+Before: Résultat : une 1ère place 100 % méritée !
+After:  Résultat : une 1ʳᵉ place 100 % méritée !
+        (non-breaking spaces before : % !, 1ère becomes 1re with a superscript ending)
+```
 
 ### What it does
 
-- Adds non-breaking spaces before `: ; ! ? %` and around `« »`
+- Adds non-breaking spaces before `: ; ! ? %` and inside `« »`
 - Replaces `(c)` with `©`, `(r)` with `®`, `(tm)` / `(TM)` with `™`
-- Optionally normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième`
+- Normalizes French ordinals: `1ère` → `1re`, `3ème` → `3e`, `n-ième` → `nième`, with a superscript ending by default (`1ʳᵉ`, `3ᵉ`) that can be switched off
 - Works across posts, pages, widgets, menus, comments, RSS, REST, ACF / Meta Box fields, and SEO output (Yoast, Rank Math, SEOPress)
 - On multilingual sites, can apply rules to French content only (Polylang and WPML auto-detected)
 
 ### What it does not do
 
 - Touch your raw HTML, code blocks, scripts, styles, or `<textarea>` content
-- Modify what's stored in the database
+- Modify what is stored in the database: deactivate the plugin and your content comes back unchanged
 
 ### Installation
 
-1. Download and extract to `/wp-content/plugins/french-typo` (or install through the WordPress plugins screen).
+1. Install through the WordPress plugins screen, or download and extract to `/wp-content/plugins/french-typo`.
 2. Activate the plugin.
 3. Configure in **Settings > French Typo**.
 
@@ -110,42 +115,25 @@ French Typo applies French typography rules to your content **as it is displayed
 
 **Does this plugin modify my content?**
 
-No. The text saved in the database is never altered. French Typo intercepts the output just before display and adds the typography rules there. Deactivate the plugin and your content comes back unchanged.
+No. The text saved in the database is never altered: French Typo intercepts the output just before display.
 
 **Regular or thin non-breaking spaces?**
 
-Regular (`&nbsp;`) is universally supported. Thin (`&#8239;`) is typographically purer for `: ;` but may render too narrow or as a missing glyph on older fonts and browsers.
+Regular (U+00A0) is universally supported. Thin (U+202F) is typographically purer before `: ; ! ?` but some older fonts render it badly. Test before enabling.
 
-**Can I limit rules to French content only?**
+**Is the superscript in `1ʳᵉ` a problem?**
 
-Yes. In **Settings > French Typo > Language restriction**, choose **Auto** to apply only to `fr_*` locales, or **Custom** to pick specific locales. Polylang and WPML are detected per post; otherwise the site locale is used.
+It is on by default and can be unticked in **Settings > French Typo**. These are plain Unicode letters, not a `<sup>` tag, so they work in titles and feeds, but some screen readers and fonts handle them poorly, and a search for `1re` no longer matches.
 
-**Will it run inside code blocks, scripts, or `<textarea>`?**
+**A block breaks with non-breaking spaces (Kadence Blocks table of contents, for example).**
 
-No. Typography is skipped inside `<script>`, `<style>`, `<pre>`, `<code>` (nested), `<textarea>`, and embedded CSS (e.g. inline SVG). Gutenberg's Verse block stays typographic unless it is also a Code block.
+Exclude the headings with the "Excluded tags" field (advanced settings) or the `french_typo_excluded_tags` filter. Details and a code example are in the [Configuration page](docs/configuration.md) (French).
 
-**Can I exclude some tags from typography, for example headings?**
-
-Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: non-breaking spaces break the match, the heading gets no anchor and the table of contents link goes nowhere. To apply it only to content that uses that block, add this to a child theme or a code snippets plugin:
-
-```php
-add_filter( 'french_typo_skip_tags', function ( $tags ) {
-	if ( has_block( 'kadence/tableofcontents' ) ) {
-		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
-	}
-	return $tags;
-} );
-```
-
-The real fix belongs to Kadence, which should ignore non-breaking spaces in that comparison; this filter is a workaround until then.
-
-**My theme or editor already inserts non-breaking spaces. Will French Typo duplicate them?**
-
-No (since 1.2.2). All non-breaking space variants — `&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;`, and literal U+00A0 / U+202F — are detected and collapsed to a single canonical entity.
+All answers, including multilingual sites, code, caches and page builders, are in the [full FAQ](docs/faq.md) (French).
 
 ### Author & Credits
 
-**Jason Rouet** — [jasonrouet.com](https://jasonrouet.com) | [bonjour@jasonrouet.com](mailto:bonjour@jasonrouet.com) | [WordPress.org](https://profiles.wordpress.org/jaz_on/)
+**Jason Rouet** - [jasonrouet.com](https://jasonrouet.com) | [bonjour@jasonrouet.com](mailto:bonjour@jasonrouet.com) | [WordPress.org](https://profiles.wordpress.org/jaz_on/)
 
 You can support this project on [Buy Me a Coffee](https://buymeacoffee.com/jasonrouet) or [GitHub Sponsors](https://github.com/sponsors/jaz-on).
 
@@ -153,8 +141,7 @@ This plugin is a fork of **French Typo** created by Gilles Marchand (master_shiv
 
 ### Documentation
 
-* [Changelog](CHANGELOG.md) — Version history
-* [Developer documentation](docs/README.md) — Detailed technical documentation
+- [Rules with before/after examples](docs/regles.md), [changelog](CHANGELOG.md) and the [project wiki](https://github.com/jaz-on/french-typo/wiki), all in French
 
 ### License
 

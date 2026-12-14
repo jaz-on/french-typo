@@ -1,202 +1,134 @@
-# Frequently Asked Questions (FAQ)
+# Foire aux questions (FAQ)
 
-This page answers the most frequently asked questions about the French Typo plugin.
+Cette page répond aux questions les plus fréquentes sur l’extension French Typo.
 
-## General Features
+## Fonctionnalités générales
 
-### What does this plugin do?
+### Que fait cette extension ?
 
-The French Typo plugin automatically applies French typography rules to your WordPress content. It adds non-breaking spaces before punctuation marks (`;`, `:`, `!`, `?`, `%`, `»`) and after opening quotation marks (`«`), and replaces special characters `(c)` with `©` and `(r)` with `®`.
+Elle applique les règles typographiques françaises à l’affichage de votre contenu : espaces insécables avant `; : ! ? %` et dans les guillemets « », `(c)` `(r)` `(tm)` remplacés par © ® ™, ordinaux normalisés (`1ère` devient `1ʳᵉ`). Chaque règle est illustrée dans [Règles appliquées](regles.md).
 
-### Which punctuation marks are handled?
+### Quelle différence entre espace insécable classique et espace fine insécable ?
 
-The plugin handles the following punctuation marks:
+**Espace insécable classique** (U+00A0) :
+- Espace standard qui empêche le retour à la ligne
+- Compatible avec tous les navigateurs et systèmes d’exploitation
+- Recommandée pour la plupart des sites
 
-- `;` (semicolon)
-- `:` (colon)
-- `!` (exclamation mark)
-- `?` (question mark)
-- `%` (percentage)
-- `«` (opening French quotation mark)
-- `»` (closing French quotation mark)
+**Espace fine insécable** (U+202F) :
+- Espace plus étroite, esthétiquement plus proche des règles typographiques françaises
+- Peut s’afficher de travers selon la police, le navigateur et le système d’exploitation
+- À utiliser seulement si vous avez testé son affichage sur votre site
 
-### What's the difference between regular and thin non-breaking spaces?
+Depuis la version 1.3.0, l’extension écrit directement ces caractères (U+00A0, U+202F, ainsi que ©, ® et ™) et non des entités HTML. Les espaces insécables déjà présentes dans votre texte, qu’elles soient saisies comme caractères ou sous forme d’entités (`&nbsp;`, `&#160;`, `&#8239;`), sont reconnues et fusionnées en une seule, selon le type choisi.
 
-**Regular non-breaking spaces** (`&nbsp;` / `&#160;`):
-- Standard spaces that prevent line breaks
-- Compatible with all browsers and operating systems
-- Recommended for most sites
+### L’extension modifie-t-elle le contenu existant dans la base de données ?
 
-**Thin non-breaking spaces** (`&#8239;`):
-- Narrower spaces, aesthetically closer to French typography rules
-- May not display correctly depending on the font, browser, and operating system used
-- Use them only if you have tested their display on your site
+**Non**, l’extension n’applique pas les règles typographiques directement dans la base de données. Les règles sont appliquées **à la volée** à l’affichage du contenu. Cela signifie que :
 
-### Does the plugin modify existing content in the database?
+- Votre contenu d’origine reste intact dans la base de données
+- Les modifications ne sont visibles que sur le site public
+- Vous pouvez désactiver l’extension à tout moment sans perdre de données
+- Les modifications sont réversibles
 
-**No**, the plugin does not apply typography rules directly in the database. Rules are applied **on-the-fly** when content is displayed. This means:
+### Puis-je désactiver certaines fonctionnalités ?
 
-- Your original content remains intact in the database
-- Modifications are visible only on the front-end
-- You can deactivate the plugin at any time without losing data
-- Modifications are reversible
+Oui, chaque règle et chaque zone de contenu se désactive séparément dans **Réglages > French Typo** : voir [Configuration](configuration.md).
 
-### Can I disable certain features?
+### Que deviennent mes réglages si je supprime l’extension ?
 
-Yes, you can independently disable:
+La suppression depuis l’écran des extensions efface ses options (multisite compris). Votre contenu n’est jamais modifié.
 
-- Non-breaking spaces (completely or choose between regular and thin)
-- Special character replacements
-- Each content area individually (titles, content, widgets, menus, taxonomies, archives, comments, RSS, REST API, etc.)
+## Ordinaux et exposants
 
-All these options are available in **Settings > French Typo**.
+### Comment désactiver l’écriture en exposant ?
 
-## Content Areas
+Dans **Réglages > French Typo**, section « Caractères et ordinaux », décochez « Écrire la terminaison en lettres en exposant » et enregistrez. Les ordinaux restent normalisés (`1ère` devient `1re`) avec des lettres ordinaires. Pour conserver `3ème` tel quel, décochez aussi « Normaliser les abréviations ordinales françaises ». Videz ensuite le cache du site.
 
-### Which content areas are covered?
+### Les lettres en exposant posent-elles un problème d’accessibilité ?
 
-The plugin automatically processes:
+Elles peuvent en poser un : certains lecteurs d’écran les lisent mal, certaines polices les remplacent par un glyphe de secours, et une recherche sur `1re` ne trouve plus `1ʳᵉ`. Le détail est dans [Règles appliquées](regles.md#ordinaux). Si ces limites comptent pour votre public, décochez l’exposant.
 
-- **Main Content**: Post and page titles and content (including Custom Post Types), excerpts
-- **Taxonomies**: Categories, tags, and custom taxonomies (titles and descriptions)
-- **Archives**: Titles and descriptions of all archive pages
-- **Comments**: Comment text and author names
-- **Widgets**: Text widget content and titles
-- **Menus**: Navigation items
-- **RSS**: RSS feeds (titles, content, excerpts, comments)
-- **REST API**: REST API responses for posts, pages, and attachments
-- **User Profiles**: User descriptions
-- **Breadcrumbs**: Support for Yoast SEO, Rank Math, and SEOPress
-- **SEO**: Meta descriptions and titles (Yoast SEO, Rank Math, SEOPress)
-- **Social Media**: Open Graph and Twitter Cards tags (Yoast SEO, Rank Math, SEOPress)
-- **Custom Fields**: Support for ACF (Advanced Custom Fields) and Meta Box
+## Zones de contenu
 
-Most of these areas follow the **Settings > French Typo** checkboxes. **Exception:** when Yoast SEO, Rank Math, or SEOPress is active, their **SEO titles, meta descriptions, and social tags** are still passed through `french_typo_replace` on output—they are **not** gated by the “Titles” or “Content” toggles in the same way as `the_title` / `the_content`. Breadcrumbs from those plugins respect the breadcrumbs toggle.
+### Quelles zones de contenu sont couvertes ?
 
-### Does the plugin work with Custom Post Types?
+Titres, contenu et extraits (y compris les types de contenu personnalisés), taxonomies, archives, commentaires, widgets, menus, flux RSS, API REST, profils, fils d’Ariane et champs personnalisés (ACF, Meta Box), ainsi que les méta-descriptions, titres et balises sociales de Yoast SEO, Rank Math et SEOPress. Ces extensions sont détectées automatiquement. Les cases et leurs particularités sont dans [Configuration](configuration.md#zones-de-contenu).
 
-Yes, the plugin automatically processes all Custom Post Types. If you enable "Titles" and "Content" processing in settings, all your Custom Post Types will be processed.
+## Compatibilité
 
-### Does the plugin work with Custom Fields?
+### L’extension est-elle compatible avec mon thème ?
 
-Yes, the plugin automatically supports:
+L’extension fonctionne avec les thèmes WordPress qui affichent leur contenu par les filtres standard de WordPress, donc indépendamment du thème utilisé. Une réserve d’affichage toutefois : un thème dont la police ne contient pas l’espace fine insécable (U+202F) ou les lettres en exposant des ordinaux peut afficher un glyphe de remplacement. En cas de doute, testez sur votre site, ou choisissez l’espace insécable classique et décochez l’option d’exposant.
 
-- **ACF (Advanced Custom Fields)** — Automatically detected if installed
-- **Meta Box** — Automatically detected if installed
+### L’extension est-elle compatible avec d’autres extensions de typographie ?
 
-Text, textarea, and WYSIWYG custom fields are automatically processed.
+L’extension peut entrer en conflit avec d’autres extensions qui modifient aussi la typographie. Si vous utilisez plusieurs extensions de typographie, testez-les ensemble pour vérifier qu’elles ne se chevauchent pas.
 
-### Does the plugin work with SEO plugins?
+### Mon contenu peut-il être corrigé pendant la saisie, dans la base de données ?
 
-Yes, the plugin automatically supports:
+Pas par French Typo, qui n’agit qu’à l’affichage. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), de Loïc Antignac, corrige la typographie pendant la saisie ou le collage dans l’éditeur de blocs et enregistre le résultat. Les deux fonctionnent ensemble : French Typo conserve les espaces insécables insérées par Consistency (U+00A0) et les affiche avec l’espace que vous avez choisie, et il couvre encore ce que Consistency n’atteint pas (titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux, contenus écrits auparavant). La carte « Extension complémentaire : Consistency », dans la colonne à côté des réglages, y renvoie ; rien n’est installé automatiquement.
 
-- **Yoast SEO** — Meta descriptions, titles, Open Graph, Twitter Cards, breadcrumbs
-- **Rank Math** — Meta descriptions, titles, Open Graph, Twitter Cards, breadcrumbs
-- **SEOPress** — Meta descriptions, titles, Open Graph, Twitter Cards, breadcrumbs
+### Puis-je limiter les règles aux contenus en français ?
 
-The plugin automatically detects these plugins if they are installed and activated.
+Oui, avec la restriction par langue : voir [Configuration](configuration.md#restriction-par-langue).
 
-## Compatibility
+### Mon thème ou mon éditeur insère déjà des espaces insécables, y aura-t-il des doublons ?
 
-### Is the plugin compatible with my theme?
+Non. Toutes les variantes (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;` et les caractères U+00A0 et U+202F eux-mêmes) sont reconnues et fusionnées en un seul caractère, celui choisi dans les réglages.
 
-The plugin is compatible with all WordPress themes. It processes content via standard WordPress filters, so it works independently of the theme used.
+### Où la typographie ne s’applique-t-elle pas ?
 
-### Is the plugin compatible with other typography plugins?
+Dans `<script>`, `<style>`, `<pre>` et `<code>` imbriqués, `<textarea>`, ainsi que dans les URL, les adresses e-mail et les attributs HTML. Le bloc Poésie de Gutenberg reste traité, sauf si `wp-block-code` figure sur le même `<pre>`. Voir [Règles appliquées](regles.md#ce-qui-est-laissé-intact) et [Configuration](configuration.md#espaces-insécables). Vous pouvez aussi exclure des balises ou des blocs : voir plus bas.
 
-The plugin may conflict with other plugins that also modify typography. If you use multiple typography plugins, test them together to verify they don't overlap.
+### L’extension fonctionne-t-elle avec les constructeurs de pages ?
 
-### Where does typography not run?
+Oui, l’extension fonctionne avec la plupart des constructeurs de pages (Elementor, Beaver Builder, Gutenberg, etc.) car elle traite le contenu par les filtres standard de WordPress. Certains constructeurs ont toutefois leur propre système de traitement du contenu : testez sur votre site pour vérifier.
 
-See [Configuration — Raw HTML / code regions](configuration.md#raw-html--code-regions): typography (narrow spaces and `(c)` / `(r)` / `(tm)` replacements) is skipped inside `<script>`, `<style>`, nested `<pre>` / `<code>`, and `<textarea>`. Gutenberg **Verse** (`wp-block-verse` on `<pre>`) is still processed unless `wp-block-code` is on the same `<pre>`. Details also in [Technical Architecture](architecture.md).
+### L’extension fonctionne-t-elle avec les extensions de cache ?
 
-### Does the plugin change text inside code or preformatted blocks?
+Oui, l’extension fonctionne avec les extensions de cache. Le traitement étant fait à la volée à l’affichage, le contenu mis en cache contient déjà les règles typographiques appliquées.
 
-Non-breaking space rules and `(c)` / `(r)` / `(tm)` replacements are **not** applied inside `<pre>`, `<code>`, `<script>`, `<style>`, or `<textarea>` (including `<code>` nested in `<pre>`). The Gutenberg **Verse** block (`wp-block-verse`) is still typography-processed like normal text, unless the same `<pre>` also has the Code block class (`wp-block-code`). Shortcodes are skipped only when an entire segment starts with `[`; mixed prose and shortcodes in one segment keep the plugin’s historic behaviour.
+Si vous modifiez les réglages de l’extension, pensez à vider le cache de votre site pour voir les changements immédiatement.
 
-### Does the plugin work with page builders?
+## Problèmes courants
 
-Yes, the plugin works with most page builders (Elementor, Beaver Builder, Gutenberg, etc.) because it processes content via standard WordPress filters. However, some page builders may have their own content processing system. Test on your site to verify.
+### Les espaces insécables ne s’affichent pas
 
-### Does the plugin work with caching plugins?
+Vérifiez que l’option « Espaces insécables » n’est pas désactivée, que la zone de contenu concernée est activée, et que vous avez vidé le cache du site. Avec les espaces fines, essayez les classiques.
 
-Yes, the plugin works with caching plugins. Since processing is done on-the-fly when displayed, cached content will already contain applied typography rules.
+### Les caractères spéciaux ne sont pas remplacés
 
-If you modify plugin settings, remember to clear your site cache to see changes immediately.
+Vérifiez que l’option « Caractères spéciaux » et la zone concernée sont activées, et que le texte contient exactement `(c)`, `(r)` ou `(tm)` avec des parenthèses ordinaires.
 
-## Common Issues
+### L’extension ralentit mon site
 
-### Non-breaking Spaces Not Displaying
+Elle met ses options en cache et ne traite que le nécessaire, l’impact est donc faible. Si vous constatez un ralentissement, désactivez les zones inutilisées et vérifiez qu’aucune autre extension ne traite aussi le contenu.
 
-Verify that:
+### L’extension ne traite pas certaines zones
 
-1. The "Non-breaking spaces" option is not disabled in settings
-2. The concerned content area is enabled
-3. You're using French punctuation marks (`:`, `;`, `!`, `?`, etc.)
-4. If you're using thin non-breaking spaces, try regular spaces
-5. Clear your site cache (if you use a caching plugin)
+Vérifiez que la zone est activée, que ACF, Meta Box ou l’extension SEO concernée est installée et activée, et que le thème affiche le contenu par les filtres standard de WordPress.
 
-### Special Characters Not Replaced
+## Usage avancé
 
-Verify that:
+### Puis-je l’utiliser sur un contenu personnalisé, ou la désactiver pour certains contenus ?
 
-1. The "Special characters" option is enabled
-2. The concerned content area is enabled
-3. You're using exactly `(c)` and `(r)` with normal parentheses (not special characters)
+Oui : le filtre `french_typo_process_text` traite n’importe quel texte, et les filtres d’exclusion limitent son action. Voir [API](api.md).
 
-### Plugin Slowing Down My Site
+### Puis-je exclure certaines balises de la typographie, par exemple les titres ?
 
-The plugin is optimized for performance:
+Oui : les champs « Balises exclues » et « Blocs exclus » sous Réglages > French Typo > Afficher les options avancées, ou les filtres `french_typo_excluded_tags` et `french_typo_excluded_blocks` (même idée que `no_texturize_tags` de WordPress). Rien n’est exclu par défaut.
 
-- Uses a static cache for options
-- Processes only necessary content
-- Avoids unnecessary processing (early returns)
+### Les titres de ma table des matières Kadence ne mènent nulle part, que faire ?
 
-If you notice slowdown:
+Excluez les titres de la typographie, pas le bloc de table des matières : les espaces insécables font échouer la comparaison que fait ce bloc. L’explication et le code à copier sont dans [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
 
-1. Disable content areas you don't use
-2. Verify that you don't have other plugins also processing content
-3. Use a caching plugin to improve overall performance
+### L’extension respecte-t-elle le HTML et les shortcodes ?
 
-### Plugin Not Processing Some Areas
+Oui, l’extension est conçue pour ne pas casser le HTML ni les shortcodes. Elle ne traite que le texte situé en dehors des balises HTML et des shortcodes.
 
-Verify that:
+## Assistance et contribution
 
-1. The area is enabled in settings
-2. For custom fields (ACF, Meta Box), plugins are installed and activated
-3. For SEO plugins, Yoast SEO, Rank Math, or SEOPress is installed and activated
-4. Content is displayed via standard WordPress filters
+### Où signaler un bug ou obtenir de l’aide ?
 
-## Advanced Usage
-
-### Can I use the plugin to process custom content?
-
-Yes, the plugin exposes a `french_typo_process_text` hook that you can use in your code. See the [API Documentation](api.md) for more details and examples.
-
-### Can I disable the plugin for certain content?
-
-Yes, you can use custom WordPress filters to disable processing for certain content. See the [API Documentation](api.md) for examples.
-
-### Can I exclude some tags from typography, for example headings?
-
-Yes, with the `french_typo_skip_tags` filter (same idea as WordPress's `no_texturize_tags`). Nothing is excluded by default. It helps when a block compares a heading's raw text with its rendered text, like the Kadence Blocks table of contents: see [`french_typo_skip_tags`](api.md#filter-french_typo_skip_tags) for the example and the explanation.
-
-### Does the plugin respect HTML and shortcodes?
-
-Yes, the plugin is designed not to break HTML and shortcodes. It processes only text outside HTML tags and shortcodes.
-
-## Support and Contribution
-
-### Where can I report a bug?
-
-You can create an [issue on GitHub](https://github.com/jaz-on/french-typo/issues) to report a bug or suggest an improvement.
-
-### Can I contribute to the project?
-
-Yes! Contributions are welcome. See the [Development Guide](development.md) for more information.
-
-### Where can I get additional help?
-
-- Consult the [Complete Documentation](../README.md)
-- Consult the [Configuration Guide](configuration.md)
-- Create an [issue on GitHub](https://github.com/jaz-on/french-typo/issues)
+Dans les [issues GitHub](https://github.com/jaz-on/french-typo/issues) ou sur le [forum de l’extension](https://wordpress.org/support/plugin/french-typo/). Les contributions sont les bienvenues : voir [Développement](dev/development.md).

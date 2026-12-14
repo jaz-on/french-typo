@@ -11,10 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require __DIR__ . '/wp-html-split-wpstub.php';
 
-// Cache-free runs: every test sees its own options/locale overrides.
-define( 'FRENCH_TYPO_TEST_NO_OPTIONS_CACHE', true );
-define( 'FRENCH_TYPO_TEST_NO_LOCALE_CACHE', true );
-
 require_once __DIR__ . '/FrenchTypoTestCase.php';
 
 if ( ! function_exists( 'add_filter' ) ) {
@@ -109,9 +105,13 @@ if ( ! function_exists( 'get_option' ) ) {
 				'narrow_space'          => 1,
 				'special_characters'    => 1,
 				'ordinal_abbreviations' => true,
+				'ordinal_superscript'   => false,
 			);
 			if ( isset( $GLOBALS['french_typo_test_options_override'] ) && is_array( $GLOBALS['french_typo_test_options_override'] ) ) {
 				$opts = array_merge( $opts, $GLOBALS['french_typo_test_options_override'] );
+			}
+			if ( isset( $GLOBALS['french_typo_test_options_unset'] ) && is_array( $GLOBALS['french_typo_test_options_unset'] ) ) {
+				$opts = array_diff_key( $opts, array_flip( $GLOBALS['french_typo_test_options_unset'] ) );
 			}
 			return $opts;
 		}
@@ -264,6 +264,7 @@ if ( ! function_exists( 'wp_parse_args' ) ) {
 }
 
 require dirname( __DIR__ ) . '/french-typo.php';
+require dirname( __DIR__ ) . '/includes/admin.php';
 
 // Hooks registered while the plugin file loads (before any test resets the recorder).
 $GLOBALS['french_typo_test_load_hooks'] = isset( $GLOBALS['french_typo_test_hooks'] ) ? $GLOBALS['french_typo_test_hooks'] : array();

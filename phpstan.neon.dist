@@ -6,3 +6,4 @@ parameters:
 	level: 5
 	paths:
 		- french-typo.php
+		- includes

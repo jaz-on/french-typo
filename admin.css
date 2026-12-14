@@ -1,275 +1,297 @@
 /**
- * French Typo admin CSS — minimal & modern
+ * French Typo admin CSS.
  *
- * Styles for the WordPress admin interface of the French Typo plugin.
- * Uses native WordPress classes and targeted enhancements.
+ * One settings page made of panels, a collapsed advanced section and a save bar that stays at the
+ * bottom of the screen. It follows the WordPress admin colour scheme and greys, no custom palette.
  *
  * @package French_Typo
  */
 
-/* ==========================================================================
-   CSS Variables
-   ========================================================================== */
-
-:root {
-	--french-typo-space-sm: 8px;   /* Small spacing */
-	--french-typo-space-md: 16px;  /* Medium spacing */
-
-	/* WordPress color palette */
-	--french-typo-color-primary: #2271b1;      /* Primary blue (links) */
-	--french-typo-color-text: #1d2327;        /* Primary text color */
-	--french-typo-color-text-secondary: #50575e; /* Secondary text color */
-	--french-typo-color-bg: #f6f7f7;          /* Background (light) */
-	--french-typo-color-border: #dcdcde;      /* Border color */
+.french-typo-admin-wrap {
+	--french-typo-accent: var(--wp-admin-theme-color, #2271b1);
+	--french-typo-border: #dcdcde;
+	--french-typo-surface: #fff;
+	--french-typo-muted: #50575e;
+	--french-typo-hover: #f6f7f7;
+	--french-typo-radius: 4px;
+	max-width: 1240px;
 }
 
-/* ==========================================================================
-   Introduction Card
-   ========================================================================== */
+/* Layout: settings on the left, two information cards on the right ---------- */
 
-.french-typo-intro-card {
-	width: 100%;
-	margin-bottom: var(--french-typo-space-md);
+.french-typo-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 900px);
+	gap: 0 24px;
+	align-items: start;
 }
 
-.french-typo-intro-card > h2.title:first-child {
-	margin-top: 0;
-	margin-bottom: var(--french-typo-space-md);
-	font-size: 1.125rem;
-	line-height: 1.4;
-	font-weight: 600;
+@media (min-width: 1280px) {
+	.french-typo-layout {
+		grid-template-columns: minmax(0, 900px) minmax(260px, 316px);
+	}
 }
 
-.french-typo-intro-footer {
+.french-typo-main {
+	min-width: 0;
+}
+
+/* Cards of the column: smaller type and tighter spacing than the settings panels. */
+.french-typo-card {
+	margin-bottom: 12px;
+}
+
+.french-typo-card .french-typo-panel-title {
+	padding: 8px 12px;
 	font-size: 13px;
-	font-style: italic;
-	color: var(--french-typo-color-text-secondary);
-	margin-top: var(--french-typo-space-md);
-	margin-bottom: 0;
 }
 
-.french-typo-intro-card a {
-	color: var(--french-typo-color-primary);
+.french-typo-card .french-typo-panel-body {
+	padding: 10px 12px;
+	font-size: 13px;
+}
+
+.french-typo-card .french-typo-panel-body p {
+	margin: 0 0 6px;
+	line-height: 1.5;
+}
+
+.french-typo-card .french-typo-panel-body code {
+	font-size: 12px;
+	padding: 0 4px;
+}
+
+/* Links of the About card: discreet buttons in a two by two grid, 44 px tap targets; the coffee
+   button spans both columns. */
+.french-typo-card-links {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.french-typo-card-links li {
+	margin: 0;
+}
+
+/* Discreet buttons: admin greys, no accent colour, so the coffee button stays the only call to action. */
+.french-typo-card-links a:not(.french-typo-coffee) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	background: var(--french-typo-hover);
+	border: 1px solid var(--french-typo-border);
+	border-radius: 4px;
+	color: #2c3338;
+	font-size: 12px;
+	line-height: 1.3;
+	text-align: center;
 	text-decoration: none;
 }
 
-/* ==========================================================================
-   Settings Card
-   ========================================================================== */
-
-.french-typo-settings-card {
-	margin-bottom: var(--french-typo-space-md);
+.french-typo-card-links a:not(.french-typo-coffee):hover {
+	background: #f0f0f1;
+	border-color: #8c8f94;
+	color: #1d2327;
 }
 
-/* ==========================================================================
-   Fieldset Groups
-   ========================================================================== */
-
-.french-typo-fieldset-group {
-	border: 1px solid var(--french-typo-color-border);
-	border-radius: 4px;
-	padding: var(--french-typo-space-md);
-	margin: 0 0 var(--french-typo-space-md) 0;
+.french-typo-card-links a:not(.french-typo-coffee):focus {
+	outline: 2px solid var(--french-typo-accent);
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
-.french-typo-fieldset-group:last-of-type {
-	margin-bottom: 0;
+.french-typo-card-links-wide {
+	grid-column: 1 / -1;
 }
 
-.french-typo-fieldset-title {
-	font-size: 1.125rem;
-	line-height: 1.4;
+/* Buy Me a Coffee colours (yellow, black text and outline), drawn in CSS: no logo, script or font
+   is loaded from their servers. */
+.french-typo-card-links .french-typo-coffee {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	box-sizing: border-box;
+	background: #ffdd00;
+	border: 1px solid #000;
+	border-radius: 6px;
+	color: #000;
+	font-size: 15px;
 	font-weight: 600;
-	color: var(--french-typo-color-text);
-	margin: 0 0 var(--french-typo-space-md) 0;
-	padding: 0 var(--french-typo-space-sm);
+	text-decoration: none;
 }
 
-.french-typo-field-title {
-	font-size: 1rem;
-	line-height: 1.4;
+/* The cup is larger than the text, as on the official button: an emoji looks smaller than a letter of the same size. */
+.french-typo-coffee span {
+	font-size: 22px;
+	line-height: 1;
+}
+
+.french-typo-card-links .french-typo-coffee:hover {
+	background: #ffe74d;
+	color: #000;
+}
+
+.french-typo-card-links .french-typo-coffee:focus {
+	outline: 2px solid var(--french-typo-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+	color: #000;
+}
+
+.french-typo-lead {
+	margin: 4px 0 16px;
+	max-width: 52em;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--french-typo-muted);
+}
+
+/* Panels ------------------------------------------------------------------ */
+
+.french-typo-panel {
+	background: var(--french-typo-surface);
+	border: 1px solid var(--french-typo-border);
+	border-radius: var(--french-typo-radius);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	margin-bottom: 16px;
+}
+
+.french-typo-panel-title {
+	margin: 0;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--french-typo-border);
+	font-size: 14px;
 	font-weight: 600;
-	color: var(--french-typo-color-text);
-	margin: var(--french-typo-space-md) 0 var(--french-typo-space-sm) 0;
+	line-height: 1.4;
 }
 
-.french-typo-field-title:first-child {
+.french-typo-panel-body {
+	padding: 14px 16px;
+}
+
+.french-typo-panel-body > :first-child {
 	margin-top: 0;
 }
 
-/* ==========================================================================
-   Forms
-   ========================================================================== */
+.french-typo-panel-body > :last-child {
+	margin-bottom: 0;
+}
 
-.french-typo-settings-card label {
-	display: block;
-	margin-bottom: var(--french-typo-space-sm);
+.french-typo-panel-body p {
 	line-height: 1.6;
 }
 
-.french-typo-settings-card label:last-of-type {
-	margin-bottom: 0;
-}
-
-.french-typo-settings-card input[type="radio"],
-.french-typo-settings-card input[type="checkbox"] {
-	margin-right: var(--french-typo-space-sm);
-	margin-top: 0;
-	vertical-align: middle;
-}
-
-.french-typo-settings-card br {
-	display: none;
-}
-
-.french-typo-settings-card .description {
-	color: var(--french-typo-color-text-secondary);
+.french-typo-panel-body .description {
+	color: var(--french-typo-muted);
 	font-size: 13px;
 	line-height: 1.5;
-	margin-top: var(--french-typo-space-md);
-	margin-bottom: 0;
+	margin: 8px 0 0;
 }
 
-.french-typo-settings-card p:not(.description) {
-	margin-top: 0;
-	margin-bottom: var(--french-typo-space-md);
-	line-height: 1.6;
-}
-
-.french-typo-settings-card p:not(.description):last-child {
-	margin-bottom: 0;
-}
-
-.french-typo-settings-card code {
-	background: var(--french-typo-color-bg);
-	border: 1px solid var(--french-typo-color-border);
+.french-typo-panel-body code {
+	background: var(--french-typo-hover);
+	border: 1px solid var(--french-typo-border);
 	border-radius: 3px;
-	padding: 2px 6px;
+	padding: 1px 5px;
 	font-size: 13px;
-	font-family: Consolas, Monaco, monospace;
 }
 
-.french-typo-settings-card a {
-	color: var(--french-typo-color-primary);
-	text-decoration: none;
-}
-
-/* ==========================================================================
-   Checkbox Groups
-   ========================================================================== */
+/* Fields ------------------------------------------------------------------ */
 
 .french-typo-checkbox-group {
 	display: flex;
 	flex-direction: column;
-	gap: var(--french-typo-space-sm);
-	margin-top: var(--french-typo-space-sm);
+	gap: 0;
 }
 
 .french-typo-checkbox-group label {
-	margin-bottom: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 44px;
+	line-height: 1.6;
 }
 
-/* ==========================================================================
-   Subgroups
-   ========================================================================== */
-
-.french-typo-checkbox-subgroup {
-	margin-top: var(--french-typo-space-md);
-	padding-top: var(--french-typo-space-md);
-	border-top: 1px solid var(--french-typo-color-border);
+.french-typo-locales {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px 20px;
 }
 
-.french-typo-checkbox-subgroup:first-child {
-	margin-top: 0;
-	padding-top: 0;
-	border-top: none;
+.french-typo-fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
 }
 
-.french-typo-checkbox-subgroup-title {
+.french-typo-field-title {
+	display: block;
+	margin: 20px 0 6px;
+	padding: 0;
+	font-size: 13px;
 	font-weight: 600;
-	font-size: 14px;
-	color: var(--french-typo-color-text);
-	margin-top: 0;
-	margin-bottom: var(--french-typo-space-md);
 	line-height: 1.4;
 }
 
-/* ==========================================================================
-   Accordion
-   ========================================================================== */
-
-.french-typo-advanced-details {
-	margin-top: var(--french-typo-space-md);
+.french-typo-field-title:first-child,
+.french-typo-panel-body > .french-typo-fieldset:first-child .french-typo-field-title {
+	margin-top: 0;
 }
+
+.french-typo-panel-body input.regular-text {
+	min-height: 44px;
+	width: 100%;
+	max-width: 420px;
+}
+
+/* Advanced options --------------------------------------------------------- */
 
 .french-typo-advanced-toggle {
 	cursor: pointer;
-	user-select: none;
+	font-size: 14px;
+	font-weight: 600;
+	padding: 2px 0;
 	display: flex;
 	align-items: center;
-	gap: var(--french-typo-space-sm);
-	padding: var(--french-typo-space-sm) var(--french-typo-space-md);
-	background: var(--french-typo-color-bg);
-	border: 1px solid var(--french-typo-color-border);
-	border-radius: 4px;
-	font-size: 14px;
-	font-weight: 500;
-	color: var(--french-typo-color-text);
-	list-style: none;
+	min-height: 44px;
 }
 
-.french-typo-advanced-toggle::-webkit-details-marker {
-	display: none;
-}
-
-.french-typo-advanced-toggle::before {
-	content: "▶";
-	display: inline-block;
-	font-size: var(--french-typo-space-md);
-	line-height: 1;
-	margin-right: var(--french-typo-space-sm);
-}
-
-.french-typo-advanced-details[open] .french-typo-advanced-toggle::before {
-	content: "▼";
-}
-
-.french-typo-toggle-text {
-	flex: 1;
+.french-typo-advanced-toggle:focus-visible {
+	outline: 2px solid var(--french-typo-accent);
+	outline-offset: 2px;
 }
 
 .french-typo-advanced-content {
-	margin-top: var(--french-typo-space-md);
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--french-typo-border);
 }
 
-/* ==========================================================================
-   Save Button
-   ========================================================================== */
+/* Save bar ------------------------------------------------------------------ */
 
-.french-typo-save-wrapper {
-	margin-top: var(--french-typo-space-md);
-	padding-top: var(--french-typo-space-md);
-	border-top: 1px solid var(--french-typo-color-border);
+.french-typo-save-bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 16px;
+	margin: 0 -16px;
+	background: var(--french-typo-surface);
+	border-top: 1px solid var(--french-typo-border);
 }
 
-.french-typo-save-wrapper .button-primary {
+.french-typo-save-bar .button-primary {
 	margin: 0;
-}
-
-/* ==========================================================================
-   Version Info
-   ========================================================================== */
-
-.french-typo-version-info {
-	margin-top: var(--french-typo-space-md);
-	padding-top: var(--french-typo-space-md);
-	border-top: 1px solid var(--french-typo-color-border);
-	font-size: 13px;
-	color: var(--french-typo-color-text-secondary);
-	text-align: center;
-}
-
-.french-typo-version-info a {
-	color: var(--french-typo-color-primary);
-	text-decoration: none;
 }

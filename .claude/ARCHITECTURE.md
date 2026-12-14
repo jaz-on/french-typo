@@ -16,7 +16,8 @@ voir `.claude/CLAUDE.md`.
 │   └── settings.json            # Permissions allow/deny
 ├── CLAUDE.md                    # Conventions détaillées (miroir historique,
 │                                 # voir « Note historique » ci-dessous)
-├── french-typo.php              # Runtime du plugin — quasi tout vit ici
+├── french-typo.php              # Moteur typographique et enregistrement des hooks
+├── includes/admin.php           # Admin seulement : réglages, notices, liens (chargé en admin)
 ├── admin.css                    # Styles de la page de réglages admin
 ├── docs/                        # architecture.md, configuration.md, faq.md, api.md, …
 ├── tests/                       # Suite PHPUnit (*Test.php), bootstrap et stubs WordPress
@@ -27,12 +28,13 @@ voir `.claude/CLAUDE.md`.
 └── readme.txt                   # Fiche WordPress.org (miroir tendu de CHANGELOG.md)
 ```
 
-## `french-typo.php` — monolithique
+## `french-typo.php` et `includes/admin.php` — deux fichiers
 
-- Presque tout le runtime vit dans ce fichier unique. Pas d'autoload de code
-  plugin, pas de découpage en `inc/`/`includes/`. Ne pas éclater en
-  sous-fichiers sans raison forte (voir `docs/architecture.md` pour le détail
-  des fonctions et hooks).
+- Le moteur vit dans `french-typo.php`, l'admin dans `includes/admin.php`
+  (`require_once` dans `french_typo_hooks()`, seulement si `is_admin()`).
+  Pas d'autoload de code plugin ; le découpage s'arrête à cette frontière,
+  ne pas éclater davantage sans raison forte (voir `docs/dev/architecture.md`
+  pour le détail des fonctions et hooks).
 - Préfixe `french_typo_` pour toutes les fonctions, hooks et clés d'options.
 - `defined( 'ABSPATH' ) || die( ... );` en tête de chaque fichier PHP plugin.
 
@@ -67,7 +69,7 @@ voir `.claude/CLAUDE.md`.
 
 - Filtres, jamais de réécriture du contenu stocké — ne pas transformer ça en
   sanitize-on-save sans discussion préalable (casserait la réversibilité).
-- Caches statiques et early returns existants dans `french-typo.php` —
+- Mémoire par requête (`french_typo_cache_store()`, qui se reconstruit dès que l'option stockée change) et early returns existants dans `french-typo.php` —
   performance déjà optimisée pour tourner sur `the_content` à chaque
   requête ; ne pas les retirer lors d'un refactor sans mesurer l'impact.
 - Zones brutes (`<pre>`/`<code>`/`<script>`/`<style>`/`<textarea>`) : la pile

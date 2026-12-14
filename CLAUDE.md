@@ -4,9 +4,9 @@ Conventions du projet à respecter par tout agent (Claude Code, ou tout autre ou
 
 ## Architecture
 
-- **Monolithique** : presque tout le runtime vit dans [`french-typo.php`](french-typo.php). Pas d'autoload de code plugin. Ne pas éclater en sous-fichiers sans raison forte.
+- **Deux fichiers** : le moteur typographique vit dans [`french-typo.php`](french-typo.php), l'administration (page de réglages, notices, liens de la liste des extensions) dans [`includes/admin.php`](includes/admin.php), chargé par `french_typo_hooks()` seulement en admin. Pas d'autoload de code plugin. Le découpage s'arrête là : ne pas éclater davantage sans raison forte.
 - Préfixe `french_typo_*` pour toutes les fonctions, hooks et clés d'options.
-- Détails dans [`docs/architecture.md`](docs/architecture.md), [`docs/configuration.md`](docs/configuration.md), [`docs/faq.md`](docs/faq.md) — aligner code et nouveaux tests sur ces documents.
+- Détails dans [`docs/dev/architecture.md`](docs/dev/architecture.md), [`docs/configuration.md`](docs/configuration.md), [`docs/faq.md`](docs/faq.md) — aligner code et nouveaux tests sur ces documents.
 
 ## Comportement typographique
 
@@ -20,7 +20,7 @@ Conventions du projet à respecter par tout agent (Claude Code, ou tout autre ou
 - `defined( 'ABSPATH' ) || die( ... );` en tête de chaque fichier PHP plugin.
 - **Coding standard** : CI exécute PHPCS `WordPress-Extra` sur le PHP du projet (hors `vendor/` et `tests/`). `composer install` puis `vendor/bin/phpcs`. Ne pas élargir les `phpcs:ignore` sans raison.
 - **Sécurité** : sanitize on save, escape on output, nonces et capabilities. Pas de `$_GET`/`$_POST` brut.
-- **Performance** : préserver les patterns existants (caches statiques, early returns, style d'enregistrement des hooks) — voir `docs/architecture.md` avant tout refactor.
+- **Performance** : préserver les patterns existants (caches statiques, early returns, style d'enregistrement des hooks) — voir `docs/dev/architecture.md` avant tout refactor.
 
 ## i18n
 

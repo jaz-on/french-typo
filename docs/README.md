@@ -1,49 +1,23 @@
-# French Typo Documentation
+# French Typo : documentation
 
-This folder contains the complete documentation for the French Typo plugin, intended for developers and AI tools like Cursor.
+French Typo applique les règles de la typographie française à l’affichage de votre contenu WordPress : espaces insécables, guillemets « », symboles, ordinaux. Rien n’est écrit en base de données. Cette documentation est publiée dans le [wiki du projet](https://github.com/jaz-on/french-typo/wiki) ; la page destinée aux visiteurs de WordPress.org est [`readme.txt`](../readme.txt).
 
-> **Note**: For user documentation intended for WordPress.org, see the [`readme.txt`](../readme.txt) file at the root of the project.
+## Pour utiliser l’extension
 
-## Documentation Organization
+- **[Installation](installation.md)** : prérequis, méthodes d’installation, vérification
+- **[Règles appliquées](regles.md)** : chaque règle avec un exemple avant/après, et ce qui est laissé intact
+- **[Configuration](configuration.md)** : les réglages, les zones de contenu, les exclusions de balises et de blocs
+- **[Questions fréquentes](faq.md)** : réponses courtes et dépannage
 
-### Developer Documentation
+## Pour développer autour de l’extension
 
-- **[Architecture](architecture.md)** — Detailed technical architecture of the plugin, code structure, processing flow, design decisions
-- **[API](api.md)** — Complete public API documentation, hooks, filters, and usage examples
-- **[Development](development.md)** — Local development guide, code conventions, Git workflow, testing and validation
+- **[API](api.md)** : les filtres et les fonctions publics, avec des exemples
 
-### User Guides
+## Pour contribuer au code
 
-- **[Installation](installation.md)** — Detailed installation guide, installation methods and prerequisites
-- **[Configuration](configuration.md)** — Complete configuration and settings guide for the plugin
-- **[FAQ](faq.md)** — Frequently asked questions and detailed answers
+L’architecture et le guide de développement sont dans le dépôt, sous [`docs/dev/`](dev/) : [architecture](dev/architecture.md) et [développement](dev/development.md).
 
-## About This Documentation
+## Liens utiles
 
-This documentation is maintained in the project's Git repository and is versioned with the code. It is automatically accessible to AI tools like Cursor to provide context during code generation.
-
-### Project Structure
-
-```
-french-typo/
-├── docs/              # Documentation (this folder)
-├── french-typo.php    # Main plugin file
-├── readme.txt         # WordPress.org documentation
-├── README.md          # Project overview
-└── ...
-```
-
-## Contributing
-
-To contribute to the documentation:
-
-1. Edit the Markdown files in this `docs/` folder
-2. Follow French typography rules (non-breaking spaces, etc.)
-3. Point to **functions and files** in `french-typo.php` (avoid hard-coded line numbers—they go stale)
-4. Maintain consistency with the source code
-
-## Useful Links
-
-- [GitHub Repository](https://github.com/jaz-on/french-typo)
-- [GitHub Issues](https://github.com/jaz-on/french-typo/issues)
-- [WordPress.org Plugin Directory](https://wordpress.org/plugins/french-typo/)
+- [Dépôt GitHub](https://github.com/jaz-on/french-typo) et [issues](https://github.com/jaz-on/french-typo/issues)
+- [Extension sur WordPress.org](https://wordpress.org/plugins/french-typo/)

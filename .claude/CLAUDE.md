@@ -13,7 +13,7 @@ remplacement de `(c)`/`(r)`/`(tm)` par ©/®/™. Distribué sur WordPress.org.
 
 - WordPress 6.0+, PHP 7.4+.
 - Pas de build JS (pas de `package.json`, pas de bundler).
-- Monolithique : quasi tout le runtime dans `french-typo.php`.
+- Deux fichiers : moteur dans `french-typo.php`, admin dans `includes/admin.php` (chargé seulement en admin).
 
 ## Commands
 

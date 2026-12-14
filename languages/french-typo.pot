@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: French Typo 1.2.5\n"
+"Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T08:36:12+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:55:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
 
 #. Plugin Name of the plugin
 #: french-typo.php
-#: french-typo.php:1275
+#: includes/admin.php:109
 msgid "French Typo"
 msgstr ""
 
@@ -40,290 +40,353 @@ msgstr ""
 msgid "https://profiles.wordpress.org/jaz_on/"
 msgstr ""
 
-#: french-typo.php:1216
-msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Language restriction\" section below."
+#: includes/admin.php:50
+msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Languages\" section below."
 msgstr ""
 
-#: french-typo.php:1224
+#: includes/admin.php:58
 msgid "Dismiss this notice"
 msgstr ""
 
-#: french-typo.php:1274
+#: includes/admin.php:108
 msgid "French Typo Settings"
 msgstr ""
 
-#: french-typo.php:1318
-msgid "Settings"
+#: includes/admin.php:135
+msgid "Overview"
 msgstr ""
 
-#: french-typo.php:1355
-msgid "GitHub"
+#: includes/admin.php:136
+msgid "French Typo applies the French typographic rules when your content is displayed: a non-breaking space before <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>%</code> and inside « » quotation marks, optional ordinal abbreviations (<code>1ère</code> becomes <code>1re</code>) and the symbols ©, ® and ™."
 msgstr ""
 
-#: french-typo.php:1360
-msgid "Support"
+#: includes/admin.php:137
+msgid "Your stored content is never rewritten: if you deactivate the plugin, your text is back exactly as you wrote it."
 msgstr ""
 
-#: french-typo.php:1365
-msgid "Donate"
-msgstr ""
-
-#: french-typo.php:1370
-msgid "Documentation"
-msgstr ""
-
-#: french-typo.php:1375
-msgid "Review French Typo on WordPress.org"
-msgstr ""
-
-#. translators: %1$s and %2$s are URL attributes (escaped). %3$s is a list of punctuation characters.
-#: french-typo.php:1477
-#, php-format
-msgid "This plugin automatically handles <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">non-breaking spaces</a> or <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">thin non-breaking spaces</a> for the characters %3$s."
-msgstr ""
-
-#. translators: %s: list of raw markup regions where narrow spaces are not inserted (encoded tag names, not translated).
-#: french-typo.php:1490
-#, php-format
-msgid "Narrow spaces are <strong>not</strong> inserted inside raw markup: %s"
-msgstr ""
-
-#: french-typo.php:1498
-msgid "In the block editor, Verse blocks still receive typography unless the same paragraph is also treated as a Code block."
-msgstr ""
-
-#: french-typo.php:1521
-msgid "Disable"
-msgstr ""
-
-#. translators: %s are both HTML entity codes
-#: french-typo.php:1528
-#, php-format
-msgid "Enable and use regular non-breaking spaces (HTML entity %1$s or %2$s)"
-msgstr ""
-
-#. translators: %s is an HTML entity code
-#: french-typo.php:1539
-#, php-format
-msgid "Enable and use thin non-breaking spaces (HTML entity %s)"
-msgstr ""
-
-#: french-typo.php:1546
-msgid "Non-breaking spaces stay off until you pick regular or thin above and save your settings at least once (or they remain off if you keep disabling this feature)."
-msgstr ""
-
-#: french-typo.php:1549
-msgid "Note: The thin non-breaking space may not display correctly. This depends on the font, browser version, and operating system used."
-msgstr ""
-
-#. translators: %s: HTML list of character-to-symbol mappings built in PHP (not translated).
-#: french-typo.php:1566
-#, php-format
-msgid "The following character sequences are replaced: %s"
-msgstr ""
-
-#. translators: %s: list of raw markup regions (encoded tag names, not translated).
-#: french-typo.php:1577
-#, php-format
-msgid "These replacements use the same raw-markup rules as narrow spaces: they do not run inside %s."
-msgstr ""
-
-#: french-typo.php:1597
-msgid "Replace special characters"
-msgstr ""
-
-#: french-typo.php:1612
-msgid "Normalizes common French ordinal abbreviations in running text. Typical normalizations:"
-msgstr ""
-
-#: french-typo.php:1623
-msgid "English forms such as 1st and 2nd are left as-is; non-standard 1ème is unchanged."
-msgstr ""
-
-#. translators: %s: list of raw markup regions (encoded tag names, not translated).
-#: french-typo.php:1634
-#, php-format
-msgid "These rules use the same raw-markup boundaries as narrow spaces and special characters: they do not run inside %s."
-msgstr ""
-
-#: french-typo.php:1641
-msgid "Enabled by default when the option has never been saved. After upgrading, turn this off here if you prefer to keep forms like 3ème in displayed text."
-msgstr ""
-
-#: french-typo.php:1657
-msgid "Normalize French ordinal abbreviations"
-msgstr ""
-
-#: french-typo.php:1766
-msgid "Turn typography on or off for post and page titles and main content. Excerpts and all other areas are controlled under advanced options below."
-msgstr ""
-
-#: french-typo.php:1777
-msgid "Typography rules also apply to many other areas: widgets, menus, excerpts, custom fields, taxonomies, archives, comments, RSS feeds, REST API, user profiles, and breadcrumbs."
-msgstr ""
-
-#: french-typo.php:1778
-msgid "RSS feeds only run typography when RSS is enabled plus the matching area: titles (RSS + titles), full content (RSS + post content), excerpts (RSS + excerpts), comments (RSS + comments)."
-msgstr ""
-
-#: french-typo.php:1779
-msgid "REST API responses require REST API enabled plus titles/content/excerpts as appropriate for each field."
-msgstr ""
-
-#: french-typo.php:1780
-msgid "Meta descriptions and social tags (Open Graph, Twitter Cards) from SEO plugins (Yoast SEO, Rank Math, SEOPress) are processed automatically when those integrations are enabled."
-msgstr ""
-
-#. translators: %s is a code example.
-#: french-typo.php:1786
-#, php-format
-msgid "You can process custom text in PHP with the filter %s."
-msgstr ""
-
-#: french-typo.php:1805
-msgid "Show advanced options"
-msgstr ""
-
-#: french-typo.php:1810
-msgid "Core WordPress Areas"
-msgstr ""
-
-#: french-typo.php:1814
-msgid "Excerpts"
-msgstr ""
-
-#: french-typo.php:1818
-msgid "Widgets (text widgets and widget titles)"
-msgstr ""
-
-#: french-typo.php:1822
-msgid "Menu items"
-msgstr ""
-
-#: french-typo.php:1826
-msgid "Archives (titles and descriptions)"
-msgstr ""
-
-#: french-typo.php:1830
-msgid "Comment text and author names"
-msgstr ""
-
-#: french-typo.php:1834
-msgid "User profiles (descriptions)"
-msgstr ""
-
-#: french-typo.php:1841
-msgid "Custom Content"
-msgstr ""
-
-#: french-typo.php:1845
-msgid "Custom fields (ACF, Meta Box, etc.)"
-msgstr ""
-
-#: french-typo.php:1849
-msgid "Taxonomies (categories, tags, custom taxonomies)"
-msgstr ""
-
-#: french-typo.php:1856
-msgid "Integrations"
-msgstr ""
-
-#: french-typo.php:1860
-msgid "RSS feeds"
-msgstr ""
-
-#: french-typo.php:1864
-msgid "REST API responses"
-msgstr ""
-
-#: french-typo.php:1868
-msgid "Breadcrumbs (Yoast, Rank Math, SEOPress)"
-msgstr ""
-
-#: french-typo.php:1874
-msgid "By default, all additional content areas are processed."
-msgstr ""
-
-#: french-typo.php:1892
-msgid "Post and page titles"
-msgstr ""
-
-#: french-typo.php:1896
-msgid "Post and page content"
-msgstr ""
-
-#: french-typo.php:1900
-msgid "By default, both titles and content are processed. Use advanced options for excerpts and other areas."
-msgstr ""
-
-#: french-typo.php:1914
-msgid "By default, French Typo is applied to every piece of content. Pick a restriction here to only apply the typography rules to content in selected languages. Polylang and WPML are detected automatically; otherwise the site locale (get_locale()) is used."
-msgstr ""
-
-#: french-typo.php:1935
-msgid "Disabled (apply to all content)"
-msgstr ""
-
-#: french-typo.php:1939
-msgid "Auto (French content only — fr_FR, fr_BE, fr_CA, etc.)"
-msgstr ""
-
-#: french-typo.php:1943
-msgid "Custom (pick locales below)"
-msgstr ""
-
-#: french-typo.php:1971
-msgid "Only used when the restriction mode is set to \"Custom\". Selections outside this list are ignored on save."
-msgstr ""
-
-#: french-typo.php:1988
-msgid "Thank you for using this plugin"
-msgstr ""
-
-#: french-typo.php:1990
-msgid "This plugin automatically applies French typography rules to your WordPress content: non-breaking spaces before punctuation marks and special character replacements. Configure the options below according to your needs."
-msgstr ""
-
-#. translators: %1$s is a link to GitHub, %2$s is a link to Buy Me a Coffee
-#: french-typo.php:1997
-#, php-format
-msgid "Find the source code on %1$s. If this plugin is useful to you, you can support its author and help make further developments on %2$s."
-msgstr ""
-
-#: french-typo.php:2012
+#: includes/admin.php:140
+#: includes/admin.php:765
 msgid "Non-breaking spaces"
 msgstr ""
 
-#: french-typo.php:2018
-msgid "Special characters"
+#: includes/admin.php:141
+msgid "The regular non-breaking space (U+00A0) is displayed correctly everywhere. The thin non-breaking space (U+202F) is the finer, more traditional choice before <code>;</code> <code>!</code> <code>?</code>, but not every font, browser and operating system draws it correctly: check your pages after switching."
 msgstr ""
 
-#: french-typo.php:2024
-msgid "Ordinal abbreviations"
+#: includes/admin.php:142
+msgid "The regular space is used until you choose otherwise: pick the thin one, or switch the rule off, and save."
 msgstr ""
 
-#: french-typo.php:2031
-msgid "Posts and pages"
+#: includes/admin.php:145
+msgid "Excluded tags and blocks"
 msgstr ""
 
-#: french-typo.php:2037
-msgid "Advanced options"
+#: includes/admin.php:146
+msgid "These two fields leave some markup untouched, on top of <code>script</code>, <code>style</code>, <code>pre</code>, <code>code</code> and <code>textarea</code>, which are always excluded. Use tags for HTML elements (<code>h2</code>, <code>kbd</code>) and blocks for a whole block (<code>core/code</code>). The filters <code>french_typo_excluded_tags</code> and <code>french_typo_excluded_blocks</code> do the same in code."
 msgstr ""
 
-#: french-typo.php:2043
+#: includes/admin.php:147
+msgid "Some blocks compare the raw text of a heading with its rendered text, like the table of contents of Kadence Blocks: non-breaking spaces break the match, the heading gets no anchor and the link of the table of contents goes nowhere. In that case exclude the headings (the <code>h2</code> tag, or the <code>core/heading</code> block), not the table of contents block itself."
+msgstr ""
+
+#: includes/admin.php:150
+#: includes/admin.php:780
+msgid "Languages"
+msgstr ""
+
+#: includes/admin.php:151
+msgid "By default the rules apply to all your content. <strong>Auto</strong> applies them only to content in a French locale (<code>fr_FR</code>, <code>fr_BE</code>, <code>fr_CA</code>, etc.); <strong>Custom</strong> lets you pick the locales."
+msgstr ""
+
+#: includes/admin.php:152
+msgid "Polylang and WPML are detected for each post; without them, the language of the site is used."
+msgstr ""
+
+#: includes/admin.php:186
+msgid "Source code (GitHub)"
+msgstr ""
+
+#: includes/admin.php:187
+msgid "WordPress.org page"
+msgstr ""
+
+#: includes/admin.php:188
+#: includes/admin.php:320
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin.php:189
+msgid "Support forum"
+msgstr ""
+
+#. translators: 1: version number, 2: author name linked to the author's WordPress.org profile
+#: includes/admin.php:194
+#, php-format
+msgid "Version %1$s by %2$s."
+msgstr ""
+
+#: includes/admin.php:196
+msgid "Buy me a coffee"
+msgstr ""
+
+#: includes/admin.php:198
+msgid "The official guide to the French typography rules used to translate WordPress: a reference to check your own texts."
+msgstr ""
+
+#: includes/admin.php:199
+msgid "Read the typography rules"
+msgstr ""
+
+#: includes/admin.php:201
+msgid "Translating WordPress, a plugin or a theme? SPTE checks these rules as you translate on translate.wordpress.org."
+msgstr ""
+
+#: includes/admin.php:202
+msgid "SPTE on GitHub"
+msgstr ""
+
+#: includes/admin.php:204
+msgid "Would you rather have the typography rules applied in your content itself?"
+msgstr ""
+
+#. translators: %s: "Consistency", linked to its page on WordPress.org
+#: includes/admin.php:207
+#, php-format
+msgid "I recommend %s, by Loïc Antignac: it fixes the typography as you type in the block editor, while French Typo works at display time without changing your content."
+msgstr ""
+
+#: includes/admin.php:211
+msgid "Consistency is active on this site."
+msgstr ""
+
+#: includes/admin.php:215
+msgid "Install Consistency"
+msgstr ""
+
+#: includes/admin.php:219
+msgid "About French Typo"
+msgstr ""
+
+#: includes/admin.php:220
+msgid "Companion plugin: Consistency"
+msgstr ""
+
+#: includes/admin.php:221
+msgid "French translation guide"
+msgstr ""
+
+#: includes/admin.php:222
+msgid "SPTE"
+msgstr ""
+
+#: includes/admin.php:268
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:305
+msgid "GitHub"
+msgstr ""
+
+#: includes/admin.php:310
+msgid "Support"
+msgstr ""
+
+#: includes/admin.php:315
+msgid "Donate"
+msgstr ""
+
+#: includes/admin.php:325
+msgid "Review French Typo on WordPress.org"
+msgstr ""
+
+#. translators: %s: list of punctuation characters, each in a code tag.
+#: includes/admin.php:363
+#, php-format
+msgid "A non-breaking space is added before %s, and inside « » quotation marks. Your stored content is never changed."
+msgstr ""
+
+#: includes/admin.php:370
+msgid "Non-breaking space style"
+msgstr ""
+
+#: includes/admin.php:374
+msgid "Disable"
+msgstr ""
+
+#: includes/admin.php:378
+msgid "Regular non-breaking space (U+00A0)"
+msgstr ""
+
+#: includes/admin.php:382
+msgid "Thin non-breaking space (U+202F)"
+msgstr ""
+
+#: includes/admin.php:387
+msgid "The regular space is used until you choose otherwise and save. The thin space may not display correctly with every font, browser and operating system."
+msgstr ""
+
+#: includes/admin.php:401
+#: includes/admin.php:770
+msgid "Characters and ordinals"
+msgstr ""
+
+#. translators: %1$s, %2$s, %3$s: the sequences (c), (r) and (tm) in code tags; %4$s, %5$s, %6$s: the symbols they become.
+#: includes/admin.php:409
+#, php-format
+msgid "Replace %1$s, %2$s and %3$s with %4$s, %5$s and %6$s"
+msgstr ""
+
+#. translators: %1$s, %2$s: examples of ordinal abbreviations, each in a code tag.
+#: includes/admin.php:426
+#, php-format
+msgid "Normalize French ordinal abbreviations (%1$s becomes %2$s)"
+msgstr ""
+
+#. translators: %s: example of an ordinal with its ending in superscript letters, in a code tag.
+#: includes/admin.php:439
+#, php-format
+msgid "Write the ending as superscript letters (%s)"
+msgstr ""
+
+#: includes/admin.php:448
+msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are. Superscript letters are plain text, so they work in titles and feeds, but some screen readers and fonts handle them poorly: untick it if that matters on your site."
+msgstr ""
+
+#: includes/admin.php:569
+#: includes/admin.php:775
+msgid "Where to apply"
+msgstr ""
+
+#: includes/admin.php:573
+msgid "Post and page titles"
+msgstr ""
+
+#: includes/admin.php:577
+msgid "Post and page content"
+msgstr ""
+
+#: includes/admin.php:581
+msgid "Excerpts"
+msgstr ""
+
+#: includes/admin.php:585
+msgid "Comment text and author names"
+msgstr ""
+
+#: includes/admin.php:590
+msgid "Widgets, menus, archives and the other areas are in the advanced options below."
+msgstr ""
+
+#: includes/admin.php:603
+msgid "Widgets (text widgets and widget titles)"
+msgstr ""
+
+#: includes/admin.php:604
+msgid "Menu items"
+msgstr ""
+
+#: includes/admin.php:605
+msgid "Archives (titles and descriptions)"
+msgstr ""
+
+#: includes/admin.php:606
+msgid "Taxonomies (categories, tags, custom taxonomies)"
+msgstr ""
+
+#: includes/admin.php:607
+msgid "User profiles (descriptions)"
+msgstr ""
+
+#: includes/admin.php:608
+msgid "Custom fields (ACF, Meta Box, etc.)"
+msgstr ""
+
+#: includes/admin.php:609
+msgid "RSS feeds"
+msgstr ""
+
+#: includes/admin.php:610
+msgid "REST API responses"
+msgstr ""
+
+#: includes/admin.php:611
+msgid "Breadcrumbs (Yoast, Rank Math, SEOPress)"
+msgstr ""
+
+#: includes/admin.php:616
+msgid "Show advanced options"
+msgstr ""
+
+#: includes/admin.php:620
+msgid "Other areas"
+msgstr ""
+
+#: includes/admin.php:631
+msgid "RSS feeds and REST API responses also need the matching area above (titles, content, excerpts or comments). Meta descriptions and social tags from Yoast SEO, Rank Math and SEOPress are processed automatically."
+msgstr ""
+
+#: includes/admin.php:634
+msgid "Excluded tags"
+msgstr ""
+
+#. translators: %s: list of tag names, each in a code tag.
+#: includes/admin.php:640
+#, php-format
+msgid "Always excluded: %s."
+msgstr ""
+
+#. translators: %1$s: tag name examples, each in a code tag; %2$s: filter name in a code tag.
+#: includes/admin.php:652
+#, php-format
+msgid "Tags to exclude as well, separated by commas, for example %1$s. The filter %2$s does the same in code."
+msgstr ""
+
+#: includes/admin.php:660
+msgid "Excluded blocks"
+msgstr ""
+
+#. translators: %1$s: block name examples, each in a code tag; %2$s: filter name in a code tag.
+#: includes/admin.php:667
+#, php-format
+msgid "Block names separated by commas, for example %1$s. The whole output of these blocks is left untouched. The filter %2$s does the same in code."
+msgstr ""
+
+#: includes/admin.php:675
+msgid "Using a table of contents block? Open the Help tab at the top right of the screen."
+msgstr ""
+
+#: includes/admin.php:692
+msgid "By default, French Typo is applied to every piece of content. Pick a restriction to only apply the rules to content in French. Polylang and WPML are detected automatically; otherwise the site locale is used."
+msgstr ""
+
+#: includes/admin.php:695
 msgid "Language restriction"
 msgstr ""
 
-#: french-typo.php:2045
-msgid "Restriction mode"
+#: includes/admin.php:699
+msgid "Disabled (apply to all content)"
 msgstr ""
 
-#: french-typo.php:2047
+#: includes/admin.php:703
+msgid "Auto (French content only: fr_FR, fr_BE, fr_CA, etc.)"
+msgstr ""
+
+#: includes/admin.php:707
+msgid "Custom (pick the locales below)"
+msgstr ""
+
+#: includes/admin.php:728
 msgid "Allowed locales"
 msgstr ""
 
-#. translators: %s is the version number
-#: french-typo.php:2061
-#, php-format
-msgid "Installed version: %s"
+#: includes/admin.php:739
+msgid "Only used when the restriction mode is set to \"Custom\". Selections outside this list are ignored on save."
+msgstr ""
+
+#: includes/admin.php:756
+msgid "French typography rules applied when your content is displayed. Your stored content is never rewritten."
+msgstr ""
+
+#: includes/admin.php:792
+msgid "Save changes"
 msgstr ""

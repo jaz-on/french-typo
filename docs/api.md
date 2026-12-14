@@ -1,10 +1,10 @@
-# Public API
+# API publique
 
-This document describes the public API of the French Typo plugin, available hooks for developers, and usage examples.
+Ce document décrit l’API publique de l’extension French Typo, les hooks disponibles pour les développeurs et des exemples d’utilisation.
 
-## Custom Hook: `french_typo_process_text`
+## Hook personnalisé : `french_typo_process_text`
 
-The plugin exposes a WordPress filter hook that allows developers to apply French typography rules to custom content.
+L’extension expose un filtre WordPress qui permet d’appliquer les règles de typographie française à un contenu personnalisé.
 
 ### Description
 
@@ -12,264 +12,210 @@ The plugin exposes a WordPress filter hook that allows developers to apply Frenc
 apply_filters( 'french_typo_process_text', $text );
 ```
 
-This hook allows processing any text with the French typography rules configured in the plugin.
+Ce hook traite n’importe quel texte avec les règles de typographie française configurées dans l’extension.
 
-### Parameters
+### Paramètres
 
-- **`$text`** (string) — The text to process
+- **`$text`** (string) : le texte à traiter
 
-### Return Value
+### Valeur de retour
 
-- **`string`** — The processed text with French typography rules applied
+- **`string`** : le texte traité, avec les règles de typographie française appliquées
 
-### Usage Examples
+### Exemples d’utilisation
 
-#### Example 1: Process Custom Text
+Traiter un champ personnalisé dans un gabarit :
 
 ```php
-// Text to process
-$my_text = "Hello: how are you? It's great!";
+$value = get_post_meta( $post_id, 'my_custom_field', true );
 
-// Apply French typography rules
-$processed_text = apply_filters( 'french_typo_process_text', $my_text );
-
-// Result: "Hello&#160;: how are you&#160;? It's great&#160;!"
-// (with non-breaking spaces before : ? !)
+echo wp_kses_post( apply_filters( 'french_typo_process_text', $value ) );
 ```
 
-#### Example 2: Process Custom Field
+Depuis une autre extension :
 
 ```php
-// Get a custom field
-$custom_value = get_post_meta( $post_id, 'my_custom_field', true );
-
-// Apply typography rules
-$processed_value = apply_filters( 'french_typo_process_text', $custom_value );
-
-// Display the result
-echo $processed_value;
-```
-
-#### Example 3: Process Content in Custom Template
-
-```php
-// In a theme template
-$custom_content = "My content: it's important!";
-
-// Apply typography rules
-$processed_content = apply_filters( 'french_typo_process_text', $custom_content );
-
-echo '<div class="my-content">' . wp_kses_post( $processed_content ) . '</div>';
-```
-
-#### Example 4: Process Multiple Texts in Loop
-
-```php
-$texts = array(
-    "First text: important!",
-    "Second text; also important?",
-    "Third text (c) with copyright"
-);
-
-foreach ( $texts as $text ) {
-    $processed_text = apply_filters( 'french_typo_process_text', $text );
-    echo '<p>' . esc_html( $processed_text ) . '</p>';
-}
-```
-
-### Integration with Other Plugins
-
-The `french_typo_process_text` hook can be used by other plugins to process their own content:
-
-```php
-// In another plugin
-add_filter( 'my_plugin_content', function( $content ) {
-    // Apply French typography rules
-    return apply_filters( 'french_typo_process_text', $content );
-}, 10, 1 );
-```
-
-## Filter: `french_typo_skip_tags`
-
-Tags whose content French Typo leaves untouched, in addition to the raw-text ones (`script`, `style`, `pre`, `code`, `textarea`). Same idea as WordPress's [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/). Nothing is excluded by default.
-
-```php
-$tags = apply_filters( 'french_typo_skip_tags', array() );
-```
-
-- **`$tags`** (string[]) — lowercase tag names, e.g. `array( 'h2', 'figcaption' )`. Names are lowercased and anything that is not a plain tag name is dropped.
-
-The filter runs while the content is processed (`the_content`, widgets, etc.), so a callback can use conditional tags such as `has_block()` or `is_singular()` to limit the exclusion to some contents.
-
-### Why it exists: table of contents blocks
-
-Some blocks anchor a heading by comparing its raw text, read from the stored content, with the text of the rendered `<h2>`. Non-breaking spaces make the two differ, so the heading gets no `id` and the table of contents link leads nowhere. The Kadence Blocks table of contents does this (its front-end script compares `encodeURIComponent()` of both texts, and already normalises curly quotes and dashes, but not non-breaking spaces). Leave headings alone on the contents that use that block:
-
-```php
-add_filter( 'french_typo_skip_tags', function ( $tags ) {
-	if ( has_block( 'kadence/tableofcontents' ) ) {
-		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
-	}
-	return $tags;
+add_filter( 'my_plugin_content', function ( $content ) {
+	return apply_filters( 'french_typo_process_text', $content );
 } );
 ```
 
-Headings of those contents lose their non-breaking spaces; the others keep them. The cleaner fix belongs to the other plugin, which should ignore non-breaking spaces in its comparison.
+Le texte renvoyé contient des espaces insécables littérales (U+00A0 ou U+202F selon le réglage), et non des entités HTML. Tant que le réglage des espaces insécables n’est pas choisi dans [Configuration](configuration.md#espaces-insécables), seuls les caractères spéciaux et les ordinaux sont traités.
 
-## WordPress Filters Used by the Plugin
+## Filtre `french_typo_excluded_tags`
 
-The plugin integrates with WordPress using many native filters. Here is the complete list of filters used:
+Balises dont French Typo laisse le contenu intact, en plus de celles à texte brut (`script`, `style`, `pre`, `code`, `textarea`). Même principe que [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/) de WordPress. Rien n’est exclu par défaut. Le champ « Balises exclues » des options avancées alimente la même liste : le filtre reçoit les balises saisies à cet endroit et peut en ajouter.
 
-### Main Content
+```php
+$tags = apply_filters( 'french_typo_excluded_tags', array() );
+```
 
-- `the_title` — Post and page titles
-- `the_content` — Post and page content
-- `the_excerpt` — Excerpts
+- **`$tags`** (string[]) : noms de balises en minuscules, par exemple `array( 'h2', 'figcaption' )`, en commençant par les balises saisies dans les réglages. Les noms sont mis en minuscules et tout ce qui n’est pas un simple nom de balise est écarté.
 
-### Widgets and Menus
+Le filtre s’exécute pendant le traitement du contenu (`the_content`, widgets, etc.) : une fonction de rappel peut donc utiliser des balises conditionnelles comme `has_block()` ou `is_singular()` pour limiter l’exclusion à certains contenus.
 
-- `widget_text` — Legacy text widget content
-- `widget_text_content` — Text widget content (modern path)
-- `widget_block_content` — Block-based widget content
-- `widget_title` — Legacy widget titles
-- `widget_text_title` — Text widget titles
-- `widget_block_title` — Block-based widget titles
-- `wp_nav_menu_items` — Navigation menu items
+### Pourquoi il existe
 
-All of the above widget hooks share the same `apply_to_widgets` flag in `french_typo_replace_wrapper()`.
+Certains blocs de table des matières, comme celui de Kadence Blocks, comparent le texte brut d’un titre avec le texte rendu, et les espaces insécables font échouer cette comparaison. L’explication et le code à copier sont dans [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
+
+## Filtre `french_typo_excluded_blocks`
+
+Blocs dont French Typo laisse toute la sortie intacte. Rien n’est exclu par défaut. Le champ « Blocs exclus » des options avancées alimente la même liste.
+
+```php
+$blocks = apply_filters( 'french_typo_excluded_blocks', array() );
+```
+
+- **`$blocks`** (string[]) : noms de blocs comme `core/code` ou `kadence/tableofcontents`, en commençant par les blocs saisis dans les réglages. Tout ce qui n’est pas un nom de bloc de la forme `namespace/name` est écarté.
+
+La liste est calculée une seule fois par requête, puis lue pour chaque bloc rendu : elle ne doit donc pas dépendre de l’article courant. French Typo entoure la sortie d’un bloc exclu de deux marqueurs de commentaire HTML (`<!--french-typo-skip-->` et `<!--/french-typo-skip-->`) pendant le rendu du contenu, et les retire lorsqu’il traite le texte (`french_typo_replace()`, ou `french_typo_strip_skip_markers()` en fin de `the_content` et de `widget_block_content` quand la typographie est désactivée ou limitée par la langue pour ce contenu).
+
+Pour une table des matières qui compare le texte des titres, excluez les titres (`core/heading` ici), pas le bloc de table des matières : voir [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
+
+## Filtres WordPress utilisés par l’extension
+
+L’extension s’intègre à WordPress grâce à de nombreux filtres natifs. Voici la liste complète des filtres utilisés :
+
+### Contenu principal
+
+- `the_title` : titres des articles et des pages
+- `the_content` : contenu des articles et des pages
+- `the_excerpt` : extraits
+
+### Widgets et menus
+
+- `widget_text` : contenu des widgets texte (ancien)
+- `widget_text_content` : contenu des widgets texte (chemin moderne)
+- `widget_block_content` : contenu des widgets en blocs
+- `widget_title` : titres des widgets (ancien)
+- `widget_text_title` : titres des widgets texte
+- `widget_block_title` : titres des widgets en blocs
+- `wp_nav_menu_items` : éléments des menus de navigation
+
+Tous les hooks de widgets ci-dessus partagent le même réglage `apply_to_widgets` dans `french_typo_replace_wrapper()`.
 
 ### Taxonomies
 
-- `term_description` — Taxonomy term descriptions
-- `single_term_title` — Taxonomy term title
-- `single_cat_title` — Category title
-- `single_tag_title` — Tag title
-- `single_post_type_archive_title` — Post type archive title
+- `term_description` : descriptions des termes
+- `single_term_title` : titre d’un terme
+- `single_cat_title` : titre d’une catégorie
+- `single_tag_title` : titre d’une étiquette
+- `single_post_type_archive_title` : titre d’une archive de type de contenu
 
 ### Archives
 
-- `get_the_archive_title` — Archive title
-- `get_the_archive_description` — Archive description
+- `get_the_archive_title` : titre d’archive
+- `get_the_archive_description` : description d’archive
 
-### Comments
+### Commentaires
 
-- `comment_text` — Comment text
-- `get_comment_author` — Comment author name
+- `comment_text` : texte du commentaire
+- `get_comment_author` : nom de l’auteur du commentaire
 
 ### RSS
 
-- `the_title_rss` — Title in RSS feeds (checks both `apply_to_rss` and `apply_to_titles`)
-- `the_content_feed` — Content in RSS feeds (checks both `apply_to_rss` and `apply_to_content`)
-- `the_excerpt_rss` — Excerpt in RSS feeds (checks both `apply_to_rss` and `apply_to_excerpts`)
-- `comment_text_rss` — Comment text in RSS feeds (checks both `apply_to_rss` and `apply_to_comments`)
+- `the_title_rss` : titre dans les flux RSS (vérifie `apply_to_rss` et `apply_to_titles`)
+- `the_content_feed` : contenu dans les flux RSS (vérifie `apply_to_rss` et `apply_to_content`)
+- `the_excerpt_rss` : extrait dans les flux RSS (vérifie `apply_to_rss` et `apply_to_excerpts`)
+- `comment_text_rss` : texte des commentaires dans les flux RSS (vérifie `apply_to_rss` et `apply_to_comments`)
 
-**Note**: RSS functions require both the RSS option and the specific content type option to be enabled.
+**Remarque** : les fonctions RSS exigent que l’option RSS et l’option du type de contenu concerné soient toutes deux activées.
 
-### REST API
+### API REST
 
-`title.rendered`, `content.rendered` and `excerpt.rendered` are built by WordPress with `the_title`, `the_content` and `the_excerpt`, so the filters above already process them. Since 1.3.0 there is no second pass on `rest_prepare_*`, and the **REST API responses** setting switches those three filters off for REST requests (`REST_REQUEST`). The fields follow the usual content switches (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
+`title.rendered`, `content.rendered` et `excerpt.rendered` sont construits par WordPress avec `the_title`, `the_content` et `the_excerpt` : les filtres ci-dessus les traitent donc déjà. Depuis la 1.3.0, il n’y a plus de second passage sur `rest_prepare_*`, et le réglage **Réponses de l’API REST** désactive ces trois filtres pour les requêtes REST (`REST_REQUEST`, via `french_typo_rest_output_is_off()`). Les champs suivent les interrupteurs de contenu habituels (`apply_to_titles`, `apply_to_content`, `apply_to_excerpts`).
 
-### User Profiles
+### Profils utilisateurs
 
-- `get_user_metadata` — User meta (only processes the `description` meta key, never in the admin, and is the single biography path; uses a remove/add filter guard to avoid recursion)
+- `get_user_metadata` : métadonnées utilisateur (ne traite que la clé `description`, jamais dans l’administration, et c’est l’unique chemin de la biographie ; une garde par retrait puis rajout du filtre évite la récursion)
 
 ### Advanced Custom Fields (ACF)
 
-If ACF is installed, the plugin uses:
+Si ACF est installé, l’extension utilise :
 
-- `acf/format_value/type=text` — ACF text fields
-- `acf/format_value/type=textarea` — ACF textarea fields
-- `acf/format_value/type=wysiwyg` — ACF WYSIWYG fields
+- `acf/format_value/type=text` : champs texte ACF
+- `acf/format_value/type=textarea` : champs zone de texte ACF
+- `acf/format_value/type=wysiwyg` : champs WYSIWYG ACF
 
 ### Meta Box
 
-If Meta Box is installed, the plugin uses:
+Si Meta Box est installé, l’extension utilise :
 
-- `rwmb_the_value` — Meta Box values
+- `rwmb_the_value` : valeurs Meta Box
 
 ### Yoast SEO
 
-If Yoast SEO is installed, the plugin uses:
+Si Yoast SEO est installé, l’extension utilise :
 
-- `wpseo_breadcrumb_links` — Breadcrumb links
-- `wpseo_metadesc` — Meta description
-- `wpseo_title` — SEO title
-- `wpseo_opengraph_title` — Open Graph title
-- `wpseo_opengraph_desc` — Open Graph description
-- `wpseo_twitter_title` — Twitter Card title
-- `wpseo_twitter_description` — Twitter Card description
+- `wpseo_breadcrumb_links` : liens du fil d’Ariane
+- `wpseo_metadesc` : méta-description
+- `wpseo_title` : titre SEO
+- `wpseo_opengraph_title` : titre Open Graph
+- `wpseo_opengraph_desc` : description Open Graph
+- `wpseo_twitter_title` : titre Twitter Card
+- `wpseo_twitter_description` : description Twitter Card
 
 ### Rank Math
 
-If Rank Math is installed, the plugin uses:
+Si Rank Math est installé, l’extension utilise :
 
-- `rank_math/frontend/breadcrumb/items` — Breadcrumb items
-- `rank_math/frontend/title` — SEO title
-- `rank_math/frontend/description` — SEO description
-- `rank_math/opengraph/title` — Open Graph title
-- `rank_math/opengraph/description` — Open Graph description
-- `rank_math/twitter/title` — Twitter Card title
-- `rank_math/twitter/description` — Twitter Card description
+- `rank_math/frontend/breadcrumb/items` : éléments du fil d’Ariane
+- `rank_math/frontend/title` : titre SEO
+- `rank_math/frontend/description` : description SEO
+- `rank_math/opengraph/title` : titre Open Graph
+- `rank_math/opengraph/description` : description Open Graph
+- `rank_math/twitter/title` : titre Twitter Card
+- `rank_math/twitter/description` : description Twitter Card
 
 ### SEOPress
 
-If SEOPress is installed, the plugin uses:
+Si SEOPress est installé, l’extension utilise :
 
-- `seopress_breadcrumbs_items` — Breadcrumb items
-- `seopress_titles_title` — SEO title
-- `seopress_titles_desc` — SEO description
-- `seopress_social_og_title` — Open Graph title
-- `seopress_social_og_desc` — Open Graph description
-- `seopress_social_twitter_title` — Twitter Card title
-- `seopress_social_twitter_desc` — Twitter Card description
+- `seopress_breadcrumbs_items` : éléments du fil d’Ariane
+- `seopress_titles_title` : titre SEO
+- `seopress_titles_desc` : description SEO
+- `seopress_social_og_title` : titre Open Graph
+- `seopress_social_og_desc` : description Open Graph
+- `seopress_social_twitter_title` : titre Twitter Card
+- `seopress_social_twitter_desc` : description Twitter Card
 
-**SEO plugins (breadcrumb vs meta):** Breadcrumb filters run through `french_typo_breadcrumbs()`, which honors **`apply_to_breadcrumbs`**. Title, meta description, Open Graph, and Twitter filters listed above call **`french_typo_replace()` directly**—they still respect your narrow-space and special-character settings, but they **do not** use `french_typo_replace_wrapper()`, so they are **not** tied to `apply_to_titles` / `apply_to_content` the way `the_title` and `the_content` are.
+**Extensions SEO (fil d’Ariane et métadonnées) :** les filtres du fil d’Ariane passent par `french_typo_breadcrumbs()`, qui respecte **`apply_to_breadcrumbs`**. Les filtres de titre, de méta-description, d’Open Graph et de Twitter listés plus haut appellent **`french_typo_replace()` directement** : ils respectent toujours vos réglages d’espace fine et de caractères spéciaux, mais ils **n’utilisent pas** `french_typo_replace_wrapper()` et ne sont donc **pas** liés à `apply_to_titles` / `apply_to_content` comme le sont `the_title` et `the_content`.
 
-## Advanced Use Cases
+### Hooks internes des blocs exclus
 
-### Disable Processing for Specific Content
+- `render_block` (priorité 10) : `french_typo_render_block()` entoure la sortie des blocs exclus de marqueurs.
+- `the_content` et `widget_block_content` (priorité 9999) : `french_typo_strip_skip_markers()` retire les marqueurs restants.
 
-If you want to disable typography processing for specific content, you can use a custom filter:
+## Cas d’usage avancés
 
-```php
-// Disable processing for a specific post
-add_filter( 'french_typo_process_text', function( $text ) {
-    if ( is_single( 123 ) ) { // Post ID
-        return $text; // Return untreated text
-    }
-    return $text; // Otherwise, let the plugin process
-}, 5 ); // Priority 5 to execute before the plugin (priority 10)
-```
+### Désactiver le traitement pour un contenu précis
 
-### Add Custom Typography Rules
-
-You can add your own rules by filtering the text after the plugin's processing:
+Retirez les filtres d’affichage avant le rendu de ce contenu :
 
 ```php
-// Add a custom rule
-add_filter( 'french_typo_process_text', function( $text ) {
-    // Replace "etc." with "etc."
-    $text = str_replace( 'etc.', 'etc.', $text );
-    return $text;
-}, 20 ); // Priority 20 to execute after the plugin
-```
-
-### Process AJAX Content
-
-```php
-// In an AJAX request
-add_action( 'wp_ajax_my_action', function() {
-    $content = $_POST['content'];
-    
-    // Apply typography rules
-    $processed_content = apply_filters( 'french_typo_process_text', $content );
-    
-    wp_send_json_success( array(
-        'content' => $processed_content
-    ) );
+add_action( 'template_redirect', function () {
+	if ( is_single( 123 ) ) { // ID de l’article.
+		remove_filter( 'the_title', 'french_typo_replace_wrapper' );
+		remove_filter( 'the_content', 'french_typo_replace_wrapper' );
+	}
 } );
 ```
 
-## Where to look in code
+Pour limiter l’exclusion à des balises ou à des blocs plutôt qu’à tout le contenu, utilisez les filtres `french_typo_excluded_tags` et `french_typo_excluded_blocks` décrits plus haut.
 
-Registration lives in `french_typo_hooks()`; typography logic in `french_typo_replace()`; the public filter is `french_typo_process_text` in [`french-typo.php`](../french-typo.php). Prefer function names over line numbers so docs stay accurate.
+### Traiter du contenu dans une requête AJAX
+
+Passez par `french_typo_process_text` comme pour n’importe quel texte, en vérifiant le nonce et en nettoyant l’entrée selon les [règles de sécurité de WordPress](https://developer.wordpress.org/apis/security/) :
+
+```php
+add_action( 'wp_ajax_my_action', function () {
+	check_ajax_referer( 'my_action' );
+	$content = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
+
+	wp_send_json_success( array(
+		'content' => apply_filters( 'french_typo_process_text', $content ),
+	) );
+} );
+```
+
+Le code se lit à partir de `french_typo_hooks()` : voir [Architecture](dev/architecture.md#où-regarder-dans-le-code).
