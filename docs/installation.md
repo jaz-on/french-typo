@@ -1,129 +1,130 @@
-# Installation Guide
+# Guide d’installation
 
-This guide explains how to install the French Typo plugin on your WordPress site.
+Ce guide explique comment installer l’extension French Typo sur votre site WordPress.
 
-## Prerequisites
+## Prérequis
 
-Before installing the plugin, ensure your environment meets the following requirements:
+Avant d’installer l’extension, assurez-vous que votre environnement respecte les exigences suivantes :
 
-- **WordPress**: version 6.0 or higher (matches the plugin header)
-- **PHP**: version 7.4 or higher (matches the plugin header)
-- **MySQL/MariaDB**: version 5.6 or higher (or equivalent)
+- **WordPress** : version 6.0 ou supérieure (conforme à l’en-tête de l’extension)
+- **PHP** : version 7.4 ou supérieure (conforme à l’en-tête de l’extension)
+- **MySQL/MariaDB** : version 5.6 ou supérieure (ou équivalent)
 
-For local development or CI, the repository often uses PHP 8.3 (see `.github/workflows/ci.yml`); that is a toolchain choice, not the minimum required to run the plugin on a site.
+Pour le développement local ou l’intégration continue, le dépôt utilise souvent PHP 8.3 (voir `.github/workflows/ci.yml`) : c’est un choix d’outillage, pas le minimum requis pour faire tourner l’extension sur un site.
 
-## Installation Methods
+## Méthodes d’installation
 
-### Method 1: Installation via WordPress Interface (Recommended)
+### Méthode 1 : installation depuis l’interface WordPress (recommandée)
 
-If the plugin is available in the WordPress.org repository:
+Si l’extension est disponible dans le répertoire WordPress.org :
 
-1. Log in to WordPress administration
-2. Go to **Plugins > Add New**
-3. Search for "French Typo" or "Typographie française"
-4. Click **Install Now**
-5. Click **Activate**
+1. Connectez-vous à l’administration de WordPress
+2. Allez dans **Extensions > Ajouter**
+3. Recherchez « French Typo » ou « Typographie française »
+4. Cliquez sur **Installer maintenant**
+5. Cliquez sur **Activer**
 
-### Method 2: Manual Installation via ZIP
+### Méthode 2 : installation manuelle par fichier ZIP
 
-1. **Download** the latest version of the plugin from GitHub or WordPress.org
-2. **Extract** the ZIP file
-3. **Upload** the `french-typo` folder to `/wp-content/plugins/` on your WordPress site
-4. **Activate** the plugin from **Plugins > Installed Plugins**
+1. **Téléchargez** la dernière version de l’extension depuis GitHub ou WordPress.org
+2. **Décompressez** le fichier ZIP
+3. **Envoyez** le dossier `french-typo` dans `/wp-content/plugins/` sur votre site WordPress
+4. **Activez** l’extension depuis **Extensions > Extensions installées**
 
-### Method 3: Installation via Git (for Developers)
+### Méthode 3 : installation via Git (pour les développeurs)
 
-If you use Git Updater or want to install from GitHub:
+Si vous utilisez Git Updater ou souhaitez installer depuis GitHub :
 
-1. **Clone** the repository into `/wp-content/plugins/`:
+1. **Clonez** le dépôt dans `/wp-content/plugins/` :
    ```bash
    cd /wp-content/plugins/
    git clone https://github.com/jaz-on/french-typo.git
    ```
 
-2. **Activate** the plugin from **Plugins > Installed Plugins**
+2. **Activez** l’extension depuis **Extensions > Extensions installées**
 
-### Method 4: Installation as MU-Plugin
+### Méthode 4 : installation comme MU-plugin
 
-To make the plugin mandatory on your site (Must-Use plugin):
+Pour rendre l’extension obligatoire sur votre site (extension Must-Use) :
 
-1. **Copy** the `french-typo.php` file and the `includes` folder to `/wp-content/mu-plugins/`
-2. The plugin will be automatically activated (no need to activate manually)
-3. **Note**: MU-plugins cannot be deactivated from the WordPress interface
+1. **Copiez** le fichier `french-typo.php` et le dossier `includes` dans `/wp-content/mu-plugins/`
+2. L’extension est activée automatiquement (pas besoin de l’activer à la main)
+3. **Remarque** : les MU-plugins ne peuvent pas être désactivés depuis l’interface WordPress
 
-> **Note**: A MU-plugin is loaded from the `mu-plugins` folder itself, not from sub-folders, so create a one-line loader file there that requires `french-typo/french-typo.php`, and keep the whole plugin folder (`french-typo.php`, `includes/`, `admin.css`) next to it.
+> **Remarque** : un MU-plugin est chargé depuis le dossier `mu-plugins` lui-même, pas depuis ses sous-dossiers. Créez donc dans ce dossier un fichier de chargement d’une ligne qui fait un `require` de `french-typo/french-typo.php`, et gardez le dossier complet de l’extension (`french-typo.php`, `includes/`, `admin.css`) à côté.
 
-## Git Updater Compatibility
+## Compatibilité avec Git Updater
 
-The plugin is compatible with [Git Updater](https://github.com/afragen/git-updater), which allows automatic updates from GitHub.
+L’extension est compatible avec [Git Updater](https://github.com/afragen/git-updater), qui permet les mises à jour automatiques depuis GitHub.
 
-### Git Updater Configuration
+### Configuration de Git Updater
 
-1. Install the Git Updater plugin
-2. The French Typo plugin will be automatically detected
-3. Updates will be available from **Plugins > Updates**
+1. Installez l’extension Git Updater
+2. L’extension French Typo sera détectée automatiquement
+3. Les mises à jour seront proposées dans **Extensions > Mises à jour**
 
-The necessary information is already present in the plugin header:
+Les informations nécessaires figurent déjà dans l’en-tête de l’extension :
 - `GitHub Plugin URI: jaz-on/french-typo`
 - `GitHub Branch: main`
 - `Primary Branch: main`
 
-## Plugin Activation
+## Activation de l’extension
 
-After installation:
+Après l’installation :
 
-1. Go to **Plugins > Installed Plugins**
-2. Find "French Typo" in the list
-3. Click **Activate**
+1. Allez dans **Extensions > Extensions installées**
+2. Repérez « French Typo » dans la liste
+3. Cliquez sur **Activer**
 
-Once activated, the plugin immediately starts applying French typography rules to your content.
+Une fois activée, l’extension commence immédiatement à appliquer les règles typographiques françaises à votre contenu.
 
-## Initial Configuration
+## Configuration initiale
 
-After activation, it is recommended to configure the plugin:
+Après l’activation, il est recommandé de configurer l’extension :
 
-1. Go to **Settings > French Typo**
-2. Configure your preferences:
-   - Non-breaking space type (regular or thin)
-   - Special characters activation
-   - Content areas to process
-3. Click **Save Changes**
+1. Allez dans **Réglages > French Typo**
+2. Configurez vos préférences :
+   - Type d’espace insécable (classique ou fine)
+   - Activation des caractères spéciaux
+   - Activation des abréviations ordinales et de leur écriture en lettres en exposant
+   - Zones de contenu à traiter
+3. Cliquez sur **Enregistrer les modifications**
 
-Until you save settings once, the plugin merges **default options**: special-character replacement and most content areas are on, but **non-breaking spaces stay off** until you choose “regular” or “thin” under Non-breaking spaces. After the first save, stored values apply.
+Tant que vous n’avez pas enregistré les réglages une première fois, l’extension fusionne les **options par défaut** : le remplacement des caractères spéciaux, les abréviations ordinales (avec leurs lettres en exposant) et la plupart des zones de contenu sont activés, mais **les espaces insécables restent désactivés** jusqu’à ce que vous choisissiez « classique » ou « fine » sous Espaces insécables. Après le premier enregistrement, ce sont les valeurs enregistrées qui s’appliquent.
 
-## Installation Verification
+## Vérification de l’installation
 
-To verify that the plugin works correctly:
+Pour vérifier que l’extension fonctionne correctement :
 
-1. In **Settings > French Typo**, enable non-breaking spaces (regular or thin) and save if you want punctuation spacing; otherwise skip step 4 for spacing.
-2. **Create or edit** a post/page with text containing French punctuation marks (`:`, `;`, `!`, `?`, etc.)
-3. **View** the post/page on the front-end
-4. **Verify** non-breaking spaces before punctuation if that option is on
-5. **Test** special characters: `(c)` should become `©` and `(r)` should become `®`
+1. Dans **Réglages > French Typo**, activez les espaces insécables (classiques ou fines) et enregistrez si vous voulez l’espacement de la ponctuation ; sinon, ignorez l’étape 4 pour l’espacement.
+2. **Créez ou modifiez** un article ou une page contenant du texte avec des signes de ponctuation français (`:`, `;`, `!`, `?`, etc.)
+3. **Affichez** l’article ou la page sur le site public
+4. **Vérifiez** la présence des espaces insécables avant la ponctuation si cette option est activée
+5. **Testez** les caractères spéciaux : `(c)` doit devenir `©` et `(r)` doit devenir `®`
 
-## Uninstallation
+## Désinstallation
 
-To uninstall the plugin:
+Pour désinstaller l’extension :
 
-1. Go to **Plugins > Installed Plugins**
-2. Find "French Typo"
-3. Click **Deactivate** (optional, for testing)
-4. Click **Delete** to completely remove the plugin
+1. Allez dans **Extensions > Extensions installées**
+2. Repérez « French Typo »
+3. Cliquez sur **Désactiver** (facultatif, pour tester)
+4. Cliquez sur **Supprimer** pour retirer complètement l’extension
 
-> **Note**: Uninstalling the plugin does not modify your existing content. The plugin applies typography rules on-the-fly when content is displayed, without modifying content in the database.
+> **Remarque** : désinstaller l’extension ne modifie pas votre contenu existant. L’extension applique les règles typographiques à la volée à l’affichage du contenu, sans modifier le contenu dans la base de données.
 
-## Support
+## Assistance
 
-If you encounter problems during installation:
+Si vous rencontrez des problèmes pendant l’installation :
 
-1. Verify that your environment meets the prerequisites
-2. Consult the [FAQ](faq.md) for common issues
-3. Create an [issue on GitHub](https://github.com/jaz-on/french-typo/issues) if the problem persists
+1. Vérifiez que votre environnement respecte les prérequis
+2. Consultez la [FAQ](faq.md) pour les problèmes courants
+3. Créez une [issue sur GitHub](https://github.com/jaz-on/french-typo/issues) si le problème persiste
 
-## Next Steps
+## Étapes suivantes
 
-Once the plugin is installed and activated:
+Une fois l’extension installée et activée :
 
-- Consult the [Configuration Guide](configuration.md) to customize settings
-- Read the [FAQ](faq.md) for frequently asked questions
-- Explore the [Developer Documentation](../README.md) if you want to contribute
+- Consultez le [guide de configuration](configuration.md) pour personnaliser les réglages
+- Lisez la [FAQ](faq.md) pour les questions fréquentes
+- Explorez la [documentation pour les développeurs](../README.md) si vous souhaitez contribuer

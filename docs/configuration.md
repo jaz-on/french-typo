@@ -1,260 +1,301 @@
-# Configuration Guide
+# Guide de configuration
 
-This guide explains how to configure the French Typo plugin according to your needs.
+Ce guide explique comment régler l’extension French Typo selon vos besoins.
 
-## Accessing the Settings Page
+## Accéder à la page de réglages
 
-To access the plugin settings page:
+Pour ouvrir la page de réglages de l’extension :
 
-1. Log in to WordPress administration
-2. Go to **Settings > French Typo**
-3. You can also click **Settings** in the plugins list
+1. Connectez-vous à l’administration de WordPress
+2. Allez dans **Réglages > French Typo**
+3. Vous pouvez aussi cliquer sur **Réglages** dans la liste des extensions
 
-## Configuration Options
+## Options de configuration
 
-### Non-breaking Spaces
+### Espaces insécables
 
-Non-breaking spaces prevent line breaks before French punctuation marks.
+Les espaces insécables empêchent un retour à la ligne avant les signes de ponctuation français.
 
-#### Available Options
+#### Options disponibles
 
-- **Disabled** — No non-breaking space is added
-- **Regular non-breaking spaces** — Uses the U+00A0 character (`&nbsp;`)
-- **Thin non-breaking spaces** — Uses the U+202F character (`&#8239;`, narrower space)
+- **Désactivées** : aucune espace insécable n’est ajoutée
+- **Espaces insécables classiques** : utilise le caractère U+00A0 (celui que HTML note `&nbsp;`)
+- **Espaces fines insécables** : utilise le caractère U+202F (une espace plus étroite)
 
-Since 1.3.0 the plugin writes the characters themselves, not HTML entities, so that titles keep working in JSON-LD, `rawurlencode()` links and other plain-text uses.
+Depuis la version 1.3.0, l’extension écrit les caractères eux-mêmes (U+00A0, U+202F, ©, ®, ™) et non des entités HTML, afin que les titres continuent de fonctionner dans le JSON-LD, les liens passés par `rawurlencode()` et les autres usages en texte brut.
 
-#### Affected Punctuation Marks
+#### Signes de ponctuation concernés
 
-Non-breaking spaces are added before:
-- `;` (semicolon)
-- `:` (colon)
-- `!` (exclamation mark)
-- `?` (question mark)
-- `%` (percentage)
-- `»` (closing French quotation mark)
+Une espace insécable est ajoutée avant :
+- `;` (point-virgule)
+- `:` (deux-points)
+- `!` (point d’exclamation)
+- `?` (point d’interrogation)
+- `%` (pourcentage)
+- `»` (guillemet français fermant)
 
-And after:
-- `«` (opening French quotation mark)
+Et après :
+- `«` (guillemet français ouvrant)
 
-#### Raw HTML / code regions
+#### Zones HTML brutes et code
 
-Narrow **non-breaking spaces** are **not** inserted inside raw markup: `<script>`, `<style>`, nested `<pre>` / `<code>`, and `<textarea>` (stack-safe for nesting). The same applies to **special character** replacements (`(c)`, `(r)`, `(tm)`). Gutenberg **Verse** (`<pre class="… wp-block-verse …">`) is still typographed **unless** `wp-block-code` is also on the same `<pre>`.
+Les **espaces insécables** ne sont **pas** insérées dans le balisage brut : `<script>`, `<style>`, `<pre>` / `<code>` imbriqués et `<textarea>` (l’imbrication est gérée correctement). Il en va de même pour les remplacements de **caractères spéciaux** (`(c)`, `(r)`, `(tm)`). Le bloc **Vers** de Gutenberg (`<pre class="… wp-block-verse …">`) reste typographié, **sauf** si `wp-block-code` figure aussi sur le même `<pre>`.
 
-#### Recommendation
+#### Recommandation
 
-- **Regular non-breaking spaces**: Recommended for most sites, better compatibility
-- **Thin non-breaking spaces**: More aesthetic but may not display correctly depending on the font, browser, and operating system
+- **Espaces insécables classiques** : recommandées pour la plupart des sites, meilleure compatibilité
+- **Espaces fines insécables** : plus esthétiques, mais l’affichage peut varier selon la police, le navigateur et le système d’exploitation
 
-### Special Characters
+### Caractères spéciaux
 
-The plugin can automatically replace certain characters:
+L’extension peut remplacer automatiquement certains caractères :
 
 - `(c)` → `©` (copyright)
-- `(r)` → `®` (registered trademark)
-- `(tm)` / `(TM)` → `™` (trademark)
+- `(r)` → `®` (marque déposée)
+- `(tm)` / `(TM)` → `™` (marque)
 
-#### Available Options
+#### Options disponibles
 
-- **Enabled** — Special characters are automatically replaced
-- **Disabled** — No replacement is performed
+- **Activés** : les caractères spéciaux sont remplacés automatiquement
+- **Désactivés** : aucun remplacement n’est effectué
 
-### Ordinal Abbreviations
+### Abréviations ordinales
 
-When **Normalize French ordinal abbreviations** is enabled (default for sites that have never saved this checkbox), the plugin adjusts common French ordinal forms in running text—for example `1ère` → `1re`, `3ème` → `3e`, and hyphenated patterns like `n-ième` / `x-ième` (ASCII hyphen, non-breaking hyphen, or en dash) → `nième` / `xième`. English ordinals (`1st`, `2nd`) and non-standard `1ème` are not changed.
+Deux cases se trouvent dans le panneau **Caractères et ordinaux**, et **toutes deux sont cochées par défaut** : **Normaliser les abréviations ordinales françaises** et, depuis la version 1.3.0, **Écrire la terminaison en lettres en exposant**.
 
-With **Write the ending as superscript letters** ticked (default, like the other rules; untick it to keep plain letters), the ending is written with Unicode modifier letters instead: `1ère` → `1ʳᵉ`, `3ème` → `3ᵉ`, `n-ième` → `nⁱᵉᵐᵉ`. They are plain text, so they are safe in titles, HTML attributes, feeds and the REST API, which a `<sup>` tag would not be. The trade-offs are why it is optional: some screen readers read these letters as "modifier letter small r", a font without them falls back to another one, and a text search for `1re` no longer matches. Forms typed directly get the same ending (`1er` → `1ᵉʳ`, `1re` → `1ʳᵉ`, `1res`, `2e` to `999e`, `3es`, `nième`). Left alone: `1e` (as in `1e5`), a number followed by another digit, a letter or a sign and a digit (`5e-3`, `3e4`), identifiers such as `#2e2e2e` or `0x4e`, and anything above `999e`.
+Avec **Normaliser les abréviations ordinales françaises**, l’extension corrige les formes ordinales courantes dans le texte courant : `1ère` → `1re`, `3ème` → `3e`, et les formes à trait d’union `n-ième` / `x-ième` (trait d’union ASCII, trait d’union insécable ou demi-cadratin) → `nième` / `xième`.
 
-The same raw-markup rules as narrow spaces and special characters apply: nothing runs inside `<script>`, `<style>`, nested `<pre>` / `<code>`, or `<textarea>` (stack-aware). Gutenberg Verse behaves like other prose unless it is also a Code block.
+Avec **Écrire la terminaison en lettres en exposant**, la terminaison est écrite avec des lettres modificatrices Unicode : `1ère` → `1ʳᵉ`, `3ème` → `3ᵉ`, `n-ième` → `nⁱᵉᵐᵉ`. Ce sont des caractères de texte brut, qui passent donc sans risque dans les titres, les attributs HTML, les flux et l’API REST, ce qu’une balise `<sup>` ne permettrait pas. Les formes saisies directement reçoivent la même terminaison : `1er` → `1ᵉʳ`, `1re` → `1ʳᵉ`, ainsi que `1res`, `2e` à `999e`, `3es` et `nième`.
 
-Turn this off if you want displayed text to keep spellings such as `3ème`.
+Pour garder des lettres ordinaires, **décochez** « Écrire la terminaison en lettres en exposant » et enregistrez. Les abréviations restent alors normalisées (`1re`, `3e`), mais sans exposant. Décochez aussi **Normaliser les abréviations ordinales françaises** pour que l’affichage conserve des graphies comme `3ème`.
 
-### Content Areas
+Cette option reste décochable, car elle a des limites :
 
-The plugin can process different areas of your WordPress site. You can enable or disable each area individually.
+- Certains lecteurs d’écran lisent ces lettres comme « lettre modificatrice minuscule r » plutôt que comme « première ».
+- Une police qui ne contient pas ces caractères les remplace par ceux d’une autre police, d’où un rendu parfois irrégulier.
+- Une recherche de texte sur `1re` ne trouve plus `1ʳᵉ`.
 
-In **Settings > French Typo**, **Posts and pages** controls only **post and page titles** and **main content**. **Excerpts** and all other areas are under **Advanced options**.
+Ce qui est laissé tel quel :
 
-#### Available Areas
+- `1e` seul (comme dans `1e5`) et tout nombre suivi d’un autre chiffre, d’une lettre ou d’un signe puis d’un chiffre (`5e-3`, `3e4`) ;
+- les identifiants comme `#2e2e2e` ou `0x4e` ;
+- tout ce qui dépasse `999e` ;
+- les ordinaux anglais (`1st`, `2nd`) ;
+- le `1ème` non standard : il n’est pas converti en `1re`.
 
-**Posts and pages (settings screen):**
-- **Titles** — Post and page titles
-- **Content** — Post and page content
+Les mêmes règles de balisage brut que pour les espaces insécables et les caractères spéciaux s’appliquent : rien n’est modifié dans `<script>`, `<style>`, `<pre>` / `<code>` imbriqués ni `<textarea>`. Le bloc Vers de Gutenberg se comporte comme le texte courant, sauf s’il est aussi un bloc Code.
 
-**Advanced options — main content-related:**
-- **Excerpts** — Post excerpts
+### Zones de contenu
 
-**Custom Post Types:**
-- All custom content types are automatically processed if "Titles" and "Content" options are enabled
+L’extension peut traiter différentes zones de votre site WordPress. Vous pouvez activer ou désactiver chaque zone séparément.
 
-**Taxonomies:**
-- **Taxonomy Titles** — Categories, tags, custom taxonomies
-- **Taxonomy Descriptions** — Taxonomy term descriptions
+Dans **Réglages > French Typo**, **Articles et pages** ne commande que les **titres** et le **contenu principal** des articles et des pages. Les **extraits** et toutes les autres zones se trouvent sous **Options avancées**.
 
-**Archives:**
-- **Archive Titles** — Titles of all archive pages
-- **Archive Descriptions** — Archive descriptions
+#### Zones disponibles
 
-**Comments:**
-- **Comment Text** — Comment content
-- **Author Names** — Comment author names
+**Articles et pages (écran de réglages) :**
+- **Titres** : titres des articles et des pages
+- **Contenu** : contenu des articles et des pages
 
-**Widgets and Menus:**
-- **Widget Content** — Text widget content
-- **Widget Titles** — Widget titles
-- **Menu Items** — Navigation items
+**Options avancées, liées au contenu principal :**
+- **Extraits** : extraits des articles
 
-**RSS:**
-- **RSS Titles** — Titles in RSS feeds
-- **RSS Content** — Content in RSS feeds
-- **RSS Excerpts** — Excerpts in RSS feeds
-- **RSS Comments** — Comments in RSS feeds
+**Types de contenu personnalisés :**
+- Tous les types de contenu personnalisés sont traités automatiquement si les options « Titres » et « Contenu » sont activées
 
-**REST API:**
-- **REST API Responses** — REST API responses for posts, pages, and attachments
+**Taxonomies :**
+- **Titres des taxonomies** : catégories, étiquettes, taxonomies personnalisées
+- **Descriptions des taxonomies** : descriptions des termes
 
-**User Profiles:**
-- **User Descriptions** — User profile descriptions
+**Archives :**
+- **Titres des archives** : titres de toutes les pages d’archives
+- **Descriptions des archives** : descriptions des archives
 
-**Breadcrumbs (SEO):**
-- Automatic support for Yoast SEO, Rank Math, and SEOPress
+**Commentaires :**
+- **Texte des commentaires** : contenu des commentaires
+- **Noms des auteurs** : noms des auteurs de commentaires
 
-**SEO:**
-- **Meta Descriptions** — SEO descriptions (Yoast SEO, Rank Math, SEOPress)
-- **SEO Titles** — SEO titles (Yoast SEO, Rank Math, SEOPress)
+**Widgets et menus :**
+- **Contenu des widgets** : contenu des widgets de texte
+- **Titres des widgets** : titres des widgets
+- **Éléments de menu** : éléments de navigation
 
-**Social Media:**
-- **Open Graph** — Open Graph tags (Yoast SEO, Rank Math, SEOPress)
-- **Twitter Cards** — Twitter Card tags (Yoast SEO, Rank Math, SEOPress)
+**RSS :**
+- **Titres RSS** : titres dans les flux RSS
+- **Contenu RSS** : contenu dans les flux RSS
+- **Extraits RSS** : extraits dans les flux RSS
+- **Commentaires RSS** : commentaires dans les flux RSS
 
-**Custom Fields:**
-- Automatic support for ACF (Advanced Custom Fields) and Meta Box
+**API REST :**
+- **Réponses de l’API REST** : réponses de l’API REST pour les articles, les pages et les fichiers attachés
 
-### Excluded Tags and Blocks
+**Profils des utilisateurs :**
+- **Descriptions des utilisateurs** : descriptions des profils
 
-Under **Show advanced options**, two text fields leave some markup untouched, on top of the built-in raw zones (`script`, `style`, `pre`, `code`, `textarea`):
+**Fil d’Ariane (SEO) :**
+- Prise en charge automatique de Yoast SEO, Rank Math et SEOPress
 
-- **Excluded tags** — tag names separated by commas, for example `h2, kbd`. Same list as the `french_typo_excluded_tags` filter.
-- **Excluded blocks** — block names separated by commas, for example `core/code`. The whole output of those blocks is left untouched. Same list as the `french_typo_excluded_blocks` filter.
+**SEO :**
+- **Méta-descriptions** : descriptions SEO (Yoast SEO, Rank Math, SEOPress)
+- **Titres SEO** : titres SEO (Yoast SEO, Rank Math, SEOPress)
 
-Invalid names are dropped when you save. Nothing is excluded by default. A table of contents block that matches heading text (Kadence Blocks) needs the headings excluded, not the table of contents itself. See [api.md](api.md#filter-french_typo_excluded_tags).
+**Réseaux sociaux :**
+- **Open Graph** : balises Open Graph (Yoast SEO, Rank Math, SEOPress)
+- **Twitter Cards** : balises Twitter Card (Yoast SEO, Rank Math, SEOPress)
 
-## Default Behavior
+**Champs personnalisés :**
+- Prise en charge automatique d’ACF (Advanced Custom Fields) et de Meta Box
 
-When **no options are saved yet**, `french_typo_get_options()` merges the empty (or partial) stored array with built-in defaults:
+### Balises et blocs exclus
 
-- **Special characters** (`(c)` / `(r)` / `(tm)`): **on**
-- **Content-area toggles** (`apply_to_*`): **on** for titles, content, excerpts, widgets, menus, custom fields, taxonomies, archives, comments, RSS, REST API, user profiles, breadcrumbs
-- **Non-breaking spaces**: **off** (`narrow_space` is not applied) until you choose “regular” or “thin” in settings and save (or until a saved option set includes that choice)
+Sous **Afficher les options avancées**, deux champs texte laissent certains éléments intacts, en plus des zones brutes intégrées (`script`, `style`, `pre`, `code`, `textarea`) :
 
-After the first **Save Changes**, the values stored in the database replace that merge behavior for whatever keys WordPress persists.
+- **Balises exclues** : noms de balises séparés par des virgules, par exemple `h2, kbd`. C’est la même liste que celle du filtre `french_typo_excluded_tags`.
+- **Blocs exclus** : noms de blocs séparés par des virgules, par exemple `core/code`. Toute la sortie de ces blocs est laissée intacte. C’est la même liste que celle du filtre `french_typo_excluded_blocks`.
 
-**RSS** and **REST API** require both their own toggles and the relevant content switches (for example: RSS feed titles need **RSS feeds** and **Titles**; RSS item body needs **RSS feeds** and **Post content**; REST fields follow the same pattern per field).
+Les noms invalides sont supprimés à l’enregistrement. Rien n’est exclu par défaut.
 
-SEO plugin title, description, and social strings use a separate code path (see [api.md](api.md)): they are **not** controlled by the same `apply_to_*` checkboxes as front-end titles and content.
+#### Exemple : table des matières de Kadence Blocks
 
-## Configuration Examples
+Certains blocs ancrent un titre en comparant son texte brut, lu dans le contenu enregistré, au texte du `<h2>` rendu. Les espaces insécables rendent les deux textes différents : le titre n’obtient alors aucun `id` et le lien de la table des matières ne mène nulle part. La table des matières de Kadence Blocks fonctionne ainsi (son script côté public compare `encodeURIComponent()` des deux textes, et normalise déjà les apostrophes courbes et les tirets, mais pas les espaces insécables).
 
-### Default Configuration (Recommended)
+Il faut donc exclure les **titres** (`h1` à `h6`, ou le bloc `core/heading`), et non le bloc de table des matières lui-même. Pour ne laisser les titres intacts que sur les contenus qui utilisent ce bloc, ajoutez ce code :
 
-- **Non-breaking spaces**: Regular (choose explicitly after activation; not applied until you save that choice)
-- **Special characters**: Enabled
-- **All areas**: Enabled (defaults before first save)
+```php
+add_filter( 'french_typo_excluded_tags', function ( $tags ) {
+	if ( has_block( 'kadence/tableofcontents' ) ) {
+		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
+	}
+	return $tags;
+} );
+```
 
-This is the usual target setup once you have saved settings; right after activation only, non-breaking spaces are not applied until configured.
+Les titres de ces contenus perdent leurs espaces insécables, les autres les gardent. La vraie correction revient à l’autre extension, qui devrait ignorer les espaces insécables dans sa comparaison.
 
-### Minimal Configuration
+Pour le détail des filtres, voir [api.md](api.md#filtre-french_typo_excluded_tags).
 
-- **Non-breaking spaces**: Regular
-- **Special characters**: Disabled
-- **Areas**: Titles and Content only
+## Comportement par défaut
 
-This configuration applies non-breaking spaces only to main titles and content.
+Quand **aucune option n’est encore enregistrée**, `french_typo_get_options()` fusionne le tableau stocké (vide ou partiel) avec les valeurs par défaut intégrées :
 
-### Configuration for Multilingual Site
+- **Caractères spéciaux** (`(c)` / `(r)` / `(tm)`) : **activés**
+- **Abréviations ordinales** : **activées**
+- **Terminaison en exposant** (`1ʳᵉ`, `3ᵉ`) : **activée** depuis la version 1.3.0 ; pour garder des lettres ordinaires, décochez « Écrire la terminaison en lettres en exposant » et enregistrez
+- **Zones de contenu** (`apply_to_*`) : **activées** pour les titres, le contenu, les extraits, les widgets, les menus, les champs personnalisés, les taxonomies, les archives, les commentaires, les flux RSS, l’API REST, les profils des utilisateurs et les fils d’Ariane
+- **Espaces insécables** : **désactivées** (`narrow_space` n’est pas appliqué) tant que vous n’avez pas choisi « classiques » ou « fines » dans les réglages et enregistré (ou tant qu’un jeu d’options enregistré ne contient pas ce choix)
 
-If your site contains content in multiple languages, use the **Language restriction** section (since 1.2.2):
+Après le premier clic sur **Enregistrer les modifications**, les valeurs stockées en base de données remplacent cette fusion pour toutes les clés que WordPress conserve.
 
-- **Disabled** — typography rules apply to every content regardless of language (default; matches the historic behavior).
-- **Auto** — rules apply only when the current content's locale starts with `fr_*` (or is exactly `fr`). Detection priority: Polylang per-post → WPML per-post → Polylang current language → WPML current language → site locale (`get_locale()`).
-- **Custom** — pick the locales you want to restrict to from the list. The list combines installed WordPress locales (`get_available_languages()`), the languages configured in Polylang or WPML when present, and the common French locales (`fr_FR`, `fr_BE`, `fr_CA`, `fr_CH`, `fr_LU`).
+**Mise à jour d’un site existant.** Un site qui n’a jamais enregistré ses réglages reçoit les valeurs par défaut à la mise à jour, terminaison en exposant comprise. C’est aussi le cas d’un site dont les réglages ont été enregistrés avant la version 1.3.0 : l’option d’exposant n’y est pas stockée, elle prend donc sa valeur par défaut (activée) jusqu’au prochain enregistrement. Une case décochée puis enregistrée reste décochée : la valeur stockée l’emporte sur la valeur par défaut.
 
-When a multilingual plugin is detected and the restriction mode is still **Disabled**, an admin notice appears on the settings page suggesting the new options. The notice can be dismissed permanently per site.
+Les options **RSS** et **API REST** exigent à la fois leur propre réglage et les réglages de contenu concernés (par exemple, les titres des flux RSS demandent **Flux RSS** et **Titres** ; le corps d’un élément RSS demande **Flux RSS** et **Contenu des articles** ; les champs REST suivent le même schéma, champ par champ).
 
-The guard short-circuits at the top of `french_typo_replace()`, so it also covers SEO meta hooks (Yoast, Rank Math, SEOPress) that call the function directly.
+Les titres, descriptions et chaînes sociales des extensions SEO suivent un chemin de code distinct (voir [api.md](api.md)) : ils **ne sont pas** commandés par les mêmes cases `apply_to_*` que les titres et contenus affichés sur le site.
 
-### Configuration for High-Content Site
+## Exemples de configuration
 
-To optimize performance on a site with a lot of content:
+### Configuration par défaut (recommandée)
 
-- **Non-breaking spaces**: Regular
-- **Special characters**: Enabled
-- **Areas**: Disable areas you don't use (for example, RSS if you don't use feeds)
+- **Espaces insécables** : classiques (à choisir explicitement après l’activation ; elles ne sont pas appliquées tant que ce choix n’est pas enregistré)
+- **Caractères spéciaux** : activés
+- **Abréviations ordinales** : activées, avec la terminaison en exposant (décochable)
+- **Toutes les zones** : activées (valeurs par défaut avant le premier enregistrement)
 
-## Saving Settings
+C’est la configuration cible habituelle une fois les réglages enregistrés ; juste après l’activation, les espaces insécables ne sont pas appliquées tant qu’elles ne sont pas configurées.
 
-After modifying settings:
+### Configuration minimale
 
-1. Click **Save Changes**
-2. Settings are immediately applied to all content on your site
-3. No page reload is necessary
+- **Espaces insécables** : classiques
+- **Caractères spéciaux** : désactivés
+- **Zones** : titres et contenu seulement
 
-## Resetting Settings
+Cette configuration n’applique les espaces insécables qu’aux titres et au contenu principal.
 
-To return to default settings:
+### Configuration d’un site multilingue
 
-1. Disable all options
-2. Re-enable desired options
-3. Click **Save Changes**
+Si votre site contient du contenu en plusieurs langues, utilisez la section **Restriction par langue** (depuis la version 1.2.2) :
 
-> **Note**: There is no automatic "Reset" button. You must manually modify options.
+- **Désactivée** : les règles typographiques s’appliquent à tous les contenus, quelle que soit la langue (valeur par défaut, identique au comportement historique).
+- **Auto** : les règles ne s’appliquent que si la locale du contenu courant commence par `fr_*` (ou vaut exactement `fr`). Ordre de détection : Polylang par contenu, WPML par contenu, langue courante de Polylang, langue courante de WPML, locale du site (`get_locale()`).
+- **Personnalisée** : choisissez dans la liste les locales auxquelles limiter les règles. La liste combine les locales WordPress installées (`get_available_languages()`), les langues configurées dans Polylang ou WPML lorsqu’ils sont présents, et les locales françaises courantes (`fr_FR`, `fr_BE`, `fr_CA`, `fr_CH`, `fr_LU`).
 
-## Settings Impact
+Quand une extension multilingue est détectée et que le mode de restriction est encore **Désactivée**, un message apparaît dans l’administration, sur la page de réglages, pour suggérer ces nouvelles options. Il peut être masqué définitivement pour le site.
 
-### Performance
+Le garde-fou s’exécute en tout début de `french_typo_replace()` : il couvre donc aussi les hooks de métadonnées SEO (Yoast, Rank Math, SEOPress) qui appellent la fonction directement.
 
-- The plugin uses a static cache for options, so configuration changes don't significantly impact performance
-- Disabling content areas can slightly improve performance if you have a lot of content
+### Configuration d’un site à fort volume de contenu
 
-### Compatibility
+Pour optimiser les performances d’un site qui contient beaucoup de contenu :
 
-- Regular non-breaking spaces (`&nbsp;`) are compatible with all browsers and operating systems
-- Thin non-breaking spaces (`&#8239;`) may not display correctly depending on the font used
+- **Espaces insécables** : classiques
+- **Caractères spéciaux** : activés
+- **Zones** : désactivez celles que vous n’utilisez pas (par exemple les flux RSS si vous n’en avez pas)
 
-### Existing Content
+## Enregistrer les réglages
 
-- Settings apply immediately to all existing content
-- The plugin does not modify content in the database, rules are applied on-the-fly when displayed
+Après avoir modifié les réglages :
 
-## Troubleshooting
+1. Cliquez sur **Enregistrer les modifications**
+2. Les réglages s’appliquent immédiatement à tout le contenu de votre site
+3. Aucun rechargement de page n’est nécessaire
 
-### Non-breaking Spaces Not Displaying
+## Réinitialiser les réglages
 
-1. Verify that the "Non-breaking spaces" option is not disabled
-2. Verify that the concerned content area is enabled
-3. If you're using thin non-breaking spaces, try regular spaces
-4. Clear your site cache (if you use a caching plugin)
+Pour revenir aux réglages par défaut :
 
-### Special Characters Not Replaced
+1. Désactivez toutes les options
+2. Réactivez les options souhaitées
+3. Cliquez sur **Enregistrer les modifications**
 
-1. Verify that the "Special characters" option is enabled
-2. Verify that the concerned content area is enabled
-3. Ensure you're using exactly `(c)` and `(r)` (with parentheses)
+> **Remarque** : il n’existe pas de bouton « Réinitialiser » automatique. Vous devez modifier les options à la main.
 
-### Some Areas Not Processed
+## Impact des réglages
 
-1. Verify that the area is enabled in settings
-2. For custom fields (ACF, Meta Box), verify that plugins are installed and activated
-3. For SEO plugins, verify that Yoast SEO, Rank Math, or SEOPress is installed and activated
+### Performances
 
-### Rare: stray `sanitized` key in saved options
+- L’extension utilise un cache statique pour les options : modifier la configuration n’a donc pas d’impact notable sur les performances
+- Désactiver des zones de contenu peut légèrement améliorer les performances si vous avez beaucoup de contenu
 
-Older plugin builds could persist a useless `sanitized` entry inside the `french_typo_options` array. **Save Settings** once on **Settings > French Typo** after updating to a fixed version so WordPress stores a clean option array. Alternatively, remove the `sanitized` key manually from the serialized option (advanced; backup first).
+### Compatibilité
 
-## Support
+- Les espaces insécables classiques (U+00A0) sont compatibles avec tous les navigateurs et systèmes d’exploitation
+- Les espaces fines insécables (U+202F) peuvent s’afficher de façon incorrecte selon la police utilisée
+- La terminaison en exposant dépend des polices et des lecteurs d’écran (voir [Abréviations ordinales](#abréviations-ordinales))
 
-For more help:
+### Contenu existant
 
-- Consult the [FAQ](faq.md) for frequently asked questions
-- Consult the [API Documentation](api.md) for advanced use cases
-- Create an [issue on GitHub](https://github.com/jaz-on/french-typo/issues) if you encounter a problem
+- Les réglages s’appliquent immédiatement à tout le contenu existant
+- L’extension ne modifie pas le contenu en base de données : les règles sont appliquées à la volée, à l’affichage
+
+## Dépannage
+
+### Les espaces insécables ne s’affichent pas
+
+1. Vérifiez que l’option « Espaces insécables » n’est pas désactivée
+2. Vérifiez que la zone de contenu concernée est activée
+3. Si vous utilisez des espaces fines insécables, essayez les espaces classiques
+4. Videz le cache de votre site (si vous utilisez une extension de cache)
+
+### Les caractères spéciaux ne sont pas remplacés
+
+1. Vérifiez que l’option « Caractères spéciaux » est activée
+2. Vérifiez que la zone de contenu concernée est activée
+3. Assurez-vous d’utiliser exactement `(c)` et `(r)` (avec les parenthèses)
+
+### Certaines zones ne sont pas traitées
+
+1. Vérifiez que la zone est activée dans les réglages
+2. Pour les champs personnalisés (ACF, Meta Box), vérifiez que les extensions sont installées et activées
+3. Pour les extensions SEO, vérifiez que Yoast SEO, Rank Math ou SEOPress est installé et activé
+
+### Rare : une clé `sanitized` parasite dans les options enregistrées
+
+D’anciennes versions de l’extension pouvaient enregistrer une entrée `sanitized` inutile dans le tableau `french_typo_options`. Cliquez une fois sur **Enregistrer les modifications** dans **Réglages > French Typo** après être passé à une version corrigée, afin que WordPress stocke un tableau d’options propre. Vous pouvez aussi supprimer la clé `sanitized` à la main dans l’option sérialisée (pour utilisateurs avancés ; faites d’abord une sauvegarde).
+
+## Assistance
+
+Pour obtenir plus d’aide :
+
+- Consultez la [FAQ](faq.md) pour les questions fréquentes
+- Consultez la [documentation de l’API](api.md) pour les usages avancés
+- Ouvrez un [ticket sur GitHub](https://github.com/jaz-on/french-typo/issues) si vous rencontrez un problème
