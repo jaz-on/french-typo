@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T11:10:50+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:25:22+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -29,7 +29,7 @@ msgstr "https://github.com/jaz-on/french-typo"
 #. Description of the plugin
 #: french-typo.php
 msgid "Automatically applies French typography rules to your content: non-breaking spaces before punctuation marks (; : ! ? % « »), optional French ordinal abbreviations (e.g. 1ère → 1re, 3ème → 3e), and special character replacements ((c) → ©, (r) → ®, (tm)/(TM) → ™)."
-msgstr "Applique automatiquement les règles typographiques françaises à vos contenus : espaces insécables avant les ponctuations (; : ! ? % « »), abréviations ordinales françaises optionnelles (p. ex. 1ère → 1re, 3ème → 3e) et remplacements de caractères spéciaux ((c) → ©, (r) → ®, (tm)/(TM) → ™)."
+msgstr "Applique automatiquement les règles typographiques françaises à vos contenus : espaces insécables avant les ponctuations (; : ! ? % « »), abréviations ordinales françaises optionnelles (p. ex. 1ère → 1re, 3ème → 3e) et remplacements de caractères spéciaux ((c) → ©, (r) → ®, (tm)/(TM) → ™)."
 
 #. Author of the plugin
 #: french-typo.php
@@ -43,7 +43,7 @@ msgstr "https://profiles.wordpress.org/jaz_on/"
 
 #: includes/admin.php:50
 msgid "French Typo detected a multilingual plugin (Polylang or WPML). You can restrict the typography rules to specific languages in the \"Languages\" section below."
-msgstr "French Typo a détecté une extension multilingue (Polylang ou WPML). Vous pouvez restreindre les règles typographiques à certaines langues dans la section « Langues » ci-dessous."
+msgstr "French Typo a détecté une extension multilingue (Polylang ou WPML). Vous pouvez restreindre les règles typographiques à certaines langues dans la section « Langues » ci-dessous."
 
 #: includes/admin.php:58
 msgid "Dismiss this notice"
@@ -59,19 +59,19 @@ msgstr "Vue d’ensemble"
 
 #: includes/admin.php:136
 msgid "French Typo applies the French typographic rules when your content is displayed: a non-breaking space before <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>%</code> and inside « » quotation marks, optional ordinal abbreviations (<code>1ère</code> becomes <code>1re</code>) and the symbols ©, ® and ™."
-msgstr "French Typo applique les règles de la typographie française à l’affichage de votre contenu : une espace insécable avant <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>%</code> et à l’intérieur des guillemets « », des abréviations ordinales en option (<code>1ère</code> devient <code>1re</code>) et les symboles ©, ® et ™."
+msgstr "French Typo applique les règles de la typographie française à l’affichage de votre contenu : une espace insécable avant <code>;</code> <code>:</code> <code>!</code> <code>?</code> <code>%</code> et à l’intérieur des guillemets « », des abréviations ordinales en option (<code>1ère</code> devient <code>1re</code>) et les symboles ©, ® et ™."
 
 #: includes/admin.php:137
 msgid "Your stored content is never rewritten: if you deactivate the plugin, your text is back exactly as you wrote it."
-msgstr "Votre contenu enregistré n’est jamais réécrit : si vous désactivez l’extension, votre texte retrouve exactement la forme que vous lui avez donnée."
+msgstr "Votre contenu enregistré n’est jamais réécrit : si vous désactivez l’extension, votre texte retrouve exactement la forme que vous lui avez donnée."
 
-#: includes/admin.php:140 includes/admin.php:692
+#: includes/admin.php:140 includes/admin.php:721
 msgid "Non-breaking spaces"
 msgstr "Espaces insécables"
 
 #: includes/admin.php:141
 msgid "The regular non-breaking space (U+00A0) is displayed correctly everywhere. The thin non-breaking space (U+202F) is the finer, more traditional choice before <code>;</code> <code>!</code> <code>?</code>, but not every font, browser and operating system draws it correctly: check your pages after switching."
-msgstr "L’espace insécable classique (U+00A0) s’affiche correctement partout. L’espace fine insécable (U+202F) est le choix le plus fin et le plus traditionnel avant <code>;</code> <code>!</code> <code>?</code>, mais toutes les polices, tous les navigateurs et tous les systèmes d’exploitation ne la dessinent pas correctement : vérifiez vos pages après le changement."
+msgstr "L’espace insécable classique (U+00A0) s’affiche correctement partout. L’espace fine insécable (U+202F) est le choix le plus fin et le plus traditionnel avant <code>;</code> <code>!</code> <code>?</code>, mais toutes les polices, tous les navigateurs et tous les systèmes d’exploitation ne la dessinent pas correctement : vérifiez vos pages après le changement."
 
 #: includes/admin.php:142
 msgid "Nothing is added until you choose one of the two and save."
@@ -87,9 +87,9 @@ msgstr "Ces deux champs laissent certaines balises intactes, en plus de <code>sc
 
 #: includes/admin.php:147
 msgid "Some blocks compare the raw text of a heading with its rendered text, like the table of contents of Kadence Blocks: non-breaking spaces break the match, the heading gets no anchor and the link of the table of contents goes nowhere. In that case exclude the headings (the <code>h2</code> tag, or the <code>core/heading</code> block), not the table of contents block itself."
-msgstr "Certains blocs comparent le texte brut d’un titre à son rendu, comme le sommaire de Kadence Blocks : les insécables empêchent la correspondance, le titre ne reçoit pas d’ancre et le lien du sommaire ne mène nulle part. Dans ce cas, excluez les titres (la balise <code>h2</code>, ou le bloc <code>core/heading</code>), pas le bloc de sommaire lui-même."
+msgstr "Certains blocs comparent le texte brut d’un titre à son rendu, comme le sommaire de Kadence Blocks : les insécables empêchent la correspondance, le titre ne reçoit pas d’ancre et le lien du sommaire ne mène nulle part. Dans ce cas, excluez les titres (la balise <code>h2</code>, ou le bloc <code>core/heading</code>), pas le bloc de sommaire lui-même."
 
-#: includes/admin.php:150 includes/admin.php:707
+#: includes/admin.php:150 includes/admin.php:736
 msgid "Languages"
 msgstr "Langues"
 
@@ -103,9 +103,9 @@ msgstr "Polylang et WPML sont détectés article par article ; sans eux, la la
 
 #: includes/admin.php:167
 msgid "For more information:"
-msgstr "Pour plus d’informations :"
+msgstr "Pour plus d’informations :"
 
-#: includes/admin.php:168 includes/admin.php:261
+#: includes/admin.php:168 includes/admin.php:290
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -113,232 +113,232 @@ msgstr "Documentation"
 msgid "Support forum"
 msgstr "Forum de support"
 
-#: includes/admin.php:209
+#: includes/admin.php:186
+msgid "French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac."
+msgstr "French Typo agit à l’affichage de votre contenu et ne le réécrit jamais. Pour corriger la typographie pendant la saisie dans l’éditeur de blocs, et la conserver dans votre contenu enregistré, vous pouvez ajouter Consistency, une extension gratuite de Loïc Antignac."
+
+#: includes/admin.php:187
+msgid "The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before."
+msgstr "Les deux fonctionnent ensemble : les espaces insécables insérées par Consistency sont conservées, et French Typo les affiche avec le type d’espace choisi plus haut. French Typo couvre toujours ce que Consistency n’atteint pas : titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux et contenus écrits auparavant."
+
+#: includes/admin.php:190
+msgid "Consistency is active on this site."
+msgstr "Consistency est active sur ce site."
+
+#: includes/admin.php:199
+msgid "Find Consistency in the plugin directory"
+msgstr "Trouver Consistency dans le répertoire des extensions"
+
+#: includes/admin.php:238
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/admin.php:246
+#: includes/admin.php:275
 msgid "GitHub"
 msgstr "GitHub"
 
-#: includes/admin.php:251
+#: includes/admin.php:280
 msgid "Support"
 msgstr "Support"
 
-#: includes/admin.php:256
+#: includes/admin.php:285
 msgid "Donate"
 msgstr "Faire un don"
 
-#: includes/admin.php:266
+#: includes/admin.php:295
 msgid "Review French Typo on WordPress.org"
 msgstr "Donner votre avis sur French Typo sur WordPress.org"
 
 #. translators: %s: list of punctuation characters, each in a code tag.
-#: includes/admin.php:304
+#: includes/admin.php:333
 #, php-format
 msgid "A non-breaking space is added before %s, and inside « » quotation marks. Your stored content is never changed."
-msgstr "Une espace insécable est ajoutée avant %s, et à l’intérieur des guillemets « ». Votre contenu enregistré n’est jamais modifié."
+msgstr "Une espace insécable est ajoutée avant %s, et à l’intérieur des guillemets « ». Votre contenu enregistré n’est jamais modifié."
 
-#: includes/admin.php:311
+#: includes/admin.php:340
 msgid "Non-breaking space style"
 msgstr "Type d’espace insécable"
 
-#: includes/admin.php:315
+#: includes/admin.php:344
 msgid "Disable"
 msgstr "Désactiver"
 
-#: includes/admin.php:319
+#: includes/admin.php:348
 msgid "Regular non-breaking space (U+00A0)"
 msgstr "Espace insécable classique (U+00A0)"
 
-#: includes/admin.php:323
+#: includes/admin.php:352
 msgid "Thin non-breaking space (U+202F)"
 msgstr "Espace fine insécable (U+202F)"
 
-#: includes/admin.php:328
+#: includes/admin.php:357
 msgid "The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system."
 msgstr "Les espaces restent désactivées tant que vous n’en choisissez pas une et que vous n’enregistrez pas. L’espace fine peut ne pas s’afficher correctement selon la police, le navigateur et le système d’exploitation."
 
-#: includes/admin.php:342 includes/admin.php:697
+#: includes/admin.php:371 includes/admin.php:726
 msgid "Characters and ordinals"
 msgstr "Caractères et ordinaux"
 
 #. translators: %1$s, %2$s, %3$s: the sequences (c), (r) and (tm) in code tags; %4$s, %5$s, %6$s: the symbols they become.
-#: includes/admin.php:350
+#: includes/admin.php:379
 #, php-format
 msgid "Replace %1$s, %2$s and %3$s with %4$s, %5$s and %6$s"
 msgstr "Remplacer %1$s, %2$s et %3$s par %4$s, %5$s et %6$s"
 
 #. translators: %1$s, %2$s: examples of ordinal abbreviations, each in a code tag.
-#: includes/admin.php:367
+#: includes/admin.php:396
 #, php-format
 msgid "Normalize French ordinal abbreviations (%1$s becomes %2$s)"
 msgstr "Normaliser les abréviations ordinales françaises (%1$s devient %2$s)"
 
-#: includes/admin.php:377
+#: includes/admin.php:406
 msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are."
 msgstr "Les formes anglaises comme 1st et 2nd, et la forme non standard 1ème, sont laissées telles quelles."
 
-#: includes/admin.php:497 includes/admin.php:702
+#: includes/admin.php:526 includes/admin.php:731
 msgid "Where to apply"
 msgstr "Où appliquer"
 
-#: includes/admin.php:501
+#: includes/admin.php:530
 msgid "Post and page titles"
 msgstr "Titres des articles et des pages"
 
-#: includes/admin.php:505
+#: includes/admin.php:534
 msgid "Post and page content"
 msgstr "Contenu des articles et des pages"
 
-#: includes/admin.php:509
+#: includes/admin.php:538
 msgid "Excerpts"
 msgstr "Extraits"
 
-#: includes/admin.php:513
+#: includes/admin.php:542
 msgid "Comment text and author names"
 msgstr "Texte des commentaires et noms des auteurs"
 
-#: includes/admin.php:518
+#: includes/admin.php:547
 msgid "Widgets, menus, archives and the other areas are in the advanced options below."
 msgstr "Les widgets, les menus, les archives et les autres zones sont dans les options avancées ci-dessous."
 
-#: includes/admin.php:531
+#: includes/admin.php:560
 msgid "Widgets (text widgets and widget titles)"
 msgstr "Widgets (widgets texte et titres de widgets)"
 
-#: includes/admin.php:532
+#: includes/admin.php:561
 msgid "Menu items"
 msgstr "Éléments de menu"
 
-#: includes/admin.php:533
+#: includes/admin.php:562
 msgid "Archives (titles and descriptions)"
 msgstr "Archives (titres et descriptions)"
 
-#: includes/admin.php:534
+#: includes/admin.php:563
 msgid "Taxonomies (categories, tags, custom taxonomies)"
 msgstr "Taxonomies (catégories, étiquettes, taxonomies personnalisées)"
 
-#: includes/admin.php:535
+#: includes/admin.php:564
 msgid "User profiles (descriptions)"
 msgstr "Profils utilisateur (descriptions)"
 
-#: includes/admin.php:536
+#: includes/admin.php:565
 msgid "Custom fields (ACF, Meta Box, etc.)"
 msgstr "Champs personnalisés (ACF, Meta Box, etc.)"
 
-#: includes/admin.php:537
+#: includes/admin.php:566
 msgid "RSS feeds"
 msgstr "Flux RSS"
 
-#: includes/admin.php:538
+#: includes/admin.php:567
 msgid "REST API responses"
 msgstr "Réponses de l’API REST"
 
-#: includes/admin.php:539
+#: includes/admin.php:568
 msgid "Breadcrumbs (Yoast, Rank Math, SEOPress)"
 msgstr "Fil d’ariane (Yoast, Rank Math, SEOPress)"
 
-#: includes/admin.php:544
+#: includes/admin.php:573
 msgid "Show advanced options"
 msgstr "Afficher les options avancées"
 
-#: includes/admin.php:548
+#: includes/admin.php:577
 msgid "Other areas"
 msgstr "Autres zones"
 
-#: includes/admin.php:559
+#: includes/admin.php:588
 msgid "RSS feeds and REST API responses also need the matching area above (titles, content, excerpts or comments). Meta descriptions and social tags from Yoast SEO, Rank Math and SEOPress are processed automatically."
 msgstr "Les flux RSS et les réponses de l’API REST demandent aussi la zone correspondante ci-dessus (titres, contenu, extraits ou commentaires). Les méta-descriptions et les balises sociales de Yoast SEO, Rank Math et SEOPress sont traitées automatiquement."
 
-#: includes/admin.php:562
+#: includes/admin.php:591
 msgid "Excluded tags"
 msgstr "Balises exclues"
 
 #. translators: %s: list of tag names, each in a code tag.
-#: includes/admin.php:568
+#: includes/admin.php:597
 #, php-format
 msgid "Always excluded: %s."
-msgstr "Toujours exclues : %s."
+msgstr "Toujours exclues : %s."
 
 #. translators: %1$s: tag name examples, each in a code tag; %2$s: filter name in a code tag.
-#: includes/admin.php:580
+#: includes/admin.php:609
 #, php-format
 msgid "Tags to exclude as well, separated by commas, for example %1$s. The filter %2$s does the same in code."
 msgstr "Balises à exclure en plus, séparées par des virgules, par exemple %1$s. Le filtre %2$s fait la même chose en code."
 
-#: includes/admin.php:588
+#: includes/admin.php:617
 msgid "Excluded blocks"
 msgstr "Blocs exclus"
 
 #. translators: %1$s: block name examples, each in a code tag; %2$s: filter name in a code tag.
-#: includes/admin.php:595
+#: includes/admin.php:624
 #, php-format
 msgid "Block names separated by commas, for example %1$s. The whole output of these blocks is left untouched. The filter %2$s does the same in code."
 msgstr "Noms de blocs séparés par des virgules, par exemple %1$s. Toute la sortie de ces blocs est laissée intacte. Le filtre %2$s fait la même chose en code."
 
-#: includes/admin.php:603
+#: includes/admin.php:632
 msgid "Using a table of contents block? Open the Help tab at the top right of the screen."
 msgstr "Vous utilisez un bloc de sommaire ? Ouvrez l’onglet Aide en haut à droite de l’écran."
 
-#: includes/admin.php:620
+#: includes/admin.php:649
 msgid "By default, French Typo is applied to every piece of content. Pick a restriction to only apply the rules to content in French. Polylang and WPML are detected automatically; otherwise the site locale is used."
 msgstr "Par défaut, French Typo s’applique à tous les contenus. Choisissez une restriction pour n’appliquer les règles qu’aux contenus en français. Polylang et WPML sont détectés automatiquement ; sinon, la langue du site est utilisée."
 
-#: includes/admin.php:623
+#: includes/admin.php:652
 msgid "Language restriction"
 msgstr "Restriction par langue"
 
-#: includes/admin.php:627
+#: includes/admin.php:656
 msgid "Disabled (apply to all content)"
 msgstr "Désactivée (appliquer à tous les contenus)"
 
-#: includes/admin.php:631
+#: includes/admin.php:660
 msgid "Auto (French content only: fr_FR, fr_BE, fr_CA, etc.)"
-msgstr "Auto (contenus en français uniquement : fr_FR, fr_BE, fr_CA, etc.)"
+msgstr "Auto (contenus en français uniquement : fr_FR, fr_BE, fr_CA, etc.)"
 
-#: includes/admin.php:635
+#: includes/admin.php:664
 msgid "Custom (pick the locales below)"
 msgstr "Personnalisée (choisir les locales ci-dessous)"
 
-#: includes/admin.php:656
+#: includes/admin.php:685
 msgid "Allowed locales"
 msgstr "Locales autorisées"
 
-#: includes/admin.php:667
+#: includes/admin.php:696
 msgid "Only used when the restriction mode is set to \"Custom\". Selections outside this list are ignored on save."
 msgstr "Utilisé uniquement lorsque le mode de restriction est réglé sur « Personnalisée ». Les sélections hors de cette liste sont ignorées à l’enregistrement."
 
-#: includes/admin.php:684
+#: includes/admin.php:713
 msgid "French typography rules applied when your content is displayed. Your stored content is never rewritten."
 msgstr "Les règles de la typographie française, appliquées à l’affichage de votre contenu. Votre contenu enregistré n’est jamais réécrit."
 
-#: includes/admin.php:719
+#: includes/admin.php:744
+msgid "Typing in the editor"
+msgstr "Saisie dans l’éditeur"
+
+#: includes/admin.php:753
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
 #. translators: %s is the version number
-#: includes/admin.php:724
+#: includes/admin.php:758
 #, php-format
 msgid "Installed version: %s"
 msgstr "Version installée : %s"
-
-#: includes/admin.php:155
-msgid "Typing in the editor"
-msgstr "Saisie dans l’éditeur"
-
-#: includes/admin.php:190
-msgid "French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac."
-msgstr "French Typo agit à l’affichage de votre contenu et ne le réécrit jamais. Pour corriger la typographie pendant la saisie dans l’éditeur de blocs, et la conserver dans votre contenu enregistré, vous pouvez ajouter Consistency, une extension gratuite de Loïc Antignac."
-
-#: includes/admin.php:191
-msgid "The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before."
-msgstr "Les deux fonctionnent ensemble : les espaces insécables insérées par Consistency sont conservées, et French Typo les affiche avec le type d’espace choisi plus haut. French Typo couvre toujours ce que Consistency n’atteint pas : titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux et contenus écrits auparavant."
-
-#: includes/admin.php:194
-msgid "Consistency is active on this site."
-msgstr "Consistency est active sur ce site."
-
-#: includes/admin.php:203
-msgid "Find Consistency in the plugin directory"
-msgstr "Trouver Consistency dans le répertoire des extensions"

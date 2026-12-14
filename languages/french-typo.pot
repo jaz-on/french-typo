@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T13:15:28+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:25:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: french-typo\n"
@@ -65,7 +65,7 @@ msgid "Your stored content is never rewritten: if you deactivate the plugin, you
 msgstr ""
 
 #: includes/admin.php:140
-#: includes/admin.php:725
+#: includes/admin.php:721
 msgid "Non-breaking spaces"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgid "Some blocks compare the raw text of a heading with its rendered text, lik
 msgstr ""
 
 #: includes/admin.php:150
-#: includes/admin.php:740
+#: includes/admin.php:736
 msgid "Languages"
 msgstr ""
 
@@ -102,247 +102,247 @@ msgstr ""
 msgid "Polylang and WPML are detected for each post; without them, the language of the site is used."
 msgstr ""
 
-#: includes/admin.php:155
-msgid "Typing in the editor"
-msgstr ""
-
-#: includes/admin.php:171
+#: includes/admin.php:167
 msgid "For more information:"
 msgstr ""
 
-#: includes/admin.php:172
-#: includes/admin.php:294
+#: includes/admin.php:168
+#: includes/admin.php:290
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin.php:173
+#: includes/admin.php:169
 msgid "Support forum"
 msgstr ""
 
-#: includes/admin.php:190
+#: includes/admin.php:186
 msgid "French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac."
 msgstr ""
 
-#: includes/admin.php:191
+#: includes/admin.php:187
 msgid "The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before."
 msgstr ""
 
-#: includes/admin.php:194
+#: includes/admin.php:190
 msgid "Consistency is active on this site."
 msgstr ""
 
-#: includes/admin.php:203
+#: includes/admin.php:199
 msgid "Find Consistency in the plugin directory"
 msgstr ""
 
-#: includes/admin.php:242
+#: includes/admin.php:238
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:279
+#: includes/admin.php:275
 msgid "GitHub"
 msgstr ""
 
-#: includes/admin.php:284
+#: includes/admin.php:280
 msgid "Support"
 msgstr ""
 
-#: includes/admin.php:289
+#: includes/admin.php:285
 msgid "Donate"
 msgstr ""
 
-#: includes/admin.php:299
+#: includes/admin.php:295
 msgid "Review French Typo on WordPress.org"
 msgstr ""
 
 #. translators: %s: list of punctuation characters, each in a code tag.
-#: includes/admin.php:337
+#: includes/admin.php:333
 #, php-format
 msgid "A non-breaking space is added before %s, and inside « » quotation marks. Your stored content is never changed."
 msgstr ""
 
-#: includes/admin.php:344
+#: includes/admin.php:340
 msgid "Non-breaking space style"
 msgstr ""
 
-#: includes/admin.php:348
+#: includes/admin.php:344
 msgid "Disable"
 msgstr ""
 
-#: includes/admin.php:352
+#: includes/admin.php:348
 msgid "Regular non-breaking space (U+00A0)"
 msgstr ""
 
-#: includes/admin.php:356
+#: includes/admin.php:352
 msgid "Thin non-breaking space (U+202F)"
 msgstr ""
 
-#: includes/admin.php:361
+#: includes/admin.php:357
 msgid "The spaces stay off until you pick one of the two and save. The thin space may not display correctly with every font, browser and operating system."
 msgstr ""
 
-#: includes/admin.php:375
-#: includes/admin.php:730
+#: includes/admin.php:371
+#: includes/admin.php:726
 msgid "Characters and ordinals"
 msgstr ""
 
 #. translators: %1$s, %2$s, %3$s: the sequences (c), (r) and (tm) in code tags; %4$s, %5$s, %6$s: the symbols they become.
-#: includes/admin.php:383
+#: includes/admin.php:379
 #, php-format
 msgid "Replace %1$s, %2$s and %3$s with %4$s, %5$s and %6$s"
 msgstr ""
 
 #. translators: %1$s, %2$s: examples of ordinal abbreviations, each in a code tag.
-#: includes/admin.php:400
+#: includes/admin.php:396
 #, php-format
 msgid "Normalize French ordinal abbreviations (%1$s becomes %2$s)"
 msgstr ""
 
-#: includes/admin.php:410
+#: includes/admin.php:406
 msgid "English forms such as 1st and 2nd, and the non-standard 1ème, are left as they are."
 msgstr ""
 
-#: includes/admin.php:530
-#: includes/admin.php:735
+#: includes/admin.php:526
+#: includes/admin.php:731
 msgid "Where to apply"
 msgstr ""
 
-#: includes/admin.php:534
+#: includes/admin.php:530
 msgid "Post and page titles"
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:534
 msgid "Post and page content"
 msgstr ""
 
-#: includes/admin.php:542
+#: includes/admin.php:538
 msgid "Excerpts"
 msgstr ""
 
-#: includes/admin.php:546
+#: includes/admin.php:542
 msgid "Comment text and author names"
 msgstr ""
 
-#: includes/admin.php:551
+#: includes/admin.php:547
 msgid "Widgets, menus, archives and the other areas are in the advanced options below."
 msgstr ""
 
-#: includes/admin.php:564
+#: includes/admin.php:560
 msgid "Widgets (text widgets and widget titles)"
 msgstr ""
 
-#: includes/admin.php:565
+#: includes/admin.php:561
 msgid "Menu items"
 msgstr ""
 
-#: includes/admin.php:566
+#: includes/admin.php:562
 msgid "Archives (titles and descriptions)"
 msgstr ""
 
-#: includes/admin.php:567
+#: includes/admin.php:563
 msgid "Taxonomies (categories, tags, custom taxonomies)"
 msgstr ""
 
-#: includes/admin.php:568
+#: includes/admin.php:564
 msgid "User profiles (descriptions)"
 msgstr ""
 
-#: includes/admin.php:569
+#: includes/admin.php:565
 msgid "Custom fields (ACF, Meta Box, etc.)"
 msgstr ""
 
-#: includes/admin.php:570
+#: includes/admin.php:566
 msgid "RSS feeds"
 msgstr ""
 
-#: includes/admin.php:571
+#: includes/admin.php:567
 msgid "REST API responses"
 msgstr ""
 
-#: includes/admin.php:572
+#: includes/admin.php:568
 msgid "Breadcrumbs (Yoast, Rank Math, SEOPress)"
 msgstr ""
 
-#: includes/admin.php:577
+#: includes/admin.php:573
 msgid "Show advanced options"
 msgstr ""
 
-#: includes/admin.php:581
+#: includes/admin.php:577
 msgid "Other areas"
 msgstr ""
 
-#: includes/admin.php:592
+#: includes/admin.php:588
 msgid "RSS feeds and REST API responses also need the matching area above (titles, content, excerpts or comments). Meta descriptions and social tags from Yoast SEO, Rank Math and SEOPress are processed automatically."
 msgstr ""
 
-#: includes/admin.php:595
+#: includes/admin.php:591
 msgid "Excluded tags"
 msgstr ""
 
 #. translators: %s: list of tag names, each in a code tag.
-#: includes/admin.php:601
+#: includes/admin.php:597
 #, php-format
 msgid "Always excluded: %s."
 msgstr ""
 
 #. translators: %1$s: tag name examples, each in a code tag; %2$s: filter name in a code tag.
-#: includes/admin.php:613
+#: includes/admin.php:609
 #, php-format
 msgid "Tags to exclude as well, separated by commas, for example %1$s. The filter %2$s does the same in code."
 msgstr ""
 
-#: includes/admin.php:621
+#: includes/admin.php:617
 msgid "Excluded blocks"
 msgstr ""
 
 #. translators: %1$s: block name examples, each in a code tag; %2$s: filter name in a code tag.
-#: includes/admin.php:628
+#: includes/admin.php:624
 #, php-format
 msgid "Block names separated by commas, for example %1$s. The whole output of these blocks is left untouched. The filter %2$s does the same in code."
 msgstr ""
 
-#: includes/admin.php:636
+#: includes/admin.php:632
 msgid "Using a table of contents block? Open the Help tab at the top right of the screen."
 msgstr ""
 
-#: includes/admin.php:653
+#: includes/admin.php:649
 msgid "By default, French Typo is applied to every piece of content. Pick a restriction to only apply the rules to content in French. Polylang and WPML are detected automatically; otherwise the site locale is used."
 msgstr ""
 
-#: includes/admin.php:656
+#: includes/admin.php:652
 msgid "Language restriction"
 msgstr ""
 
-#: includes/admin.php:660
+#: includes/admin.php:656
 msgid "Disabled (apply to all content)"
 msgstr ""
 
-#: includes/admin.php:664
+#: includes/admin.php:660
 msgid "Auto (French content only: fr_FR, fr_BE, fr_CA, etc.)"
 msgstr ""
 
-#: includes/admin.php:668
+#: includes/admin.php:664
 msgid "Custom (pick the locales below)"
 msgstr ""
 
-#: includes/admin.php:689
+#: includes/admin.php:685
 msgid "Allowed locales"
 msgstr ""
 
-#: includes/admin.php:700
+#: includes/admin.php:696
 msgid "Only used when the restriction mode is set to \"Custom\". Selections outside this list are ignored on save."
 msgstr ""
 
-#: includes/admin.php:717
+#: includes/admin.php:713
 msgid "French typography rules applied when your content is displayed. Your stored content is never rewritten."
 msgstr ""
 
-#: includes/admin.php:752
+#: includes/admin.php:744
+msgid "Typing in the editor"
+msgstr ""
+
+#: includes/admin.php:753
 msgid "Save changes"
 msgstr ""
 
 #. translators: %s is the version number
-#: includes/admin.php:757
+#: includes/admin.php:758
 #, php-format
 msgid "Installed version: %s"
 msgstr ""

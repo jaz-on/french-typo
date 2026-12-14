@@ -93,7 +93,7 @@ Full history for all versions: [CHANGELOG.md](https://github.com/jaz-on/french-t
 
 = 1.3.0 =
 * Added: "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it
-* Added: A "Typing in the editor" help tab points to Consistency, which fixes the typography as you type in the block editor; nothing is installed automatically
+* Added: A "Typing in the editor" panel of the settings page points to Consistency, which fixes the typography as you type in the block editor; nothing is installed automatically
 * Changed: Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. The long explanations moved to the native contextual help (the Help button at the top right), and every group of options is a fieldset with a legend for screen readers
 * Changed: Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags and `mailto:` links
 * Changed: REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time
