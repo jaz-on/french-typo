@@ -24,76 +24,27 @@ Ce hook traite n’importe quel texte avec les règles de typographie française
 
 ### Exemples d’utilisation
 
-#### Exemple 1 : traiter un texte personnalisé
+Traiter un champ personnalisé dans un gabarit :
 
 ```php
-// Text to process
-$my_text = "Hello: how are you? It's great!";
+$value = get_post_meta( $post_id, 'my_custom_field', true );
 
-// Apply French typography rules
-$processed_text = apply_filters( 'french_typo_process_text', $my_text );
-
-// Result: non-breaking spaces before : ? !
-// (literal U+00A0 or U+202F characters, not HTML entities)
+echo wp_kses_post( apply_filters( 'french_typo_process_text', $value ) );
 ```
 
-Depuis la 1.3.0, les espaces insécables sont insérées comme caractères littéraux (U+00A0 ou U+202F selon le réglage), et non plus comme entités HTML (`&#160;`). L’espace insécable avant la ponctuation est désactivée par défaut : elle s’active dans les réglages (espace insécable ou fine insécable). Sans elle, seuls les caractères spéciaux et les ordinaux sont traités.
-
-#### Exemple 2 : traiter un champ personnalisé
+Depuis une autre extension :
 
 ```php
-// Get a custom field
-$custom_value = get_post_meta( $post_id, 'my_custom_field', true );
-
-// Apply typography rules
-$processed_value = apply_filters( 'french_typo_process_text', $custom_value );
-
-// Display the result
-echo $processed_value;
+add_filter( 'my_plugin_content', function ( $content ) {
+	return apply_filters( 'french_typo_process_text', $content );
+} );
 ```
 
-#### Exemple 3 : traiter un contenu dans un gabarit personnalisé
-
-```php
-// In a theme template
-$custom_content = "My content: it's important!";
-
-// Apply typography rules
-$processed_content = apply_filters( 'french_typo_process_text', $custom_content );
-
-echo '<div class="my-content">' . wp_kses_post( $processed_content ) . '</div>';
-```
-
-#### Exemple 4 : traiter plusieurs textes dans une boucle
-
-```php
-$texts = array(
-    "First text: important!",
-    "Second text; also important?",
-    "Third text (c) with copyright"
-);
-
-foreach ( $texts as $text ) {
-    $processed_text = apply_filters( 'french_typo_process_text', $text );
-    echo '<p>' . esc_html( $processed_text ) . '</p>';
-}
-```
-
-### Intégration avec d’autres extensions
-
-Le hook `french_typo_process_text` peut être utilisé par d’autres extensions pour traiter leur propre contenu :
-
-```php
-// In another plugin
-add_filter( 'my_plugin_content', function( $content ) {
-    // Apply French typography rules
-    return apply_filters( 'french_typo_process_text', $content );
-}, 10, 1 );
-```
+Le texte renvoyé contient des espaces insécables littérales (U+00A0 ou U+202F selon le réglage), et non des entités HTML. Tant que le réglage des espaces insécables n’est pas choisi dans [Configuration](configuration.md#espaces-insécables), seuls les caractères spéciaux et les ordinaux sont traités.
 
 ## Filtre `french_typo_excluded_tags`
 
-Balises dont French Typo laisse le contenu intact, en plus de celles à texte brut (`script`, `style`, `pre`, `code`, `textarea`). Même principe que [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/) de WordPress. Rien n’est exclu par défaut. Le champ « Balises exclues » des options avancées alimente la même liste : le filtre reçoit les balises saisies à cet endroit et peut en ajouter.
+Balises dont French Typo laisse le contenu intact, en plus de celles à texte brut (`script`, `style`, `pre`, `code`, `textarea`). Même principe que [`no_texturize_tags`](https://developer.wordpress.org/reference/hooks/no_texturize_tags/) de WordPress. Rien n’est exclu par défaut. Le champ « Balises exclues » des options avancées alimente la même liste : le filtre reçoit les balises saisies à cet endroit et peut en ajouter.
 
 ```php
 $tags = apply_filters( 'french_typo_excluded_tags', array() );
@@ -103,24 +54,13 @@ $tags = apply_filters( 'french_typo_excluded_tags', array() );
 
 Le filtre s’exécute pendant le traitement du contenu (`the_content`, widgets, etc.) : une fonction de rappel peut donc utiliser des balises conditionnelles comme `has_block()` ou `is_singular()` pour limiter l’exclusion à certains contenus.
 
-### Pourquoi il existe : les blocs de table des matières
+### Pourquoi il existe
 
-Certains blocs ancrent un titre en comparant son texte brut, lu dans le contenu enregistré, avec le texte du `<h2>` rendu. Les espaces insécables rendent les deux différents : le titre n’a pas d’`id` et le lien de la table des matières ne mène nulle part. La table des matières de Kadence Blocks fonctionne ainsi (son script côté public compare `encodeURIComponent()` des deux textes, et normalise déjà les guillemets courbes et les tirets, mais pas les espaces insécables). Laissez les titres tranquilles sur les contenus qui utilisent ce bloc :
-
-```php
-add_filter( 'french_typo_excluded_tags', function ( $tags ) {
-	if ( has_block( 'kadence/tableofcontents' ) ) {
-		$tags = array_merge( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) );
-	}
-	return $tags;
-} );
-```
-
-Les titres de ces contenus perdent leurs espaces insécables ; les autres les gardent. Le correctif le plus propre revient à l’autre extension, qui devrait ignorer les espaces insécables dans sa comparaison.
+Certains blocs de table des matières, comme celui de Kadence Blocks, comparent le texte brut d’un titre avec le texte rendu, et les espaces insécables font échouer cette comparaison. L’explication et le code à copier sont dans [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
 
 ## Filtre `french_typo_excluded_blocks`
 
-Blocs dont French Typo laisse toute la sortie intacte. Rien n’est exclu par défaut. Le champ « Blocs exclus » des options avancées alimente la même liste.
+Blocs dont French Typo laisse toute la sortie intacte. Rien n’est exclu par défaut. Le champ « Blocs exclus » des options avancées alimente la même liste.
 
 ```php
 $blocks = apply_filters( 'french_typo_excluded_blocks', array() );
@@ -130,7 +70,7 @@ $blocks = apply_filters( 'french_typo_excluded_blocks', array() );
 
 La liste est calculée une seule fois par requête, puis lue pour chaque bloc rendu : elle ne doit donc pas dépendre de l’article courant. French Typo entoure la sortie d’un bloc exclu de deux marqueurs de commentaire HTML (`<!--french-typo-skip-->` et `<!--/french-typo-skip-->`) pendant le rendu du contenu, et les retire lorsqu’il traite le texte (`french_typo_replace()`, ou `french_typo_strip_skip_markers()` en fin de `the_content` et de `widget_block_content` quand la typographie est désactivée ou limitée par la langue pour ce contenu).
 
-Une table des matières qui compare le texte des titres (voir plus haut) a besoin que les titres soient exclus : utilisez `core/heading` ici, ou les balises `h1` à `h6` dans le filtre ci-dessus. Exclure le bloc de table des matières lui-même ne corrige rien.
+Pour une table des matières qui compare le texte des titres, excluez les titres (`core/heading` ici), pas le bloc de table des matières : voir [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
 
 ## Filtres WordPress utilisés par l’extension
 
@@ -250,47 +190,32 @@ Si SEOPress est installé, l’extension utilise :
 
 ### Désactiver le traitement pour un contenu précis
 
-Pour désactiver le traitement typographique sur un contenu précis, vous pouvez utiliser un filtre personnalisé :
+Retirez les filtres d’affichage avant le rendu de ce contenu :
 
 ```php
-// Disable processing for a specific post
-add_filter( 'french_typo_process_text', function( $text ) {
-    if ( is_single( 123 ) ) { // Post ID
-        return $text; // Return untreated text
-    }
-    return $text; // Otherwise, let the plugin process
-}, 5 ); // Priority 5 to execute before the plugin (priority 10)
-```
-
-### Ajouter des règles typographiques personnalisées
-
-Vous pouvez ajouter vos propres règles en filtrant le texte après le traitement de l’extension :
-
-```php
-// Add a custom rule
-add_filter( 'french_typo_process_text', function( $text ) {
-    // Replace "etc." with "etc."
-    $text = str_replace( 'etc.', 'etc.', $text );
-    return $text;
-}, 20 ); // Priority 20 to execute after the plugin
-```
-
-### Traiter du contenu AJAX
-
-```php
-// In an AJAX request
-add_action( 'wp_ajax_my_action', function() {
-    $content = $_POST['content'];
-    
-    // Apply typography rules
-    $processed_content = apply_filters( 'french_typo_process_text', $content );
-    
-    wp_send_json_success( array(
-        'content' => $processed_content
-    ) );
+add_action( 'template_redirect', function () {
+	if ( is_single( 123 ) ) { // ID de l’article.
+		remove_filter( 'the_title', 'french_typo_replace_wrapper' );
+		remove_filter( 'the_content', 'french_typo_replace_wrapper' );
+	}
 } );
 ```
 
-## Où regarder dans le code
+Pour limiter l’exclusion à des balises ou à des blocs plutôt qu’à tout le contenu, utilisez les filtres `french_typo_excluded_tags` et `french_typo_excluded_blocks` décrits plus haut.
 
-L’enregistrement des hooks se trouve dans `french_typo_hooks()`, la logique typographique dans `french_typo_replace()`, et le filtre public `french_typo_process_text` dans [`french-typo.php`](../french-typo.php). Préférez les noms de fonctions aux numéros de ligne, pour que la documentation reste exacte.
+### Traiter du contenu dans une requête AJAX
+
+Passez par `french_typo_process_text` comme pour n’importe quel texte, en vérifiant le nonce et en nettoyant l’entrée selon les [règles de sécurité de WordPress](https://developer.wordpress.org/apis/security/) :
+
+```php
+add_action( 'wp_ajax_my_action', function () {
+	check_ajax_referer( 'my_action' );
+	$content = isset( $_POST['content'] ) ? wp_kses_post( wp_unslash( $_POST['content'] ) ) : '';
+
+	wp_send_json_success( array(
+		'content' => apply_filters( 'french_typo_process_text', $content ),
+	) );
+} );
+```
+
+Le code se lit à partir de `french_typo_hooks()` : voir [Architecture](dev/architecture.md#où-regarder-dans-le-code).

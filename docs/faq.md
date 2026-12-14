@@ -6,19 +6,7 @@ Cette page répond aux questions les plus fréquentes sur l’extension French T
 
 ### Que fait cette extension ?
 
-L’extension French Typo applique automatiquement les règles typographiques françaises à votre contenu WordPress. Elle ajoute des espaces insécables avant les signes de ponctuation (`;`, `:`, `!`, `?`, `%`, `»`) et après les guillemets ouvrants (`«`), remplace `(c)` par `©`, `(r)` par `®` et `(tm)` par `™`, et peut normaliser les abréviations ordinales (`1ère` devient `1ʳᵉ`).
-
-### Quels signes de ponctuation sont gérés ?
-
-L’extension gère les signes suivants :
-
-- `;` (point-virgule)
-- `:` (deux-points)
-- `!` (point d’exclamation)
-- `?` (point d’interrogation)
-- `%` (pourcentage)
-- `«` (guillemet français ouvrant)
-- `»` (guillemet français fermant)
+Elle applique les règles typographiques françaises à l’affichage de votre contenu : espaces insécables avant `; : ! ? %` et dans les guillemets « », `(c)` `(r)` `(tm)` remplacés par © ® ™, ordinaux normalisés (`1ère` devient `1ʳᵉ`). Chaque règle est illustrée dans [Règles appliquées](regles.md).
 
 ### Quelle différence entre espace insécable classique et espace fine insécable ?
 
@@ -45,75 +33,27 @@ Depuis la version 1.3.0, l’extension écrit directement ces caractères (U+00A
 
 ### Puis-je désactiver certaines fonctionnalités ?
 
-Oui, vous pouvez désactiver indépendamment :
+Oui, chaque règle et chaque zone de contenu se désactive séparément dans **Réglages > French Typo** : voir [Configuration](configuration.md).
 
-- Les espaces insécables (totalement, ou en choisissant entre classique et fine)
-- Les remplacements de caractères spéciaux
-- Les abréviations ordinales, et leur écriture en lettres en exposant
-- Chaque zone de contenu séparément (titres, contenu, widgets, menus, taxonomies, archives, commentaires, RSS, API REST, etc.)
+### Que deviennent mes réglages si je supprime l’extension ?
 
-Toutes ces options sont disponibles dans **Réglages > French Typo**.
+La suppression depuis l’écran des extensions efface ses options (multisite compris). Votre contenu n’est jamais modifié.
 
 ## Ordinaux et exposants
 
-### Que fait l’option sur les abréviations ordinales ?
-
-Avec l’option « Normaliser les abréviations ordinales françaises », activée par défaut, `1ère` devient `1re` et `3ème` devient `3e`. Avec l’option « Écrire la terminaison en lettres en exposant », également activée par défaut depuis la version 1.3.0, la terminaison passe en lettres en exposant : `1ère` donne `1ʳᵉ`, `1er` donne `1ᵉʳ`, `3ème` donne `3ᵉ`. Les formes saisies directement sont traitées de la même façon (`1re`, `2e`, `nième`), ainsi que les pluriels (`1ers`, `3es`).
-
-Ne sont pas touchés : `1e` (comme dans `1e5`), un nombre suivi d’un autre chiffre, d’une lettre ou d’un signe puis d’un chiffre (`5e-3`), les identifiants comme `#2e2e2e` ou `0x4e`, les ordinaux anglais (`1st`, `2nd`) et tout ce qui dépasse `999e`.
-
 ### Comment désactiver l’écriture en exposant ?
 
-Dans **Réglages > French Typo**, section « Caractères et ordinaux », décochez « Écrire la terminaison en lettres en exposant » puis enregistrez. Les ordinaux restent normalisés (`1ère` devient `1re`), mais avec des lettres ordinaires. Pour conserver telles quelles les graphies comme `3ème`, décochez aussi « Normaliser les abréviations ordinales françaises ». Pensez à vider le cache de votre site.
+Dans **Réglages > French Typo**, section « Caractères et ordinaux », décochez « Écrire la terminaison en lettres en exposant » et enregistrez. Les ordinaux restent normalisés (`1ère` devient `1re`) avec des lettres ordinaires. Pour conserver `3ème` tel quel, décochez aussi « Normaliser les abréviations ordinales françaises ». Videz ensuite le cache du site.
 
 ### Les lettres en exposant posent-elles un problème d’accessibilité ?
 
-Elles peuvent en poser un. Ce sont des caractères Unicode ordinaires (et non une balise `<sup>`), ce qui les rend utilisables dans les titres, les attributs HTML, les flux RSS et l’API REST. En contrepartie, certains lecteurs d’écran les lisent mal (par exemple « lettre modificative minuscule r »), certaines polices n’ont pas ces lettres et affichent un glyphe de remplacement, et une recherche de texte sur `1re` ne trouve plus `1ʳᵉ`. Si l’accessibilité de votre public est une priorité, décochez l’option d’exposant : les ordinaux restent normalisés en lettres ordinaires.
+Elles peuvent en poser un : certains lecteurs d’écran les lisent mal, certaines polices les remplacent par un glyphe de secours, et une recherche sur `1re` ne trouve plus `1ʳᵉ`. Le détail est dans [Règles appliquées](regles.md#ordinaux). Si ces limites comptent pour votre public, décochez l’exposant.
 
 ## Zones de contenu
 
 ### Quelles zones de contenu sont couvertes ?
 
-L’extension traite automatiquement :
-
-- **Contenu principal** : titres et contenu des articles et pages (y compris les types de contenu personnalisés), extraits
-- **Taxonomies** : catégories, étiquettes et taxonomies personnalisées (titres et descriptions)
-- **Archives** : titres et descriptions de toutes les pages d’archives
-- **Commentaires** : texte des commentaires et noms des auteurs
-- **Widgets** : contenu et titres des widgets de texte
-- **Menus** : éléments de navigation
-- **RSS** : flux RSS (titres, contenu, extraits, commentaires)
-- **API REST** : réponses de l’API REST pour les articles, pages et médias
-- **Profils d’utilisateurs** : descriptions des utilisateurs
-- **Fils d’Ariane** : prise en charge de Yoast SEO, Rank Math et SEOPress
-- **SEO** : méta-descriptions et titres (Yoast SEO, Rank Math, SEOPress)
-- **Réseaux sociaux** : balises Open Graph et Twitter Cards (Yoast SEO, Rank Math, SEOPress)
-- **Champs personnalisés** : prise en charge d’ACF (Advanced Custom Fields) et de Meta Box
-
-La plupart de ces zones suivent les cases à cocher de **Réglages > French Typo**. **Exception :** quand Yoast SEO, Rank Math ou SEOPress est actif, leurs **titres SEO, méta-descriptions et balises sociales** passent toujours par `french_typo_replace` à l’affichage : ils ne dépendent **pas** des options « Titres » ou « Contenu » de la même façon que `the_title` / `the_content`. Les fils d’Ariane de ces extensions respectent l’option des fils d’Ariane.
-
-### L’extension fonctionne-t-elle avec les types de contenu personnalisés ?
-
-Oui, l’extension traite automatiquement tous les types de contenu personnalisés. Si vous activez le traitement des « Titres » et du « Contenu » dans les réglages, tous vos types de contenu personnalisés seront traités.
-
-### L’extension fonctionne-t-elle avec les champs personnalisés ?
-
-Oui, l’extension prend automatiquement en charge :
-
-- **ACF (Advanced Custom Fields)** : détecté automatiquement s’il est installé
-- **Meta Box** : détecté automatiquement s’il est installé
-
-Les champs personnalisés de type texte, zone de texte et éditeur WYSIWYG sont traités automatiquement.
-
-### L’extension fonctionne-t-elle avec les extensions SEO ?
-
-Oui, l’extension prend automatiquement en charge :
-
-- **Yoast SEO** : méta-descriptions, titres, Open Graph, Twitter Cards, fils d’Ariane
-- **Rank Math** : méta-descriptions, titres, Open Graph, Twitter Cards, fils d’Ariane
-- **SEOPress** : méta-descriptions, titres, Open Graph, Twitter Cards, fils d’Ariane
-
-L’extension détecte automatiquement ces extensions si elles sont installées et activées.
+Titres, contenu et extraits (y compris les types de contenu personnalisés), taxonomies, archives, commentaires, widgets, menus, flux RSS, API REST, profils, fils d’Ariane et champs personnalisés (ACF, Meta Box), ainsi que les méta-descriptions, titres et balises sociales de Yoast SEO, Rank Math et SEOPress. Ces extensions sont détectées automatiquement. Les cases et leurs particularités sont dans [Configuration](configuration.md#zones-de-contenu).
 
 ## Compatibilité
 
@@ -127,15 +67,19 @@ L’extension peut entrer en conflit avec d’autres extensions qui modifient au
 
 ### Mon contenu peut-il être corrigé pendant la saisie, dans la base de données ?
 
-Pas par French Typo, qui n’agit qu’à l’affichage. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), de Loïc Antignac, corrige la typographie pendant la saisie ou le collage dans l’éditeur de blocs et enregistre le résultat. Les deux fonctionnent ensemble : French Typo conserve les espaces insécables insérées par Consistency (U+00A0) et les affiche avec l’espace que vous avez choisie, et il couvre encore ce que Consistency n’atteint pas (titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux, contenus écrits auparavant). La carte « Extension complémentaire : Consistency », dans la colonne à côté des réglages, y renvoie ; rien n’est installé automatiquement.
+Pas par French Typo, qui n’agit qu’à l’affichage. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), de Loïc Antignac, corrige la typographie pendant la saisie ou le collage dans l’éditeur de blocs et enregistre le résultat. Les deux fonctionnent ensemble : French Typo conserve les espaces insécables insérées par Consistency (U+00A0) et les affiche avec l’espace que vous avez choisie, et il couvre encore ce que Consistency n’atteint pas (titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux, contenus écrits auparavant). La carte « Extension complémentaire : Consistency », dans la colonne à côté des réglages, y renvoie ; rien n’est installé automatiquement.
+
+### Puis-je limiter les règles aux contenus en français ?
+
+Oui, avec la restriction par langue : voir [Configuration](configuration.md#restriction-par-langue).
+
+### Mon thème ou mon éditeur insère déjà des espaces insécables, y aura-t-il des doublons ?
+
+Non. Toutes les variantes (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;` et les caractères U+00A0 et U+202F eux-mêmes) sont reconnues et fusionnées en un seul caractère, celui choisi dans les réglages.
 
 ### Où la typographie ne s’applique-t-elle pas ?
 
-Voir [Configuration, zones HTML brutes et code](configuration.md#zones-html-brutes-et-code) : la typographie (espaces insécables et remplacements `(c)` / `(r)` / `(tm)`) est ignorée dans `<script>`, `<style>`, les `<pre>` / `<code>` imbriqués et `<textarea>`. Le bloc **Poésie** de Gutenberg (`wp-block-verse` sur `<pre>`) reste traité, sauf si `wp-block-code` figure sur le même `<pre>`. Détails aussi dans l’[Architecture technique](architecture.md).
-
-### L’extension modifie-t-elle le texte dans les blocs de code ou préformatés ?
-
-Les règles d’espaces insécables et les remplacements `(c)` / `(r)` / `(tm)` ne sont **pas** appliqués dans `<pre>`, `<code>`, `<script>`, `<style>` ou `<textarea>` (y compris `<code>` imbriqué dans `<pre>`). Le bloc **Poésie** de Gutenberg (`wp-block-verse`) reste traité comme du texte normal, sauf si le même `<pre>` porte aussi la classe du bloc Code (`wp-block-code`). Les shortcodes ne sont ignorés que lorsqu’un segment entier commence par `[` ; un mélange de texte et de shortcodes dans un même segment conserve le comportement historique de l’extension.
+Dans `<script>`, `<style>`, `<pre>` et `<code>` imbriqués, `<textarea>`, ainsi que dans les URL, les adresses e-mail et les attributs HTML. Le bloc Poésie de Gutenberg reste traité, sauf si `wp-block-code` figure sur le même `<pre>`. Voir [Règles appliquées](regles.md#ce-qui-est-laissé-intact) et [Configuration](configuration.md#espaces-insécables). Vous pouvez aussi exclure des balises ou des blocs : voir plus bas.
 
 ### L’extension fonctionne-t-elle avec les constructeurs de pages ?
 
@@ -151,62 +95,33 @@ Si vous modifiez les réglages de l’extension, pensez à vider le cache de vot
 
 ### Les espaces insécables ne s’affichent pas
 
-Vérifiez que :
-
-1. L’option « Espaces insécables » n’est pas désactivée dans les réglages
-2. La zone de contenu concernée est activée
-3. Vous utilisez bien des signes de ponctuation français (`:`, `;`, `!`, `?`, etc.)
-4. Si vous utilisez des espaces fines insécables, essayez les espaces classiques
-5. Vous avez vidé le cache de votre site (si vous utilisez une extension de cache)
+Vérifiez que l’option « Espaces insécables » n’est pas désactivée (c’est le cas juste après l’installation), que la zone de contenu concernée est activée, et que vous avez vidé le cache du site. Avec les espaces fines, essayez les classiques.
 
 ### Les caractères spéciaux ne sont pas remplacés
 
-Vérifiez que :
-
-1. L’option « Caractères spéciaux » est activée
-2. La zone de contenu concernée est activée
-3. Vous utilisez exactement `(c)`, `(r)` et `(tm)` avec des parenthèses normales (et non des caractères spéciaux)
+Vérifiez que l’option « Caractères spéciaux » et la zone concernée sont activées, et que le texte contient exactement `(c)`, `(r)` ou `(tm)` avec des parenthèses ordinaires.
 
 ### L’extension ralentit mon site
 
-L’extension est optimisée pour les performances :
-
-- Elle utilise un cache statique pour les options
-- Elle ne traite que le contenu nécessaire
-- Elle évite les traitements inutiles (retours anticipés)
-
-Si vous constatez un ralentissement :
-
-1. Désactivez les zones de contenu que vous n’utilisez pas
-2. Vérifiez qu’aucune autre extension ne traite aussi le contenu
-3. Utilisez une extension de cache pour améliorer les performances globales
+Elle met ses options en cache et ne traite que le nécessaire, l’impact est donc faible. Si vous constatez un ralentissement, désactivez les zones inutilisées et vérifiez qu’aucune autre extension ne traite aussi le contenu.
 
 ### L’extension ne traite pas certaines zones
 
-Vérifiez que :
-
-1. La zone est activée dans les réglages
-2. Pour les champs personnalisés (ACF, Meta Box), les extensions sont installées et activées
-3. Pour les extensions SEO, Yoast SEO, Rank Math ou SEOPress est installé et activé
-4. Le contenu est affiché par les filtres standard de WordPress
+Vérifiez que la zone est activée, que ACF, Meta Box ou l’extension SEO concernée est installée et activée, et que le thème affiche le contenu par les filtres standard de WordPress.
 
 ## Usage avancé
 
-### Puis-je utiliser l’extension pour traiter un contenu personnalisé ?
+### Puis-je l’utiliser sur un contenu personnalisé, ou la désactiver pour certains contenus ?
 
-Oui, l’extension expose un hook `french_typo_process_text` que vous pouvez utiliser dans votre code. Voir la [documentation de l’API](api.md) pour plus de détails et d’exemples.
-
-### Puis-je désactiver l’extension pour certains contenus ?
-
-Oui, vous pouvez utiliser des filtres WordPress personnalisés pour désactiver le traitement de certains contenus. Voir la [documentation de l’API](api.md) pour des exemples.
+Oui : le filtre `french_typo_process_text` traite n’importe quel texte, et les filtres d’exclusion limitent son action. Voir [API](api.md).
 
 ### Puis-je exclure certaines balises de la typographie, par exemple les titres ?
 
-Oui : les champs « Balises exclues » et « Blocs exclus » sous Réglages > French Typo > Afficher les options avancées, ou les filtres `french_typo_excluded_tags` et `french_typo_excluded_blocks` (même idée que `no_texturize_tags` de WordPress). Rien n’est exclu par défaut.
+Oui : les champs « Balises exclues » et « Blocs exclus » sous Réglages > French Typo > Afficher les options avancées, ou les filtres `french_typo_excluded_tags` et `french_typo_excluded_blocks` (même idée que `no_texturize_tags` de WordPress). Rien n’est exclu par défaut.
 
 ### Les titres de ma table des matières Kadence ne mènent nulle part, que faire ?
 
-Le bloc Table des matières de Kadence Blocks compare le texte brut d’un titre avec son texte affiché, et les espaces insécables font échouer cette comparaison : le titre n’a pas d’`id` et le lien tombe dans le vide. Excluez les titres (`h1` à `h6`) de la typographie, et non le bloc de table des matières lui-même. La marche à suivre est décrite dans la page [Configuration](configuration.md#balises-et-blocs-exclus), section sur les balises et blocs exclus.
+Excluez les titres de la typographie, pas le bloc de table des matières : les espaces insécables font échouer la comparaison que fait ce bloc. L’explication et le code à copier sont dans [Configuration](configuration.md#exemple-avec-la-table-des-matières-de-kadence-blocks).
 
 ### L’extension respecte-t-elle le HTML et les shortcodes ?
 
@@ -214,16 +129,6 @@ Oui, l’extension est conçue pour ne pas casser le HTML ni les shortcodes. Ell
 
 ## Assistance et contribution
 
-### Où signaler un bug ?
+### Où signaler un bug ou obtenir de l’aide ?
 
-Vous pouvez créer une [issue sur GitHub](https://github.com/jaz-on/french-typo/issues) pour signaler un bug ou suggérer une amélioration.
-
-### Puis-je contribuer au projet ?
-
-Oui ! Les contributions sont les bienvenues. Voir le [guide de développement](development.md) pour plus d’informations.
-
-### Où obtenir de l’aide supplémentaire ?
-
-- Consultez la [documentation complète](../README.md)
-- Consultez le [guide de configuration](configuration.md)
-- Créez une [issue sur GitHub](https://github.com/jaz-on/french-typo/issues)
+Dans les [issues GitHub](https://github.com/jaz-on/french-typo/issues) ou sur le [forum de l’extension](https://wordpress.org/support/plugin/french-typo/). Les contributions sont les bienvenues : voir [Développement](dev/development.md).

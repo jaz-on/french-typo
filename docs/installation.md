@@ -20,7 +20,7 @@ Si l’extension est disponible dans le répertoire WordPress.org :
 
 1. Connectez-vous à l’administration de WordPress
 2. Allez dans **Extensions > Ajouter**
-3. Recherchez « French Typo » ou « Typographie française »
+3. Recherchez « French Typo » ou « Typographie française »
 4. Cliquez sur **Installer maintenant**
 5. Cliquez sur **Activer**
 
@@ -45,13 +45,15 @@ Si vous utilisez Git Updater ou souhaitez installer depuis GitHub :
 
 ### Méthode 4 : installation comme MU-plugin
 
-Pour rendre l’extension obligatoire sur votre site (extension Must-Use) :
+Pour rendre l’extension obligatoire (extension Must-Use), WordPress ne charge que les fichiers PHP situés directement dans `mu-plugins/`, pas leurs sous-dossiers :
 
-1. **Copiez** le fichier `french-typo.php` et le dossier `includes` dans `/wp-content/mu-plugins/`
-2. L’extension est activée automatiquement (pas besoin de l’activer à la main)
-3. **Remarque** : les MU-plugins ne peuvent pas être désactivés depuis l’interface WordPress
-
-> **Remarque** : un MU-plugin est chargé depuis le dossier `mu-plugins` lui-même, pas depuis ses sous-dossiers. Créez donc dans ce dossier un fichier de chargement d’une ligne qui fait un `require` de `french-typo/french-typo.php`, et gardez le dossier complet de l’extension (`french-typo.php`, `includes/`, `admin.css`) à côté.
+1. **Copiez** le dossier complet `french-typo` (avec `includes/` et `admin.css`) dans `/wp-content/mu-plugins/`.
+2. **Créez** à côté un fichier de chargement, par exemple `/wp-content/mu-plugins/french-typo-loader.php` :
+   ```php
+   <?php
+   require WPMU_PLUGIN_DIR . '/french-typo/french-typo.php';
+   ```
+3. L’extension est active sans passer par l’écran des extensions, et ne peut plus être désactivée depuis l’interface.
 
 ## Compatibilité avec Git Updater
 
@@ -73,7 +75,7 @@ Les informations nécessaires figurent déjà dans l’en-tête de l’extension
 Après l’installation :
 
 1. Allez dans **Extensions > Extensions installées**
-2. Repérez « French Typo » dans la liste
+2. Repérez « French Typo » dans la liste
 3. Cliquez sur **Activer**
 
 Une fois activée, l’extension commence immédiatement à appliquer les règles typographiques françaises à votre contenu.
@@ -90,7 +92,7 @@ Après l’activation, il est recommandé de configurer l’extension :
    - Zones de contenu à traiter
 3. Cliquez sur **Enregistrer les modifications**
 
-Tant que vous n’avez pas enregistré les réglages une première fois, l’extension fusionne les **options par défaut** : le remplacement des caractères spéciaux, les abréviations ordinales (avec leurs lettres en exposant) et la plupart des zones de contenu sont activés, mais **les espaces insécables restent désactivés** jusqu’à ce que vous choisissiez « classique » ou « fine » sous Espaces insécables. Après le premier enregistrement, ce sont les valeurs enregistrées qui s’appliquent.
+Tant que vous n’avez pas enregistré les réglages une première fois, l’extension fusionne les **options par défaut** : le remplacement des caractères spéciaux, les abréviations ordinales (avec leurs lettres en exposant) et la plupart des zones de contenu sont activés, mais **les espaces insécables restent désactivés** jusqu’à ce que vous choisissiez « classique » ou « fine » sous Espaces insécables. Après le premier enregistrement, ce sont les valeurs enregistrées qui s’appliquent.
 
 ## Vérification de l’installation
 
@@ -107,7 +109,7 @@ Pour vérifier que l’extension fonctionne correctement :
 Pour désinstaller l’extension :
 
 1. Allez dans **Extensions > Extensions installées**
-2. Repérez « French Typo »
+2. Repérez « French Typo »
 3. Cliquez sur **Désactiver** (facultatif, pour tester)
 4. Cliquez sur **Supprimer** pour retirer complètement l’extension
 
@@ -127,4 +129,4 @@ Une fois l’extension installée et activée :
 
 - Consultez le [guide de configuration](configuration.md) pour personnaliser les réglages
 - Lisez la [FAQ](faq.md) pour les questions fréquentes
-- Explorez la [documentation pour les développeurs](../README.md) si vous souhaitez contribuer
+- Consultez la [documentation de l’API](api.md) si vous développez autour de l’extension

@@ -33,7 +33,7 @@ voir `.claude/CLAUDE.md`.
 - Le moteur vit dans `french-typo.php`, l'admin dans `includes/admin.php`
   (`require_once` dans `french_typo_hooks()`, seulement si `is_admin()`).
   Pas d'autoload de code plugin ; le découpage s'arrête à cette frontière,
-  ne pas éclater davantage sans raison forte (voir `docs/architecture.md`
+  ne pas éclater davantage sans raison forte (voir `docs/dev/architecture.md`
   pour le détail des fonctions et hooks).
 - Préfixe `french_typo_` pour toutes les fonctions, hooks et clés d'options.
 - `defined( 'ABSPATH' ) || die( ... );` en tête de chaque fichier PHP plugin.

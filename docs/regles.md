@@ -2,7 +2,7 @@
 
 Cette page décrit ce que French Typo fait au texte, avec un exemple avant/après pour chaque règle, et ce qu’il laisse volontairement intact. Les exemples ci-dessous sont la sortie réelle du plugin avec ses réglages par défaut, sauf mention contraire. Rien n’est écrit en base : le texte enregistré reste celui de l’éditeur, seul l’affichage change.
 
-Dans la colonne « Après », chaque espace marquée « insécable » est une espace qui ne peut pas être coupée par un retour à la ligne : le signe de ponctuation reste collé au mot qui le précède.
+Dans la colonne « Après », chaque espace marquée « insécable » est une espace qui ne peut pas être coupée par un retour à la ligne : le signe de ponctuation reste collé au mot qui le précède.
 
 ## Espaces insécables
 
@@ -14,7 +14,7 @@ Dans la colonne « Après », chaque espace marquée « insécable » es
 | `100 % méritée` | `100` + espace insécable + `% méritée` |
 | `Il a dit « bonjour ».` | `Il a dit «` + espace insécable + `bonjour` + espace insécable + `».` |
 
-La règle s’applique avant `: ; ! ? %` et à l’intérieur des guillemets français `« »`. Le réglage « Espaces insécables » choisit le caractère : normal (U+00A0) ou fin (U+202F, plus fidèle à la typographie, mais absent de certaines polices anciennes). Une espace insécable déjà présente dans le texte (de votre thème ou de votre éditeur) est reconnue et n’est jamais doublée.
+La règle s’applique avant `: ; ! ? %` et à l’intérieur des guillemets français `« »`. Le réglage « Espaces insécables » choisit le caractère : normal (U+00A0) ou fin (U+202F, plus fidèle à la typographie, mais absent de certaines polices anciennes). Une espace insécable déjà présente dans le texte (de votre thème ou de votre éditeur) est reconnue et n’est jamais doublée.
 
 ## Symboles
 
@@ -26,7 +26,7 @@ La règle s’applique avant `: ; ! ? %` et à l’intérieur des guillemets fra
 
 ## Ordinaux
 
-Deux réglages, tous deux cochés par défaut depuis la 1.3.0 : « Abréviations ordinales » et « Écrire la terminaison en lettres en exposant ».
+Deux réglages, tous deux cochés par défaut depuis la 1.3.0 : « Abréviations ordinales » et « Écrire la terminaison en lettres en exposant ».
 
 | Avant | Après (exposant coché) | Après (exposant décoché) |
 | --- | --- | --- |

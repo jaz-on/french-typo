@@ -112,9 +112,9 @@ find . -type f -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 -P4 
 ### Messages de commit
 
 Suivre les conventions de messages de commit :
-- Utiliser l’indicatif présent : « Add » plutôt que « Added »
+- Utiliser l’indicatif présent : « Add » plutôt que « Added »
 - Être descriptif mais concis
-- Référencer les tickets si besoin : « Fix #123 »
+- Référencer les tickets si besoin : « Fix #123 »
 
 Exemples :
 ```
@@ -165,28 +165,32 @@ Avant de soumettre une Pull Request, tester manuellement :
 ```
 french-typo/
 ├── .github/
-│   └── workflows/          # GitHub Actions workflows
-│       ├── ci.yml          # Tests and validation
-│       └── create-release-zip.yml  # Release creation
-├── docs/                    # Documentation (this folder)
+│   └── workflows/          # Workflows GitHub Actions
+│       ├── ci.yml                    # Tests et validation
+│       ├── create-release-zip.yml    # Création de la release
+│       ├── deploy-wordpress-org.yml  # Déploiement sur WordPress.org
+│       ├── release-drafter.yml       # Brouillon de notes de version
+│       └── sync-docs-to-wiki.yml     # Publication de docs/ dans le wiki
+├── docs/                    # Documentation publiée dans le wiki
+│   └── dev/                 # Documentation interne (architecture, développement, notes de conception)
 ├── includes/
-│   └── admin.php            # Settings page, notices, plugin list links (admin only)
+│   └── admin.php            # Page de réglages, notices, liens de la liste des extensions (administration seulement)
 ├── languages/
-│   ├── french-typo.pot      # Regenerate with `wp i18n make-pot`
-│   └── french-typo-fr_FR.po # Reference French translation
-├── tests/                   # PHPUnit tests (*Test.php) and WordPress stubs
-├── vendor/                  # Composer dependencies (gitignored)
-├── admin.css                # Administration interface styles
-├── composer.json            # Composer dependencies and scripts
-├── composer.lock            # Version lock
-├── french-typo.php          # Main plugin file (typography engine)
-├── phpcs.xml.dist           # PHPCS ruleset
-├── phpstan.neon.dist        # PHPStan configuration
-├── phpunit.xml.dist         # PHPUnit configuration
-├── uninstall.php            # Uninstall cleanup
-├── readme.txt               # WordPress.org documentation
-├── README.md                # Project overview
-└── CHANGELOG.md             # Version history
+│   ├── french-typo.pot      # À régénérer avec `wp i18n make-pot`
+│   └── french-typo-fr_FR.po # Traduction française de référence
+├── tests/                   # Tests PHPUnit (*Test.php), stubs WordPress et texte de test
+├── vendor/                  # Dépendances Composer (ignoré par Git)
+├── admin.css                # Styles de l’interface d’administration
+├── composer.json            # Dépendances et scripts Composer
+├── composer.lock            # Verrou des versions
+├── french-typo.php          # Fichier principal (moteur typographique)
+├── phpcs.xml.dist           # Règles PHPCS
+├── phpstan.neon.dist        # Configuration PHPStan
+├── phpunit.xml.dist         # Configuration PHPUnit
+├── uninstall.php            # Nettoyage à la désinstallation
+├── readme.txt               # Page WordPress.org
+├── README.md                # Présentation du projet
+└── CHANGELOG.md             # Historique des versions
 ```
 
 ### Régénérer le modèle de traduction (`POT`)
@@ -261,9 +265,12 @@ Toute contribution passe par une Pull Request qui sera relue :
 
 Si vous ajoutez une fonctionnalité :
 
-1. **Documenter** dans `docs/` s’il s’agit d’une fonctionnalité pour les développeurs
-2. **Mettre à jour** `readme.txt` s’il s’agit d’une fonctionnalité pour les utilisateurs
-3. **Ajouter** des exemples d’utilisation si pertinent
+1. **Documenter** dans `docs/` ce qui concerne les utilisateurs (réglages, règles, questions fréquentes) : ces pages sont publiées telles quelles dans le wiki. Les filtres publics vont dans `docs/api.md`, le fonctionnement interne dans `docs/dev/`.
+2. **Mettre à jour** `readme.txt` pour la page WordPress.org.
+3. **Renvoyer** vers l’existant avec un lien plutôt que de répéter un texte déjà écrit ailleurs, et vers des fonctions et des fichiers plutôt que des numéros de ligne.
+4. **Respecter** la typographie française, espaces insécables comprises (le skill `wp-fr-typo` s’en charge).
+
+Le workflow `sync-docs-to-wiki.yml` publie dans le wiki `docs/README.md` (page d’accueil), `installation`, `configuration`, `regles`, `faq` et `api`, à chaque changement de `docs/` sur `main`. Le dossier `docs/dev/` reste dans le dépôt.
 
 ## Ressources
 

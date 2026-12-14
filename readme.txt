@@ -100,6 +100,10 @@ Deleting it from the Plugins screen removes its options (multisite included). Yo
 
 No (since 1.2.2). All non-breaking space variants (`&nbsp;`, `&#160;`, `&#xA0;`, `&#8239;`, `&#x202F;`, and literal U+00A0 / U+202F) are detected and merged into one character, the one you chose in the settings.
 
+= Where is the full documentation? =
+
+In the [project wiki](https://github.com/jaz-on/french-typo/wiki) (in French): rules with before/after examples, every setting, the full FAQ and the public filters.
+
 == Screenshots ==
 
 1. Plugin settings page

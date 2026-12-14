@@ -57,20 +57,38 @@ jobs:
 
       - name: Copy documentation files
         run: |
-          # Copy all markdown files from docs/ to wiki root
-          # Exclude README.md from docs/ as it's documentation about the docs structure
-          find docs -name "*.md" -not -name "README.md" -exec cp {} wiki/ \;
-          
-          # Create Home.md from docs/README.md if it doesn't exist
-          if [ ! -f "wiki/Home.md" ]; then
-            cp docs/README.md wiki/Home.md
-            # Update links in Home.md to work in wiki context
-            sed -i 's|(\([^)]*\.md\))|(\1)|g' wiki/Home.md
-          fi
-          
-          # List copied files
-          echo "Files copied to wiki:"
-          ls -la wiki/*.md || echo "No markdown files found"
+          # User-facing pages only. docs/dev/ stays in the repository.
+          PAGES="installation configuration regles faq api"
+          REPO_URL="https://github.com/${{ github.repository }}/blob/main"
+
+          # Remove pages that are no longer published, keep the special wiki pages.
+          for f in wiki/*.md; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f" .md)
+            case " $PAGES Home _Sidebar _Footer " in
+              *" $name "*) ;;
+              *) git -C wiki rm -q -f -- "$name.md" 2>/dev/null || rm -f "$f" ;;
+            esac
+          done
+
+          for p in $PAGES; do
+            cp "docs/$p.md" "wiki/$p.md"
+          done
+          # The home page is regenerated on every run.
+          cp docs/README.md wiki/Home.md
+
+          # Links: pages inside the wiki lose their .md, everything else points to the repository.
+          for f in wiki/*.md; do
+            sed -i -E \
+              -e "s#\]\(\.\./([^)]*)\)#](${REPO_URL}/\1)#g" \
+              -e "s#\]\(dev/([^)]*)\)#](${REPO_URL}/docs/dev/\1)#g" \
+              -e "s#\]\(dev/\)#](${REPO_URL}/docs/dev)#g" \
+              -e 's#\]\(([a-z0-9-]+)\.md(\#[^)]*)?\)#](\1\2)#g' \
+              "$f"
+          done
+
+          echo "Files in the wiki:"
+          ls -la wiki/*.md
 
       - name: Commit and push to wiki
         env:

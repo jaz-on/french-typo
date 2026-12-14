@@ -61,7 +61,7 @@ Toutes les réponses, dont le multilingue, le code, les caches et les builders, 
 
 - [Règles appliquées, avec exemples avant/après](docs/regles.md)
 - [Configuration](docs/configuration.md) et [FAQ](docs/faq.md)
-- [Installation](docs/installation.md), [API](docs/api.md), [architecture](docs/architecture.md) et [développement](docs/development.md)
+- [Installation](docs/installation.md), [API](docs/api.md), [architecture](docs/dev/architecture.md) et [développement](docs/dev/development.md)
 - [Changelog](CHANGELOG.md)
 
 Ces pages sont aussi publiées dans le [wiki du projet](https://github.com/jaz-on/french-typo/wiki).
