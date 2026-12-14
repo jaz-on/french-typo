@@ -65,7 +65,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertTrue( $found, 'help tabs are added when the settings page loads' );
 	}
 
-	public function test_four_help_tabs_and_a_sidebar_are_added(): void {
+	public function test_four_help_tabs_and_no_help_sidebar(): void {
 		$GLOBALS['french_typo_test_screen'] = new FrenchTypoTestScreen();
 		french_typo_help_tabs();
 		$screen = $GLOBALS['french_typo_test_screen'];
@@ -78,8 +78,7 @@ class HelpTabsTest extends FrenchTypoTestCase {
 			$this->assertNotSame( '', $tab['title'] );
 			$this->assertStringStartsWith( '<p>', $tab['content'] );
 		}
-		$this->assertStringContainsString( 'wordpress.org/support/plugin/french-typo/', $screen->sidebar );
-		$this->assertStringContainsString( 'github.com/jaz-on/french-typo', $screen->sidebar );
+		$this->assertSame( '', $screen->sidebar, 'documentation and support links live in the About card' );
 	}
 
 	public function test_the_kadence_guidance_lives_in_the_help_not_on_the_page(): void {
@@ -96,33 +95,33 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertTrue( true );
 	}
 
-	public function test_the_typography_card_opens_the_plugin_installer_for_users_who_can_install(): void {
-		$content = french_typo_sidebar_typography();
+	public function test_the_editor_card_opens_the_plugin_installer_for_users_who_can_install(): void {
+		$content = french_typo_sidebar_cards()['editor'][1];
 		$this->assertStringContainsString( 'Consistency', $content );
 		$this->assertStringContainsString( 'wp-admin/plugin-install.php?s=consistency&tab=search&type=term', $content );
 	}
 
-	public function test_the_typography_card_links_to_wordpress_org_for_other_users(): void {
+	public function test_the_editor_card_links_to_wordpress_org_for_other_users(): void {
 		$GLOBALS['french_typo_test_user_can'] = false;
-		$content                              = french_typo_sidebar_typography();
+		$content                              = french_typo_sidebar_cards()['editor'][1];
 		$this->assertStringContainsString( 'https://wordpress.org/plugins/consistency/', $content );
 		$this->assertStringNotContainsString( 'plugin-install.php', $content );
 	}
 
-	public function test_the_about_card_links_to_wordpress_org_github_and_the_author(): void {
-		if ( ! defined( 'FRENCH_TYPO_VERSION' ) ) {
-			$this->markTestSkipped( 'plugin constant missing' );
-		}
-		$content = french_typo_sidebar_about();
+	public function test_the_about_card_links_to_wordpress_org_github_docs_support_and_the_author(): void {
+		$content = french_typo_sidebar_cards()['about'][1];
 		$this->assertStringContainsString( 'https://wordpress.org/plugins/french-typo/', $content );
 		$this->assertStringContainsString( 'https://github.com/jaz-on/french-typo', $content );
+		$this->assertStringContainsString( 'tree/main/docs', $content );
+		$this->assertStringContainsString( 'wordpress.org/support/plugin/french-typo/', $content );
 		$this->assertStringContainsString( 'profiles.wordpress.org/jaz_on/', $content );
 		$this->assertStringContainsString( FRENCH_TYPO_VERSION, $content );
 	}
 
-	public function test_the_typography_card_links_to_the_guide_and_spte(): void {
-		$content = french_typo_sidebar_typography();
-		$this->assertStringContainsString( 'guide-du-traducteur', $content );
-		$this->assertStringContainsString( 'github.com/Association-WPFR/SPTE', $content );
+	public function test_the_guide_and_spte_cards_link_to_their_sources(): void {
+		$cards = french_typo_sidebar_cards();
+		$this->assertSame( array( 'about', 'guide', 'spte', 'editor' ), array_keys( $cards ) );
+		$this->assertStringContainsString( 'guide-du-traducteur', $cards['guide'][1] );
+		$this->assertStringContainsString( 'github.com/Association-WPFR/SPTE', $cards['spte'][1] );
 	}
 }
