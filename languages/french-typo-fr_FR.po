@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: French Typo 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/french-typo\n"
-"POT-Creation-Date: 2026-12-14T13:37:52+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:41:46+00:00\n"
 "PO-Revision-Date: 2026-05-17 16:00+0200\n"
 "Last-Translator: Jason Rouet <bonjour@jasonrouet.com>\n"
 "Language-Team: French (France) <fr_FR@li.org>\n"
@@ -128,16 +128,16 @@ msgid "Thanks to Gilles Marchand, who created French Typo, and to Jean-Baptiste 
 msgstr "Merci à Gilles Marchand, qui a créé French Typo, et à Jean-Baptiste Audras, qui a aidé à la reconstruire."
 
 #: includes/admin.php:198
-msgid "Regular non-breaking space before <code>:</code> and inside « », thin one before <code>;</code> <code>!</code> <code>?</code>."
-msgstr "Espace insécable classique avant <code>:</code> et à l’intérieur des « », espace fine insécable avant <code>;</code> <code>!</code> <code>?</code>."
+msgid "The typography rules of the French-speaking WordPress translators: a handy reference to check your texts."
+msgstr "Les règles typographiques des traducteurs et traductrices francophones de WordPress : une référence pour vérifier vos textes."
 
 #: includes/admin.php:199
 msgid "Read the typography rules"
 msgstr "Lire les règles typographiques"
 
 #: includes/admin.php:201
-msgid "A browser extension that flags typography errors as you translate on translate.wordpress.org."
-msgstr "Une extension de navigateur qui signale les erreurs typographiques pendant la traduction sur translate.wordpress.org."
+msgid "SPTE checks these rules for you. Translating WordPress, a plugin or a theme on translate.wordpress.org? This browser extension of the French-speaking WordPress association flags typography errors as you translate."
+msgstr "SPTE vérifie ces règles pour vous. Vous traduisez WordPress, une extension ou un thème sur translate.wordpress.org ? Cette extension de navigateur de l’association WordPress Francophone signale les erreurs typographiques pendant la traduction."
 
 #: includes/admin.php:202
 msgid "SPTE on GitHub"
