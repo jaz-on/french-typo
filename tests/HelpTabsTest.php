@@ -5,6 +5,12 @@
  * @package French_Typo
  */
 
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( $path = '' ) { // phpcs:ignore
+		return 'https://example.test/wp-admin/' . $path;
+	}
+}
+
 foreach ( array( '__', 'esc_html__', 'esc_url' ) as $french_typo_stub ) {
 	if ( ! function_exists( $french_typo_stub ) ) {
 		eval( 'function ' . $french_typo_stub . '( $text ) { return $text; }' ); // phpcs:ignore
@@ -43,7 +49,7 @@ class FrenchTypoTestScreen {
 class HelpTabsTest extends FrenchTypoTestCase {
 
 	protected function tearDown(): void {
-		unset( $GLOBALS['french_typo_test_screen'], $GLOBALS['french_typo_test_menu'] );
+		unset( $GLOBALS['french_typo_test_screen'], $GLOBALS['french_typo_test_menu'], $GLOBALS['french_typo_test_user_can'] );
 		parent::tearDown();
 	}
 
@@ -59,13 +65,13 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		$this->assertTrue( $found, 'help tabs are added when the settings page loads' );
 	}
 
-	public function test_four_help_tabs_and_a_sidebar_are_added(): void {
+	public function test_five_help_tabs_and_a_sidebar_are_added(): void {
 		$GLOBALS['french_typo_test_screen'] = new FrenchTypoTestScreen();
 		french_typo_help_tabs();
 		$screen = $GLOBALS['french_typo_test_screen'];
 
 		$this->assertSame(
-			array( 'french-typo-overview', 'french-typo-spaces', 'french-typo-excluded', 'french-typo-languages' ),
+			array( 'french-typo-overview', 'french-typo-spaces', 'french-typo-excluded', 'french-typo-languages', 'french-typo-editor' ),
 			array_keys( $screen->tabs )
 		);
 		foreach ( $screen->tabs as $tab ) {
@@ -88,5 +94,18 @@ class HelpTabsTest extends FrenchTypoTestCase {
 		unset( $GLOBALS['french_typo_test_screen'] );
 		french_typo_help_tabs();
 		$this->assertTrue( true );
+	}
+
+	public function test_the_editor_tab_opens_the_plugin_installer_for_users_who_can_install(): void {
+		$content = french_typo_help_editor_content();
+		$this->assertStringContainsString( 'Consistency', $content );
+		$this->assertStringContainsString( 'wp-admin/plugin-install.php?s=consistency&tab=search&type=term', $content );
+	}
+
+	public function test_the_editor_tab_links_to_wordpress_org_for_other_users(): void {
+		$GLOBALS['french_typo_test_user_can'] = false;
+		$content                              = french_typo_help_editor_content();
+		$this->assertStringContainsString( 'https://wordpress.org/plugins/consistency/', $content );
+		$this->assertStringNotContainsString( 'plugin-install.php', $content );
 	}
 }

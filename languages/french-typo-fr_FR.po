@@ -322,3 +322,23 @@ msgstr "Enregistrer les modifications"
 #, php-format
 msgid "Installed version: %s"
 msgstr "Version installée : %s"
+
+#: includes/admin.php:155
+msgid "Typing in the editor"
+msgstr "Saisie dans l’éditeur"
+
+#: includes/admin.php:190
+msgid "French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac."
+msgstr "French Typo agit à l’affichage de votre contenu et ne le réécrit jamais. Pour corriger la typographie pendant la saisie dans l’éditeur de blocs, et la conserver dans votre contenu enregistré, vous pouvez ajouter Consistency, une extension gratuite de Loïc Antignac."
+
+#: includes/admin.php:191
+msgid "The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before."
+msgstr "Les deux fonctionnent ensemble : les espaces insécables insérées par Consistency sont conservées, et French Typo les affiche avec le type d’espace choisi plus haut. French Typo couvre toujours ce que Consistency n’atteint pas : titres, menus, widgets, champs personnalisés, balises SEO, commentaires, flux et contenus écrits auparavant."
+
+#: includes/admin.php:194
+msgid "Consistency is active on this site."
+msgstr "Consistency est active sur ce site."
+
+#: includes/admin.php:203
+msgid "Find Consistency in the plugin directory"
+msgstr "Trouver Consistency dans le répertoire des extensions"

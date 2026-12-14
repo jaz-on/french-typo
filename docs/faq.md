@@ -106,6 +106,10 @@ The plugin is compatible with all WordPress themes. It processes content via sta
 
 The plugin may conflict with other plugins that also modify typography. If you use multiple typography plugins, test them together to verify they don't overlap.
 
+### Can my content be fixed as I type, in the database?
+
+Not by French Typo, which only works at display time. [Consistency](https://wordpress.org/plugins/consistency/) ([source](https://github.com/webaxones/consistency/)), by Loïc Antignac, fixes the typography as you type or paste in the block editor and stores the result. The two work together: French Typo keeps the non-breaking spaces Consistency inserts (U+00A0) and displays them with the space you chose, and it still covers what Consistency does not reach (titles, menus, widgets, custom fields, SEO tags, comments, feeds, content written before). The "Typing in the editor" help tab of the settings page links to it; nothing is installed automatically.
+
 ### Where does typography not run?
 
 See [Configuration — Raw HTML / code regions](configuration.md#raw-html--code-regions): typography (narrow spaces and `(c)` / `(r)` / `(tm)` replacements) is skipped inside `<script>`, `<style>`, nested `<pre>` / `<code>`, and `<textarea>`. Gutenberg **Verse** (`wp-block-verse` on `<pre>`) is still processed unless `wp-block-code` is on the same `<pre>`. Details also in [Technical Architecture](architecture.md).

@@ -151,6 +151,10 @@ function french_typo_help_tabs() {
 			'<p>' . __( 'By default the rules apply to all your content. <strong>Auto</strong> applies them only to content in a French locale (<code>fr_FR</code>, <code>fr_BE</code>, <code>fr_CA</code>, etc.); <strong>Custom</strong> lets you pick the locales.', 'french-typo' ) . '</p>'
 			. '<p>' . __( 'Polylang and WPML are detected for each post; without them, the language of the site is used.', 'french-typo' ) . '</p>',
 		),
+		'french-typo-editor'    => array(
+			__( 'Typing in the editor', 'french-typo' ),
+			french_typo_help_editor_content(),
+		),
 	);
 
 	foreach ( $tabs as $id => $tab ) {
@@ -168,6 +172,35 @@ function french_typo_help_tabs() {
 		. '<p><a href="' . esc_url( 'https://github.com/jaz-on/french-typo/tree/main/docs' ) . '">' . esc_html__( 'Documentation', 'french-typo' ) . '</a></p>'
 		. '<p><a href="' . esc_url( 'https://wordpress.org/support/plugin/french-typo/' ) . '">' . esc_html__( 'Support forum', 'french-typo' ) . '</a></p>'
 	);
+}
+
+/**
+ * Content of the "Typing in the editor" help tab, which points to Consistency.
+ *
+ * French Typo works at display time; Consistency (by Loïc Antignac) fixes the typography as you type
+ * in the block editor and stores it. The tab only links to it: nothing is installed for the user.
+ * The link opens the plugin installer when the user can install plugins, the WordPress.org page
+ * otherwise, and disappears once Consistency is active.
+ *
+ * @since 1.3.0
+ *
+ * @return string HTML of the tab, to be passed through wp_kses_post().
+ */
+function french_typo_help_editor_content() {
+	$html = '<p>' . __( 'French Typo works when your content is displayed and never rewrites it. To fix the typography as you type in the block editor, and keep it in your stored content, you can add Consistency, a free plugin by Loïc Antignac.', 'french-typo' ) . '</p>'
+		. '<p>' . __( 'The two work together: the non-breaking spaces Consistency inserts are kept, and French Typo displays them with the kind of space you chose above. French Typo still covers what Consistency does not reach: titles, menus, widgets, custom fields, SEO tags, comments, feeds and content written before.', 'french-typo' ) . '</p>';
+
+	if ( class_exists( 'Webaxones\\Consistency\\Plugin', false ) ) {
+		return $html . '<p>' . __( 'Consistency is active on this site.', 'french-typo' ) . '</p>';
+	}
+
+	if ( function_exists( 'current_user_can' ) && current_user_can( 'install_plugins' ) ) {
+		$url = admin_url( 'plugin-install.php?s=consistency&tab=search&type=term' );
+	} else {
+		$url = 'https://wordpress.org/plugins/consistency/';
+	}
+
+	return $html . '<p><a href="' . esc_url( $url ) . '">' . __( 'Find Consistency in the plugin directory', 'french-typo' ) . '</a></p>';
 }
 
 /**
