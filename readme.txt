@@ -4,7 +4,7 @@ Tags: typography, french, typographie, francais, text-formatting
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://buymeacoffee.com/jasonrouet
@@ -87,6 +87,13 @@ No (since 1.2.2). All non-breaking space variants — `&nbsp;`, `&#160;`, `&#xA0
 
 Full history for all versions: [CHANGELOG.md](https://github.com/jaz-on/french-typo/blob/main/CHANGELOG.md) on GitHub.
 
+= 1.3.0 =
+* Added: "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it
+* Changed: Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field
+* Changed: Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags and `mailto:` links
+* Changed: REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time
+* Removed: The direct link to the 5-star reviews, the unneeded `load_plugin_textdomain()` call and the orphan strings of the French catalog
+
 = 1.2.5 =
 * Added: `uninstall.php`: deleting the plugin from the Plugins screen now removes its options (multisite included)
 * Fixed: Punctuation spacing no longer touches smileys (`:)`, `;-)`), `std::vector`, `C:\path`, IPv6 addresses, and no longer swallows line breaks (`Ligne\n!` stays on its own line)
@@ -107,11 +114,6 @@ Full history for all versions: [CHANGELOG.md](https://github.com/jaz-on/french-t
 * Changed: Internal cleanup, no change for site visitors: removed the settings sections and fields registered but never rendered (the settings page is drawn by hand), the shared symbols / ordinals / non-breaking-space sequence of `french_typo_replace()` now lives in one helper, `register_setting()` uses its array form, and the ordinal regexes use the `i` modifier instead of an inline `(?i)`
 * Changed: Settings validation: input that is not an array now gives the default settings, and unknown keys are dropped before saving
 * Changed: PHPStan baseline reduced from five entries to two (the other three were a false positive and a wrong argument type)
-
-= 1.2.4 =
-* Fixed: Settings page — the "Ordinal abbreviations" option is visible and can be toggled again.
-* Fixed: Settings page — clearer labels for the "Language restriction" fields.
-* Fixed: Shortcode attributes (e.g. `[gallery caption="Merci !"]`) are no longer altered by typography rules before the shortcode runs.
 
 == Author & Credits ==
 

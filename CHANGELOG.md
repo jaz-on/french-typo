@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-14
+
+### Added
+- "Excluded tags" and "Excluded blocks" fields under Settings > French Typo > Show advanced options, and the matching `french_typo_excluded_tags` and `french_typo_excluded_blocks` filters, to leave some markup untouched (same idea as WordPress's `no_texturize_tags`). The Kadence Blocks table of contents compares the raw text of a heading with its rendered text, so non-breaking spaces left headings without an anchor: exclude the headings (`h1` to `h6`, or the `core/heading` block) to fix it (#45, #47)
+
+### Changed
+- Settings page redesigned: one page with panels in the admin colours instead of a narrow list, advanced options collapsed, a save bar that stays at the bottom of the screen, 44 px tap targets and a label on every field. Help texts reworded; the French catalog is updated
+- Typographic characters are now output as literal characters (U+00A0, U+202F, ©, ®, ™) instead of HTML entities, so titles survive `rawurlencode()`, `json_encode()`, JSON-LD, Open Graph tags, `mailto:` links and other plain-text consumers (#34)
+- REST API: the "REST API responses" setting now switches the typography of REST fields off when it is disabled, and the fields are no longer processed a second time after the display filters (#35)
+- `Tested up to` is declared in `readme.txt` only, as Plugin Check requires, and now reads 7.2
+
+### Removed
+- The direct link to the 5-star reviews, the unneeded `load_plugin_textdomain()` call and the orphan strings of the fr_FR catalog (#39)
+
+### Changed (development)
+- The POT check in CI pins WP-CLI 2.12.0, so the file header order no longer depends on the latest release
+
 ## [1.2.5] - 2026-11-03
 
 ### Added
