@@ -5,6 +5,7 @@
 [![Version sur WordPress.org](https://img.shields.io/wordpress/plugin/v/french-typo)](https://wordpress.org/plugins/french-typo/)
 [![Installations actives](https://img.shields.io/wordpress/plugin/installs/french-typo)](https://wordpress.org/plugins/french-typo/)
 [![Licence GPLv2 ou ultérieure](https://img.shields.io/badge/licence-GPLv2%2B-blue)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![Essayer dans WordPress Playground](https://img.shields.io/badge/Playground-essayer-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jaz-on/french-typo/main/.wordpress-org/blueprints/blueprint.json)
 
 [English below](#english).
 
