@@ -1,18 +1,24 @@
-name: Auto-assign issues
+name: Auto-assign issues and pull requests
 
 on:
   issues:
     types: [opened, reopened]
+  # pull_request_target gives the token write access on fork PRs too.
+  # Safe here: the job never checks out or runs code from the PR.
+  pull_request_target:
+    types: [opened, reopened]
 
 permissions:
   issues: write
+  pull-requests: write
 
 jobs:
   assign:
     runs-on: ubuntu-latest
     steps:
       - name: Assign jaz-on when nobody is assigned
-        if: ${{ github.event.issue.assignees[0] == null }}
+        if: ${{ (github.event.issue || github.event.pull_request).assignees[0] == null }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh issue edit "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --add-assignee jaz-on
+          NUMBER: ${{ (github.event.issue || github.event.pull_request).number }}
+        run: gh issue edit "$NUMBER" --repo "${{ github.repository }}" --add-assignee jaz-on
