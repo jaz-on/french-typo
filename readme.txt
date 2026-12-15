@@ -16,7 +16,7 @@ Apply French typography rules to your content automatically: non-breaking spaces
 French Typo applies French typography rules to your content **as it is displayed**. Your text stays exactly as you wrote it in the editor, only the rendered output is enriched.
 
 Before: `Résultat : une 1ère place 100 % méritée !`
-After: `Résultat : une 1ʳᵉ place 100 % méritée !` (non-breaking spaces before `:` `%` `!`, and `1ère` becomes `1re` with a superscript ending)
+After: `Résultat : une 1ʳᵉ place 100 % méritée !` (non-breaking spaces before `:` `%` `!`, and `1ère` becomes `1re` with a superscript ending)
 
 **What it does:**
 
