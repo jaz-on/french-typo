@@ -12,7 +12,7 @@ French Typo applique les règles typographiques françaises **à l’affichage**
 
 ```text
 Avant : Résultat : une 1ère place 100 % méritée !
-Après : Résultat : une 1ʳᵉ place 100 % méritée !
+Après : Résultat : une 1ʳᵉ place 100 % méritée !
         (espaces insécables avant : % !, 1ère devient 1re en exposant)
 ```
 
@@ -88,7 +88,7 @@ French Typo applies French typography rules to your content **as it is displayed
 
 ```text
 Before: Résultat : une 1ère place 100 % méritée !
-After:  Résultat : une 1ʳᵉ place 100 % méritée !
+After:  Résultat : une 1ʳᵉ place 100 % méritée !
         (non-breaking spaces before : % !, 1ère becomes 1re with a superscript ending)
 ```
 
