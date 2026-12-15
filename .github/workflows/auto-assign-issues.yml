@@ -17,8 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Assign jaz-on when nobody is assigned
-        if: ${{ (github.event.issue || github.event.pull_request).assignees[0] == null }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUMBER: ${{ (github.event.issue || github.event.pull_request).number }}
-        run: gh issue edit "$NUMBER" --repo "${{ github.repository }}" --add-assignee jaz-on
+        run: |
+          number=$(jq -r '(.issue // .pull_request).number' "$GITHUB_EVENT_PATH")
+          assigned=$(jq -r '((.issue // .pull_request).assignees // []) | length' "$GITHUB_EVENT_PATH")
+          if [ "$assigned" -gt 0 ]; then
+            echo "#$number already has an assignee"
+            exit 0
+          fi
+          gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --add-assignee jaz-on
