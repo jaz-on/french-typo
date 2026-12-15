@@ -18,6 +18,8 @@ French Typo applies French typography rules to your content **as it is displayed
 Before: `Résultat : une 1ère place 100 % méritée !`
 After: `Résultat : une 1ʳᵉ place 100 % méritée !` (non-breaking spaces before `:` `%` `!`, and `1ère` becomes `1re` with a superscript ending)
 
+👉 Want to try French Typo? [Launch the Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jaz-on/french-typo/main/.wordpress-org/blueprints/blueprint.json)
+
 **What it does:**
 
 * Adds non-breaking spaces before `: ; ! ? %` and inside `« »`

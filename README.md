@@ -17,6 +17,8 @@ Après : Résultat : une 1ʳᵉ place 100 % méritée !
         (espaces insécables avant : % !, 1ère devient 1re en exposant)
 ```
 
+👉 Envie d’essayer French Typo ? [Lancez le Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jaz-on/french-typo/main/.wordpress-org/blueprints/blueprint.json)
+
 ## Ce que fait l’extension
 
 - Ajoute des espaces insécables avant `: ; ! ? %` et à l’intérieur des guillemets `« »`
@@ -92,6 +94,8 @@ Before: Résultat : une 1ère place 100 % méritée !
 After:  Résultat : une 1ʳᵉ place 100 % méritée !
         (non-breaking spaces before : % !, 1ère becomes 1re with a superscript ending)
 ```
+
+👉 Want to try French Typo? [Launch the Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/jaz-on/french-typo/main/.wordpress-org/blueprints/blueprint.json)
 
 ### What it does
 
