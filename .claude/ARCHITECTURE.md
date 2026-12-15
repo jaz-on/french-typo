@@ -14,8 +14,6 @@ voir `.claude/CLAUDE.md`.
 │   ├── guardrails.json          # Piloté par `.claude/guardrails.json` (plugin guardrails de jaz-ai) : bannière, lint
 │   ├── skills/                  # À la demande — aucune pour l'instant
 │   └── settings.json            # Permissions allow/deny
-├── CLAUDE.md                    # Conventions détaillées (miroir historique,
-│                                 # voir « Note historique » ci-dessous)
 ├── french-typo.php              # Moteur typographique et enregistrement des hooks
 ├── includes/admin.php           # Admin seulement : réglages, notices, liens (chargé en admin)
 ├── admin.css                    # Styles de la page de réglages admin
@@ -135,18 +133,8 @@ voir `.claude/CLAUDE.md`.
 ## Distribution
 
 - `.distignore` exclut `.git`, `.github`, `.cursor/`, `.claude/`,
-  `CLAUDE.md`, `docs/`, `vendor/`, `tests/`, etc. du ZIP/SVN WordPress.org.
+  `docs/`, `vendor/`, `tests/`, etc. du ZIP/SVN WordPress.org.
   Les règles d'agent ne sont jamais shippées au public.
-
-## Note historique — `CLAUDE.md` racine vs `.claude/`
-
-Ce dépôt a un `CLAUDE.md` à la racine (ex-`AGENTS.md`, renommé par PR #20 —
-conventions partagées Claude Code / Cursor / Codex). Le pattern wpfr-2026
-veut `CLAUDE.md` **dans** `.claude/`, pas à la racine, d'où une duplication
-de contenu entre `CLAUDE.md` (racine) et `.claude/CLAUDE.md` +
-`.claude/ARCHITECTURE.md`. À trancher : soit le `CLAUDE.md` racine devient
-un pointeur court vers `.claude/`, soit il est supprimé si les autres
-outils (Cursor, Codex) acceptent de lire `.claude/CLAUDE.md` directement.
 
 ## Known pitfalls
 
