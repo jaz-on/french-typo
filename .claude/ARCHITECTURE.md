@@ -125,10 +125,11 @@ voir `.claude/CLAUDE.md`.
 | Workflow | Rôle |
 | --- | --- |
 | `ci.yml` | `lint-php` (syntaxe), `tests` (PHPUnit, matrice PHP 7.4 à 8.5), `phpstan`, `wpcs` (PHPCS WordPress-Extra), `validate-readme`, `i18n-pot` (POT à jour) |
-| `release-drafter.yml` | Prépare les notes de release à chaque push/PR sur `main` |
 | `create-release-zip.yml` | Construit le ZIP de distribution sur tag/release et déploie sur WordPress.org |
 | `deploy-wordpress-org.yml` | Déploiement manuel (`workflow_dispatch`) vers WordPress.org |
 | `sync-docs-to-wiki.yml` | Synchronise `docs/` vers le wiki GitHub |
+
+Notes de version : générées par GitHub (« Generate release notes ») et rangées par étiquette de PR selon `.github/release.yml`.
 
 ## Distribution
 
